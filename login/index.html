@@ -23,7 +23,7 @@
 html{color-scheme:dark}
 html:not(.dark-mode){color-scheme:light}
 body{font-family:var(--og-body);min-height:100vh;overflow:hidden;background:var(--og-void);color:var(--og-text)}
-html:not(.dark-mode) body{background:#eaf5f2;color:#203b3a}
+html:not(.dark-mode) body{background:#f5f2ff;color:#261f3f}
 
 /* ---------- background FX ---------- */
 #ogFx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--og-void)}
@@ -38,12 +38,12 @@ html:not(.dark-mode) body{background:#eaf5f2;color:#203b3a}
 #ogFx .og-scan{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
 #ogFx .og-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,3,12,.62) 100%)}
 @keyframes ogRun{to{background-position:0 56px}}
-html:not(.dark-mode) #ogFx{background:#eaf5f2}
+html:not(.dark-mode) #ogFx{background:#f5f2ff}
 html:not(.dark-mode) #ogFx .og-bg{background:
   radial-gradient(900px 520px at 10% -5%,rgba(139,92,246,.18),transparent 60%),
-  radial-gradient(760px 460px at 96% 8%,rgba(14,159,166,.2),transparent 62%),
+  radial-gradient(760px 460px at 96% 8%,rgba(139, 92, 246,.2),transparent 62%),
   radial-gradient(700px 500px at 50% 112%,rgba(255,79,216,.1),transparent 65%)}
-html:not(.dark-mode) #ogFx .og-floor{opacity:.35;background-image:linear-gradient(rgba(13,130,127,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(13,130,127,.35) 1px,transparent 1px)}
+html:not(.dark-mode) #ogFx .og-floor{opacity:.35;background-image:linear-gradient(rgba(139, 92, 246,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(139, 92, 246,.35) 1px,transparent 1px)}
 html:not(.dark-mode) #ogFx .og-scan,html:not(.dark-mode) #ogFx .og-vig{display:none}
 
 /* ---------- layout ---------- */
@@ -60,7 +60,7 @@ html:not(.dark-mode) #ogFx .og-scan,html:not(.dark-mode) #ogFx .og-vig{display:n
 @keyframes ogFlow{to{background-position:300% 0}}
 @keyframes containerAppear{0%{opacity:0;transform:translateY(30px) scale(.94)}100%{opacity:1;transform:none}}
 html:not(.dark-mode) .card-container{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-html:not(.dark-mode) .card-container::before{background:linear-gradient(90deg,#0d9488,#8b5cf6,#ff4fd8,#0d9488);background-size:300% 100%;box-shadow:none}
+html:not(.dark-mode) .card-container::before{background:linear-gradient(90deg,#6d28d9,#8b5cf6,#ff4fd8,#6d28d9);background-size:300% 100%;box-shadow:none}
 
 /* ---------- hero header ---------- */
 .header{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:22px;padding:24px 26px;margin-bottom:16px;isolation:isolate;
@@ -125,27 +125,27 @@ html:not(.dark-mode) .card-container::before{background:linear-gradient(90deg,#0
 ::selection{background:rgba(139,92,246,.55);color:#fff}
 
 /* ---------- light theme (Arctic Mint) ---------- */
-html:not(.dark-mode) .header,html:not(.dark-mode) .module{color:#203b3a;background:linear-gradient(142deg,rgba(255,255,255,.82),rgba(239,250,247,.70));
-  border:1px solid rgba(91,173,162,.26);box-shadow:0 16px 38px rgba(39,103,96,.12),0 3px 10px rgba(57,121,114,.06),inset 0 1px 0 rgba(255,255,255,.92);
+html:not(.dark-mode) .header,html:not(.dark-mode) .module{color:#261f3f;background:linear-gradient(142deg,rgba(255,255,255,.82),rgba(248, 246, 255,.70));
+  border:1px solid rgba(139, 92, 246,.26);box-shadow:0 16px 38px rgba(109, 40, 217,.12),0 3px 10px rgba(69, 233, 247,.06),inset 0 1px 0 rgba(255,255,255,.92);
   -webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%)}
-html:not(.dark-mode) .header{clip-path:none;border-top:3px solid rgba(14,159,166,.72);border-radius:20px}
+html:not(.dark-mode) .header{clip-path:none;border-top:3px solid rgba(139, 92, 246,.72);border-radius:20px}
 html:not(.dark-mode) .header::before,html:not(.dark-mode) .header::after{display:none}
-html:not(.dark-mode) .page-title{background:linear-gradient(120deg,#087f80 0%,#0e9fa6 54%,#487cc7 100%);-webkit-background-clip:text;background-clip:text;filter:none}
-html:not(.dark-mode) .og-core{filter:drop-shadow(0 0 10px rgba(14,159,166,.5))}
-html:not(.dark-mode) .og-tag{color:#607a78}
-html:not(.dark-mode) .og-boot{color:#0d827f}
-html:not(.dark-mode) .omid-brand-meta{color:#397b77}
-html:not(.dark-mode) .omid-brand-meta span{color:#0e9fa6}
-html:not(.dark-mode) .og-live{color:#d6336c;background:rgba(214,51,108,.08);border-color:rgba(214,51,108,.45)}
-html:not(.dark-mode) .og-live i{background:#d6336c;box-shadow:0 0 8px #d6336c}
+html:not(.dark-mode) .page-title{background:linear-gradient(120deg,#6d28d9 0%,#8b5cf6 54%,#45e9f7 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+html:not(.dark-mode) .og-core{filter:drop-shadow(0 0 10px rgba(139, 92, 246,.5))}
+html:not(.dark-mode) .og-tag{color:#786f9d}
+html:not(.dark-mode) .og-boot{color:#6d28d9}
+html:not(.dark-mode) .omid-brand-meta{color:#62568c}
+html:not(.dark-mode) .omid-brand-meta span{color:#8b5cf6}
+html:not(.dark-mode) .og-live{color:#8b5cf6;background:rgba(214,51,108,.08);border-color:rgba(214,51,108,.45)}
+html:not(.dark-mode) .og-live i{background:#8b5cf6;box-shadow:0 0 8px #8b5cf6}
 html:not(.dark-mode) .og-ticker{background:rgba(255,255,255,.5)}
-html:not(.dark-mode) .module-title{color:#254744;text-shadow:none}
-html:not(.dark-mode) .module-title svg{fill:#d6336c;background:rgba(214,51,108,.08);border-color:rgba(214,51,108,.4)}
-html:not(.dark-mode) .error-sub{color:#294946;background:rgba(255,255,255,.7);border-color:rgba(13,148,136,.24);box-shadow:inset 0 1px 2px rgba(39,103,96,.04)}
-html:not(.dark-mode) .error-sub strong{color:#087f80;background:rgba(14,159,166,.1);border-color:rgba(14,159,166,.4);box-shadow:none}
-html:not(.dark-mode) .omid-brand-footer{color:#607a78}
-html:not(.dark-mode) .omid-brand-footer a{color:#087f80}
-html:not(.dark-mode) .omid-brand-footer a:hover{color:#0d9488;text-shadow:none}
+html:not(.dark-mode) .module-title{color:#31294f;text-shadow:none}
+html:not(.dark-mode) .module-title svg{fill:#8b5cf6;background:rgba(214,51,108,.08);border-color:rgba(214,51,108,.4)}
+html:not(.dark-mode) .error-sub{color:#3c325d;background:rgba(255,255,255,.7);border-color:rgba(109, 40, 217,.24);box-shadow:inset 0 1px 2px rgba(109, 40, 217,.04)}
+html:not(.dark-mode) .error-sub strong{color:#6d28d9;background:rgba(139, 92, 246,.1);border-color:rgba(139, 92, 246,.4);box-shadow:none}
+html:not(.dark-mode) .omid-brand-footer{color:#786f9d}
+html:not(.dark-mode) .omid-brand-footer a{color:#6d28d9}
+html:not(.dark-mode) .omid-brand-footer a:hover{color:#6d28d9;text-shadow:none}
 
 /* ---------- responsive ---------- */
 @media(max-width:700px){
@@ -195,7 +195,7 @@ input:disabled{opacity:.6}
 .eye svg{width:20px;height:20px}
 .hint{min-height:20px;margin:8px 0 6px;font-size:12.5px;color:#fbbf24}
 .go{position:relative;width:100%;height:54px;border:0;cursor:pointer;overflow:hidden;font:800 16px var(--og-body);letter-spacing:0;color:#fff;
-  background:linear-gradient(100deg,#6d28d9,#8b5cf6 55%,#6366f1);box-shadow:0 0 22px rgba(139,92,246,.45);
+  background:linear-gradient(100deg,#6d28d9,#8b5cf6 55%,#8b5cf6);box-shadow:0 0 22px rgba(139,92,246,.45);
   clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
   display:flex;align-items:center;justify-content:center;gap:10px;transition:filter .2s,transform .12s}
 .go::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .6s}
@@ -214,19 +214,19 @@ input:disabled{opacity:.6}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 :focus-visible{outline:2px solid var(--og-cyan);outline-offset:3px}
 /* light */
-html:not(.dark-mode) .module-title svg{fill:#0d827f;background:rgba(14,159,166,.1);border-color:rgba(14,159,166,.4)}
-html:not(.dark-mode) .module::before{background:linear-gradient(#8b5cf6,#0e9fa6);box-shadow:none}
-html:not(.dark-mode) .module::after{border-color:#0e9fa6}
-html:not(.dark-mode) .og-live.ok{color:#0f9288;background:rgba(15,146,136,.08);border-color:rgba(15,146,136,.45)}
-html:not(.dark-mode) .og-live.ok i{background:#0f9288;box-shadow:none}
-html:not(.dark-mode) .lead,html:not(.dark-mode) .status{color:#607a78}
-html:not(.dark-mode) .status b,html:not(.dark-mode) label{color:#254744}
-html:not(.dark-mode) input{color:#254744;background:rgba(255,255,255,.7);border-color:rgba(13,148,136,.26)}
-html:not(.dark-mode) input::placeholder{color:#78918e}
-html:not(.dark-mode) input:focus{border-color:#0e9fa6;box-shadow:0 0 0 3px rgba(14,159,166,.14)}
-html:not(.dark-mode) .slot svg.k{color:#0e9fa6}
-html:not(.dark-mode) .eye{color:#607a78}
-html:not(.dark-mode) .go{background:linear-gradient(135deg,#0e9fa6,#0d9488 62%,#3389a6);box-shadow:0 9px 22px rgba(13,148,136,.2)}
+html:not(.dark-mode) .module-title svg{fill:#6d28d9;background:rgba(139, 92, 246,.1);border-color:rgba(139, 92, 246,.4)}
+html:not(.dark-mode) .module::before{background:linear-gradient(#8b5cf6,#8b5cf6);box-shadow:none}
+html:not(.dark-mode) .module::after{border-color:#8b5cf6}
+html:not(.dark-mode) .og-live.ok{color:#8b5cf6;background:rgba(139, 92, 246,.08);border-color:rgba(139, 92, 246,.45)}
+html:not(.dark-mode) .og-live.ok i{background:#8b5cf6;box-shadow:none}
+html:not(.dark-mode) .lead,html:not(.dark-mode) .status{color:#786f9d}
+html:not(.dark-mode) .status b,html:not(.dark-mode) label{color:#31294f}
+html:not(.dark-mode) input{color:#31294f;background:rgba(255,255,255,.7);border-color:rgba(109, 40, 217,.26)}
+html:not(.dark-mode) input::placeholder{color:#9188aa}
+html:not(.dark-mode) input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139, 92, 246,.14)}
+html:not(.dark-mode) .slot svg.k{color:#8b5cf6}
+html:not(.dark-mode) .eye{color:#786f9d}
+html:not(.dark-mode) .go{background:linear-gradient(135deg,#8b5cf6,#45e9f7 62%,#a78bfa);box-shadow:0 9px 22px rgba(109, 40, 217,.2)}
 html:not(.dark-mode) .go.done{background:linear-gradient(100deg,#059669,#34d399)}
 html:not(.dark-mode) .err{color:#8a1c3a;background:rgba(214,51,108,.1)}
 html:not(.dark-mode) .hint{color:#b45309}
@@ -240,10 +240,6 @@ input#username{letter-spacing:.04em}
 <link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMzMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGQyMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im5lb24iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYmI2M2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiM2ZDc0ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NWU5ZjciLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JnKSIgc3Ryb2tlPSJ1cmwoI25lb24pIiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNuZW9uKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0zNS41IDE3LjUgMjIuNyAzNC4yaDkuMWwtMy4xIDEyLjQgMTMuMS0xOGgtOS4zeiIgZmlsbD0iI2Y0ZmRmZiIgc3Ryb2tlPSIjZjRmZGZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9Ii41Ii8+Cjwvc3ZnPg==" rel="icon" sizes="any" type="image/svg+xml"/>
 <style>
 .login-error-hidden{display:none!important}
-#ir-modal.modal-overlay{position:fixed;inset:0;z-index:10010;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,18,.78);backdrop-filter:blur(14px)}
-#ir-modal.modal-overlay.show{display:flex}
-#ir-modal .modal{width:min(620px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(139,92,246,.45);border-radius:20px;background:#11162c;color:#f4f3ff;box-shadow:0 24px 80px rgba(0,0,0,.55)}
-#ir-modal-content{color:inherit}
 #loginBtn.btn-loading{opacity:.72;filter:saturate(.75);pointer-events:none}
 </style></head>
 <body><button aria-label="Toggle color theme" id="themeToggle" style="position:fixed;top:18px;right:18px;z-index:10020;width:42px;height:42px;border-radius:13px;border:1px solid rgba(139,92,246,.45);background:rgba(13,17,38,.78);color:#e8e7ff;backdrop-filter:blur(12px);cursor:pointer;font-size:18px" title="Toggle color theme" type="button">◐</button>
@@ -292,11 +288,7 @@ input#username{letter-spacing:.04em}
 </div>
 </div>
 
-<div class="modal-overlay" id="ir-modal" style="backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); background: var(--dim-bg);">
-<div class="modal" style="z-index: 2147483647; max-width: 700px; padding: 0; border-radius: 32px; background: var(--bg-secondary); box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset, 0 25px 50px -12px rgba(0, 0, 0, 0.8); overflow: hidden; border: none;">
-<div id="ir-modal-content"></div>
-</div>
-</div><script>
+<script>
 		// 主题初始化：与 admin 后台同源（localStorage key 'theme' + html.dark-mode 类）
 		// 首访跟随系统 prefers-color-scheme，手动切换写入 localStorage
 		(function () {
@@ -319,171 +311,14 @@ input#username{letter-spacing:.04em}
 		document.addEventListener('DOMContentLoaded', async () => {
 			const passwordInput = document.getElementById('password');
 			const loginBtn = document.getElementById('loginBtn');
-			const irModal = document.getElementById('ir-modal');
-			const redirectUrl = 'https://github.com/bia-pain-bache/BPB-Worker-Panel';
-
-			// ====== 客户端鉴权检查（带防循环重定向保护）======
-			// Worker 服务端 302 重定向在某些场景下不可靠（浏览器缓存、
-			// SameSite=Strict 时序、UA 头差异等），需要客户端侧二次兜底。
-			// 但如果 /admin 的鉴权检查持续失败（根因在 Worker 侧），
-			// 无条件重定向会造成 /login → /admin → /login 死循环。
-			// 因此用 sessionStorage 计数器限制自动重定向最多 1 次。
-			const REDIRECT_KEY = '_auth_auto_redirect';
-			const autoRedirectCount = parseInt(sessionStorage.getItem(REDIRECT_KEY) || '0', 10);
-			const allowAutoRedirect = autoRedirectCount < 1;
-
-			if (allowAutoRedirect) {
-				try {
-					const authCheckController = new AbortController();
-					const authTimeoutId = setTimeout(() => authCheckController.abort(), 5000);
-
-					const authResponse = await fetch('/admin/config.json?_t=' + Date.now(), {
-						method: 'HEAD',
-						redirect: 'manual',
-						signal: authCheckController.signal,
-						cache: 'no-store'
-					});
-					clearTimeout(authTimeoutId);
-
-					// 200 = Worker 端鉴权通过（cookie 有效），跳转 /admin
-					if (authResponse.ok) {
-						sessionStorage.setItem(REDIRECT_KEY, '1');
-						window.location.replace('/admin');
-						return;
-					}
-				} catch (_) {
-					// 超时或网络失败，安全兜底：继续展示登录页
-				}
-			} else {
-				// 已达到自动重定向上限，清除计数器，允许用户手动登录
-				sessionStorage.removeItem(REDIRECT_KEY);
-			}
-
-			// Function to enable login
+			// OMID-EDGE PANEL: no region-based referral or redirect.
+			// Keep the original /admin auth pre-check and enable the local sign-in form.
 			const enableLogin = () => {
 				passwordInput.removeAttribute('disabled');
 				loginBtn.removeAttribute('disabled');
 				passwordInput.focus();
 			};
-
-			// Check location
-			try {
-				const controller = new AbortController();
-				const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 seconds timeout
-
-				const response = await fetch('/cdn-cgi/trace', { signal: controller.signal });
-				clearTimeout(timeoutId);
-
-				if (!response.ok) {
-					throw new Error('Network response was not ok');
-				}
-
-				const text = await response.text();
-				const lines = text.split('\n');
-				const locLine = lines.find(line => line.startsWith('loc='));
-
-				if (locLine && locLine.split('=')[1].trim() === 'IR') {
-					// Is IR user
-					const lang = 'en';
-					const modalContent = document.getElementById('ir-modal-content');
-					let contentHTML = '';
-
-					// 按钮通用样式
-					const primaryBtnStyle = 'display: inline-block; background: linear-gradient(135deg, #faab41 0%, #f6821f 100%); color: white; text-decoration: none; padding: 16px 32px; border-radius: 14px; font-weight: 700; font-size: 17px; box-shadow: 0 8px 16px rgba(246, 130, 31, 0.2); transition: all 0.3s ease; border: none; cursor: pointer; margin: 10px; outline: none; position: relative; overflow: hidden;';
-					const secondaryBtnStyle = 'display: inline-block; background: var(--input-bg); color: var(--text-muted); text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 400; font-size: 14px; transition: all 0.3s ease; border: none; cursor: pointer; margin: 10px; outline: none;';
-
-					if (lang.toLowerCase().startsWith('zh')) {
-						// Chinese
-						contentHTML = `
-							<div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 26px 20px; text-align: center;">
-								<div style="font-size: 44px; margin-bottom: 10px; animation: shake 2s infinite;">🔒</div>
-								<h2 style="color: white; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 0;">👋 地域访问限制</h2><p style="color: rgba(255,255,255,0.85); font-size: 12.5px; margin: 6px 0 0;">此项目暂不适配当前网络环境</p>
-							</div>
-							<div style="padding: 26px 24px 24px; text-align: left; line-height: 1.8;">
-								<div style="background: var(--banner-warn-bg); border-left: 4px solid var(--banner-warn-border); padding: 16px 18px; border-radius: 12px; margin-bottom: 22px;">
-									<p style="font-size: 14px; color: var(--banner-warn-text); margin: 0;">很遗憾，由于网络环境差异，此项目暂不适配伊朗用户的使用体验。为了给您提供更稳定、更优化的服务，我们强烈建议您使用由伊朗本地群组维护的专业项目。</p>
-								</div>
-								<div class="modal-button-container">
-									<button id="accept-suggestion" style="${primaryBtnStyle}">⭐ 使用 BPB-Worker-Panel</button>
-									<button id="stay-current" style="${secondaryBtnStyle}">继续使用当前项目</button>
-								</div>
-							</div>
-						`;
-					} else if (lang.toLowerCase().startsWith('en')) {
-						// English
-						contentHTML = `
-							<div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 26px 20px; text-align: center;">
-								<div style="font-size: 44px; margin-bottom: 10px; animation: shake 2s infinite;">🔒</div>
-								<h2 style="color: white; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 0;">👋 Geographic Restriction</h2><p style="color: rgba(255,255,255,0.85); font-size: 12.5px; margin: 6px 0 0;">This project is not yet adapted for your current network environment</p>
-							</div>
-							<div style="padding: 26px 24px 24px; text-align: left; line-height: 1.8;">
-								<div style="background: var(--banner-warn-bg); border-left: 4px solid var(--banner-warn-border); padding: 16px 18px; border-radius: 12px; margin-bottom: 22px;">
-									<p style="font-size: 14px; color: var(--banner-warn-text); margin: 0;">We're unable to provide optimal service in your region. To get the best experience, we strongly recommend switching to specialized solutions maintained by the Iranian developer community.</p>
-								</div>
-								<div class="modal-button-container">
-									<button id="accept-suggestion" style="${primaryBtnStyle}">⭐ Use BPB-Worker-Panel</button>
-									<button id="stay-current" style="${secondaryBtnStyle}">Continue with current project</button>
-								</div>
-							</div>
-						`;
-					} else {
-						// Default to Persian (IR)
-						contentHTML = `
-							<div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 26px 20px; text-align: center;">
-								<div style="font-size: 44px; margin-bottom: 10px; animation: shake 2s infinite;">🔒</div>
-								<h2 style="color: white; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 0;">👋 دسترسی جغرافیایی محدود</h2><p style="color: rgba(255,255,255,0.85); font-size: 12.5px; margin: 6px 0 0;">این پروژه هنوز با محیط شبکه فعلی شما سازگار نیست</p>
-							</div>
-							<div style="padding: 26px 24px 24px; text-align: right; line-height: 1.8; direction: rtl;">
-								<div style="background: var(--banner-warn-bg); border-right: 4px solid var(--banner-warn-border); padding: 16px 18px; border-radius: 12px; margin-bottom: 22px;">
-									<p style="font-size: 14px; color: var(--banner-warn-text); margin: 0;">برای خدمات بهتر، ما پروژه‌های متخصص توسعه‌یافته توسط جامعه توسعه‌دهندگان ایرانی را توصیه می‌کنیم. این راه‌حل‌ها برای محیط شبکه شما بهینه‌سازی شده‌اند.</p>
-								</div>
-								<div class="modal-button-container" style="direction: ltr;">
-									<button id="accept-suggestion" style="${primaryBtnStyle}">⭐ استفاده از BPB-Worker-Panel</button>
-									<button id="stay-current" style="${secondaryBtnStyle}">ادامه استفاده از پروژه فعلی</button>
-								</div>
-							</div>
-						`;
-					}
-
-					modalContent.innerHTML = contentHTML;
-					irModal.classList.add('show');
-
-					// 倒计时逻辑
-					const acceptBtn = document.getElementById('accept-suggestion');
-					const stayBtn = document.getElementById('stay-current');
-
-					// 注入动画进度条
-					const progressBar = document.createElement('div');
-					progressBar.className = 'btn-countdown-line';
-					acceptBtn.classList.add('btn-tech-upgrade');
-					acceptBtn.appendChild(progressBar);
-
-					// 8秒倒计时自动跳转
-					const redirectTimer = setTimeout(() => {
-						window.location.href = redirectUrl;
-					}, 5000);
-
-					acceptBtn.onclick = () => {
-						clearTimeout(redirectTimer);
-						window.location.href = redirectUrl;
-					};
-
-					stayBtn.onclick = () => {
-						clearTimeout(redirectTimer);
-						irModal.classList.remove('show');
-						enableLogin();
-					};
-
-					progressBar.style.animationDuration = '5s';
-				} else {
-					// Not IR user
-					enableLogin();
-				}
-			} catch (error) {
-				console.log('Location check failed or timed out:', error);
-				// Timeout or error -> treat as not IR
-				enableLogin();
-			}
+			enableLogin();
 		});
 
 		document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -493,15 +328,36 @@ input#username{letter-spacing:.04em}
 			const loginBtn = document.getElementById('loginBtn');
 			const errorMsg = document.getElementById('errorMsg');
 			const passwordInput = document.getElementById('password');
+			const goText = document.getElementById('goText');
+			let redirecting = false;
 
-			// 清除之前的错误信息
+			// Restore the reference sign-in animation without changing the auth request.
+			const showLoginError = (message) => {
+				errorMsg.textContent = message;
+				errorMsg.classList.remove('login-error-hidden');
+				loginBtn.disabled = false;
+				loginBtn.classList.remove('load', 'done', 'btn-loading');
+				if (goText) goText.textContent = 'Sign In';
+			};
+
+			const showLoginSuccess = () => {
+				redirecting = true;
+				loginBtn.disabled = true;
+				loginBtn.classList.remove('load', 'btn-loading');
+				loginBtn.classList.add('done');
+				if (goText) goText.textContent = 'Access Granted';
+				// Keep the green success state visible briefly before navigation.
+				setTimeout(() => window.location.replace('/admin'), 550);
+			};
+
+			// Clear previous errors and start the neon progress animation.
 			errorMsg.classList.add('login-error-hidden');
-
-			// 按钮加载状态
 			loginBtn.disabled = true;
-			loginBtn.classList.add('btn-loading');
+			loginBtn.classList.remove('done');
+			loginBtn.classList.add('load', 'btn-loading');
+			if (goText) goText.textContent = 'Verifying credentials...';
 
-			// 用户主动登录，重置自动重定向计数器
+			// User-initiated login resets the automatic redirect counter.
 			sessionStorage.removeItem('_auth_auto_redirect');
 
 			try {
@@ -514,50 +370,39 @@ input#username{letter-spacing:.04em}
 					redirect: 'manual'
 				});
 
-				// ====== 关键修复：处理 Worker 的 auth cookie 短路逻辑 ======
-				// Worker /login 路由在处理 POST 之前会先检查 auth cookie：
-				//   if (authCookie == MD5MD5(...)) return 302 → /admin
-				// 如果 cookie 仍然有效（如从 /admin 刷新被踢回 /login 的场景），
-				// Worker 不会处理 POST，而是直接返回 302。
-				// fetch 默认会自动跟随 302 → GET /admin → 返回 HTML → 前端误判为"密码错误"。
-				// 使用 redirect: 'manual' 拦截 302，直接跳转 /admin。
+				// A manual opaque redirect means the existing auth cookie is valid.
 				if (response.type === 'opaqueredirect') {
-					// Worker 返回了重定向 = auth cookie 仍然有效，直接进 /admin
-					window.location.replace('/admin');
+					showLoginSuccess();
 					return;
 				}
 
 				if (response.ok) {
 					const contentType = response.headers.get('content-type');
-
 					if (contentType && contentType.includes('application/json')) {
-						// 返回的是JSON，说明登录成功
 						const data = await response.json();
 						if (data.success) {
-							// 登录成功，使用 replace 避免留下 /login 在浏览器历史中
-							window.location.replace('/admin');
+							showLoginSuccess();
+						} else {
+							showLoginError(data.error || data.message || 'Incorrect password. Please try again.');
 						}
 					} else {
-						// 返回的是HTML，说明密码错误
-						// 注意：不清理 cookie —— auth cookie 是 HttpOnly，JS 无法操作；
-						// 清理非 HttpOnly cookie 会破坏其他功能状态，弊大于利
-						errorMsg.textContent = 'Incorrect password. Please try again.';
-						errorMsg.classList.remove('login-error-hidden');
+						showLoginError('Incorrect password. Please try again.');
 						passwordInput.focus();
 						passwordInput.select();
 					}
 				} else {
-					errorMsg.textContent = 'Sign-in failed. Please try again (' + response.status + ')';
-					errorMsg.classList.remove('login-error-hidden');
+					showLoginError('Sign-in failed. Please try again (' + response.status + ')');
 				}
 			} catch (error) {
 				console.error('Sign-in error:', error);
-				errorMsg.textContent = 'Network error. Please check your connection.';
-				errorMsg.classList.remove('login-error-hidden');
+				showLoginError('Network error. Please check your connection.');
 			} finally {
-				// 恢复按钮状态
-				loginBtn.disabled = false;
-				loginBtn.classList.remove('btn-loading');
+				// Do not clear the success animation while the redirect is pending.
+				if (!redirecting) {
+					loginBtn.disabled = false;
+					loginBtn.classList.remove('load', 'done', 'btn-loading');
+					if (goText) goText.textContent = 'Sign In';
+				}
 			}
 		});
 	</script><script>

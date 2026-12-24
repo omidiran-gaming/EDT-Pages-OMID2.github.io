@@ -1,0 +1,18 @@
+# OMID-EDGE PANEL — Changelog
+
+## Full UI audit and palette cleanup — 2026-12-24 (v4)
+
+### Added
+- English-safe display fallbacks for dynamic SubAPI, path-template, IP/location, proxy, ASN, and external optimization-tool labels.
+- Local English FAQ and node-template display data, plus English location names.
+
+### Improved
+- Unified generic primary UI accents, buttons, links, selectors, helper dialogs, and verification states under the OMID violet/cyan palette in light and dark modes.
+- Updated map tile sources to Carto light tiles.
+- Improved dynamic status and toast handling so CJK text returned by third-party feeds is not rendered into the UI.
+
+### Preserved
+- Existing Worker/backend contracts, backend configuration keys, Admin element IDs, and inline event handlers.
+- Login animation and green `Access Granted` success state.
+- Semantic success/warning/error colors and official Cloudflare/Google logo colors.
+- Third-party runtime dependencies, LICENSE, and upstream provenance notices.

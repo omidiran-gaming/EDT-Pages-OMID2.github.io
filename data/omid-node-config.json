@@ -1,0 +1,298 @@
+{
+  "节点配置模板": [
+    {
+      "id": 1,
+      "name": "VLESS + WS + TLS",
+      "特点描述": "Default configuration for a standard VLESS WebSocket node.",
+      "主观评分": {
+        "速度": 3,
+        "稳定": 4,
+        "兼容": 4.5,
+        "安全": 3
+      },
+      "标签": [
+        "VLESS",
+        "WS",
+        "TLS"
+      ],
+      "config": {
+        "ALPN": "",
+        "ECH": false,
+        "Fingerprint": "chrome",
+        "协议类型": "vless",
+        "传输协议": "ws",
+        "跳过证书验证": false,
+        "连接复用": {
+          "启用": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "VLESS + WS + TLS + ECH",
+      "特点描述": "VLESS WebSocket with Encrypted Client Hello (ECH).",
+      "主观评分": {
+        "速度": 3,
+        "稳定": 4,
+        "兼容": 4,
+        "安全": 4
+      },
+      "标签": [
+        "VLESS",
+        "WS",
+        "TLS",
+        "ECH"
+      ],
+      "config": {
+        "ALPN": "",
+        "ECH": true,
+        "Fingerprint": "chrome",
+        "协议类型": "vless",
+        "传输协议": "ws",
+        "跳过证书验证": false,
+        "连接复用": {
+          "启用": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Trojan + WS + TLS",
+      "特点描述": "Basic Trojan configuration; useful for clients with strong Trojan support, including Apple platforms.",
+      "主观评分": {
+        "速度": 3,
+        "稳定": 4,
+        "兼容": 5,
+        "安全": 3
+      },
+      "标签": [
+        "Trojan",
+        "WS",
+        "TLS"
+      ],
+      "config": {
+        "ALPN": "",
+        "ECH": false,
+        "Fingerprint": "chrome",
+        "协议类型": "trojan",
+        "传输协议": "ws",
+        "跳过证书验证": false,
+        "连接复用": {
+          "启用": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Trojan + WS + TLS + ECH",
+      "特点描述": "Trojan WebSocket with Encrypted Client Hello (ECH).",
+      "主观评分": {
+        "速度": 3,
+        "稳定": 4,
+        "兼容": 4,
+        "安全": 4
+      },
+      "标签": [
+        "Trojan",
+        "WS",
+        "TLS",
+        "ECH"
+      ],
+      "config": {
+        "ALPN": "",
+        "ECH": true,
+        "Fingerprint": "chrome",
+        "协议类型": "trojan",
+        "传输协议": "ws",
+        "跳过证书验证": false,
+        "连接复用": {
+          "启用": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Shadowsocks + WS + noTLS",
+      "特点描述": "WebSocket transport without TLS; may be useful where TLS interception is a concern.",
+      "主观评分": {
+        "速度": 3.5,
+        "稳定": 3,
+        "兼容": 2,
+        "安全": 3.5
+      },
+      "标签": [
+        "Shadowsocks",
+        "WS",
+        "No TLS"
+      ],
+      "config": {
+        "ALPN": "",
+        "ECH": false,
+        "Fingerprint": "chrome",
+        "协议类型": "ss",
+        "传输协议": "ws",
+        "跳过证书验证": false,
+        "连接复用": {
+          "启用": false
+        },
+        "SS": {
+          "TLS": false,
+          "加密方式": "aes-128-gcm"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "VLESS + XHTTP + H2 + Multiplexing",
+      "特点描述": "HTTP/2 transport with XHTTP connection multiplexing.",
+      "主观评分": {
+        "速度": 4.5,
+        "稳定": 2,
+        "兼容": 1,
+        "安全": 4
+      },
+      "标签": [
+        "VLESS",
+        "XHTTP",
+        "HTTP/2",
+        "Multiplexing"
+      ],
+      "config": {
+        "ALPN": "h2",
+        "ECH": false,
+        "Fingerprint": "chrome",
+        "协议类型": "vless",
+        "传输协议": "xhttp",
+        "跳过证书验证": false,
+        "连接复用": {
+          "xmux": {
+            "maxConnections": 0,
+            "maxConcurrency": "16-32",
+            "cMaxReuseTimes": 0,
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "900-1500",
+            "hKeepAlivePeriod": 0
+          },
+          "启用": true
+        },
+        "SS": {
+          "TLS": false,
+          "加密方式": "aes-128-gcm"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "VLESS + XHTTP + H3 + Multiplexing",
+      "特点描述": "HTTP/3 over UDP; designed for Cloudflare IPs and not compatible with reverse-proxy IPs.",
+      "主观评分": {
+        "速度": 5,
+        "稳定": 2,
+        "兼容": 1,
+        "安全": 4.5
+      },
+      "标签": [
+        "VLESS",
+        "XHTTP",
+        "UDP",
+        "HTTP/3",
+        "Multiplexing"
+      ],
+      "config": {
+        "ALPN": "h3",
+        "ECH": false,
+        "Fingerprint": "chrome",
+        "协议类型": "vless",
+        "传输协议": "xhttp",
+        "跳过证书验证": false,
+        "连接复用": {
+          "xmux": {
+            "maxConnections": 4,
+            "maxConcurrency": 0,
+            "cMaxReuseTimes": 0,
+            "hMaxRequestTimes": "500-800",
+            "hMaxReusableSecs": "1200-1800",
+            "hKeepAlivePeriod": 0
+          },
+          "启用": true
+        },
+        "SS": {
+          "TLS": false,
+          "加密方式": "aes-128-gcm"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "VLESS + XHTTP",
+      "特点描述": "XHTTP transport for long-lived connections.",
+      "主观评分": {
+        "速度": 4,
+        "稳定": 4,
+        "兼容": 3.5,
+        "安全": 4
+      },
+      "标签": [
+        "VLESS",
+        "XHTTP"
+      ],
+      "config": {
+        "ALPN": "",
+        "ECH": false,
+        "Fingerprint": "chrome",
+        "协议类型": "vless",
+        "传输协议": "xhttp",
+        "跳过证书验证": false,
+        "连接复用": {
+          "启用": false
+        },
+        "SS": {
+          "TLS": false,
+          "加密方式": "aes-128-gcm"
+        }
+      }
+    }
+  ],
+  "节点配置条件": [
+    {
+      "必要条件": {
+        "Custom Domain": true
+      },
+      "适配节点配置id": [
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "必要条件": {
+        "Custom Domain": false
+      },
+      "适配节点配置id": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "必要条件": {
+        "Custom Domain": false,
+        "Worker": true
+      },
+      "适配节点配置id": [
+        5
+      ]
+    },
+    {
+      "必要条件": {
+        "Custom Domain": true,
+        "Worker": true,
+        "gRPC": true
+      },
+      "适配节点配置id": [
+        6,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "Q": "Why do randomly optimized nodes sometimes have no country label?",
+    "A": [
+      "The country label is based on the route and network location observed during an optimization check. A randomly selected IP does not necessarily have one globally consistent exit country.",
+      "To include a country label, use the subscription generator when its entries already contain location notes, or run a location-aware optimization check for the IPs you use."
+    ],
+    "explanation": "Cloudflare operates a global anycast edge network. The route and apparent exit location can vary by ISP, region, and time. A country label should be treated as an observed result for a particular test path, not a permanent property of every IP.",
+    "tag": [
+      "IP Optimization",
+      "Country Labels"
+    ]
+  },
+  {
+    "Q": "What should I do when Cloudflare emails me about Worker CPU limits?",
+    "A": [
+      "Open the Cloudflare dashboard and review the Worker CPU usage and request metrics for the affected time window.",
+      "If the service is working normally, no emergency change may be needed. Reduce expensive tasks such as repeated speed tests or large data processing, and consider a paid plan only if your workload requires higher limits."
+    ],
+    "explanation": "A CPU-limit notification is a usage notice, not by itself proof that an account or project has been suspended. Check the exact message and current dashboard metrics before deciding whether to change the deployment.",
+    "tag": [
+      "Cloudflare Workers",
+      "CPU Limits"
+    ]
+  },
+  {
+    "Q": "How do I update OMID-EDGE PANEL?",
+    "A": [
+      "For a Worker Direct Upload deployment, review the new release and replace the Worker source in the Cloudflare dashboard while keeping the existing ADMIN secret and required bindings.",
+      "For Cloudflare Pages, update the files in your own OMIDIRAN GitHub repository and let the connected Pages project deploy the repository.",
+      "Do not synchronize your project from an unrelated upstream fork. Use the release and repository you control."
+    ],
+    "explanation": "Back up your current configuration before an update. Keep the existing ADMIN secret, KV binding, and any service-specific settings unless the release notes explicitly require a change.",
+    "tag": [
+      "Updates",
+      "Cloudflare Pages",
+      "Workers"
+    ]
+  },
+  {
+    "Q": "What does a Cloudflare “Network abuse” notice mean?",
+    "A": [
+      "Read the abuse notification and identify the exact URL, content, or behavior reported.",
+      "Remove or correct anything that violates Cloudflare policies, then follow the response or appeal instructions in the notice."
+    ],
+    "explanation": "Changing a project name or disguising source code does not resolve an abuse report. The correct response is to understand the reported behavior and bring the deployed content and traffic into compliance.",
+    "tag": [
+      "Abuse Reports",
+      "Cloudflare Workers"
+    ]
+  },
+  {
+    "Q": "Why does Cloudflare say that my Pages project has been blocked?",
+    "A": [
+      "Open the Pages project and the related Cloudflare notification to find the stated reason.",
+      "Review the reported content or behavior, correct any policy issue, and use Cloudflare support or the appeal path specified in the notice when appropriate."
+    ],
+    "explanation": "Do not assume that every blocked deployment has the same cause. The dashboard notice and any abuse case details are the authoritative starting point.",
+    "tag": [
+      "Cloudflare Pages",
+      "Deployment"
+    ]
+  },
+  {
+    "Q": "A new Worker returns error 1101, even with a basic test page. What should I check?",
+    "A": [
+      "Open the Worker logs and deployment details, then verify the account subdomain, Worker configuration, and required bindings.",
+      "Try a minimal test deployment in the same account. If it also fails, review the account-level message or contact Cloudflare support rather than repeatedly changing project names."
+    ],
+    "explanation": "Error 1101 is a generic Worker runtime error. A minimal test can help distinguish an application issue from an account or deployment configuration issue.",
+    "tag": [
+      "Workers",
+      "Error 1101"
+    ]
+  },
+  {
+    "Q": "My custom domain returns error 522. How can I troubleshoot it?",
+    "A": [
+      "Compare the custom-domain URL with the project’s default Cloudflare URL.",
+      "Verify the custom domain is attached to the correct Pages project or Worker route, check DNS records and proxy status, and confirm that the origin/routing configuration is valid."
+    ],
+    "explanation": "A 522 indicates that Cloudflare did not receive a timely response from the expected origin path. It does not by itself prove that the project has error 1101. Check DNS, host routing, and the service status separately.",
+    "tag": [
+      "Custom Domains",
+      "Error 522",
+      "DNS"
+    ]
+  },
+  {
+    "Q": "Can OMID-EDGE PANEL be used as a gaming accelerator?",
+    "A": [
+      "Not for most PC or mobile games that rely on UDP traffic. The Worker proxy path in this project is designed for TCP-based traffic.",
+      "Some browser games that use HTTP or HTTPS may work, but this is not a general-purpose gaming VPN or UDP accelerator."
+    ],
+    "explanation": "Check the protocol used by the game before expecting a benefit. TCP-based web traffic and UDP-based real-time game traffic have different transport requirements.",
+    "tag": [
+      "Gaming",
+      "TCP",
+      "UDP"
+    ]
+  },
+  {
+    "Q": "Why does a node work on one network but time out on another?",
+    "A": [
+      "Test the node domain from each affected network and compare DNS resolution, connection results, and the ISP path.",
+      "Check whether a custom domain, DNS resolver, local firewall, or network policy is blocking the connection. Change one variable at a time so you can identify the cause."
+    ],
+    "explanation": "A timeout does not always mean the node itself is broken. Different networks can use different DNS answers, routes, filtering rules, or firewalls. Use the panel’s node blocking test as one diagnostic signal, not as the only proof.",
+    "tag": [
+      "Timeouts",
+      "DNS",
+      "Network Troubleshooting"
+    ]
+  },
+  {
+    "Q": "How can I reduce the risk of a Cloudflare account suspension?",
+    "A": [
+      "Use a domain you control, deploy content that complies with Cloudflare’s terms, and respond promptly to abuse notifications.",
+      "Avoid relying on shared free subdomains for production services when you cannot control the domain’s reputation or ownership."
+    ],
+    "explanation": "An account action can affect more than one project. Keep your deployments legitimate, keep records of the domains you control, and follow the official remediation or appeal process if Cloudflare contacts you.",
+    "tag": [
+      "Account Security",
+      "Abuse Reports",
+      "Domains"
+    ]
+  }
+]

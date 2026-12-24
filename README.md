@@ -1,33 +1,32 @@
-# OMID-EDGE PANEL — Pages UI Edition
+# OMID-EDGE PANEL — Cloudflare Pages UI Edition (Full Audit v4)
 
-**OMIDIRAN · Free For All**
+This package is the full UI-audit refresh of the OMIDIRAN Pages interface. The primary panel palette is OMID violet/cyan, and user-visible interface copy is English.
 
-This package applies the OMID-EDGE PANEL product identity to the Pages UI while preserving the destination application's existing runtime behavior and third-party integrations.
+## v4 full-audit changes
 
-## Branding changes
+- Audited the five primary HTML pages for visible CJK text and text-bearing attributes; none remain in the static interface.
+- Added CJK-safe display handling for dynamic SubAPI/path-preset labels, public IP/location fields, proxy metadata, provider messages, and the external optimization-tool catalog.
+- Replaced inherited generic blue/indigo primary accents in links, buttons, selectors, helper dialogs, verification states, and local optimization tools with the OMID palette.
+- Preserved semantic green success, amber warning, and red error states. Official Cloudflare and Google logo colors remain unchanged.
+- Kept the login progress animation and green `Access Granted` state.
 
-- Unified the visible product name as **OMID-EDGE PANEL** across Admin, Login, configuration-error pages, page titles, subscription defaults, and QR export filenames.
-- Replaced the old upstream social/profile links in the Admin header with the OMIDIRAN GitHub and Telegram links.
-- Pointed version checks, source-copy, changelog, and Pages archive references to the OMIDIRAN repository.
-- Replaced user-facing “EdgeTunnel Worker” update messages with “OMID-EDGE Worker”.
+## Bundled UI data
 
-## Preserved behavior
+- `data/omid-node-config.json` — English display labels and descriptions; backend-facing schema property names are intentionally unchanged.
+- `data/omid-faq.json` — 10 locally bundled English FAQs.
+- `locations` — 298 location records with English city and region names; coordinates, country codes, and technical identifiers are preserved.
 
-- Existing Admin element IDs, routes, forms, and application scripts.
-- Login and authentication logic.
-- Existing API paths, protocol identifiers, Cloudflare host configuration, and third-party service endpoints required by the current features.
-- Historical log records in `admin/log.json` were not rewritten.
+## Deploy
 
-## External service dependencies
+Upload the contents of this repository to the target GitHub repository and connect that repository to Cloudflare Pages with the existing deployment settings. Keep the existing Worker/backend, `ADMIN` secret, KV binding, and runtime bindings unchanged.
 
-This release intentionally keeps third-party service hosts and datasets that the existing features use (for example subscription conversion, preferred-IP/ProxyIP, DNS, and external configuration lists). They are integrations, not product branding; replacing them with made-up OMIDIRAN endpoints would break functionality.
+## Compatibility and provenance
 
-## License and provenance
+- Chinese-named keys in `admin/config.json` and `data/omid-node-config.json` are internal data/backend schema keys, not UI labels. They remain unchanged for Worker compatibility.
+- Developer comments and historical log entries can retain source-language text; these are not part of the rendered UI.
+- Third-party subscription, IP/proxy list, DNS, and public-data endpoints remain operational dependencies. Their URLs are not replaced without a working authorized alternative.
+- Keep `LICENSE` and `THIRD-PARTY-NOTICES.md` with every distribution. Branding changes do not transfer authorship of upstream code.
 
-The application core is a modified derivative of the upstream EdgeTunnel project and is distributed under **GNU GPL-2.0**. The upstream copyright/license notices are retained in `LICENSE` and `THIRD-PARTY-NOTICES.md`. OMIDIRAN branding does not claim original authorship of the upstream core.
+## Validation status
 
-## Upload
-
-Upload the ZIP contents to the root of the target GitHub repository. The built-in update links now expect the public `main` branch of `https://github.com/omidiran-gaming/Omid-Edge-Panel` and these root paths: `worker.js` and `CHANGELOG`.
-
-This is a static UI/configuration package. Local checks do not replace a live Cloudflare deployment test.
+Inline JavaScript syntax, JSON parsing, static visible-text/attribute scans, selected dynamic display guards, brand-token checks, and ZIP integrity are validated locally. No live Cloudflare deployment or remote API integration test is claimed.

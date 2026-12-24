@@ -7,7 +7,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
 <title>Admin Dashboard</title>
-<!-- CDN 镜像优选：jsDelivr 的默认域名在国内（尤其移动网络）常被阻断，所以不写死任何一个域名
+<!-- CDN 镜像优选：jsDelivr 的默认域名在国内（尤其Mobile Network）常被阻断，所以不写死任何一个域名
 	     （写死只是把故障挪个地方），改为运行时并行探测：四个镜像同时探同一个 1KB 文件，谁先返回就用谁，
 	     三个资源全部从它加载。并发探测已经保证选中的是活的，因此不再保留逐级降级链。 -->
 <script data-cfasync="false">
@@ -184,7 +184,7 @@
 			function injectAll(base) {
 				mirror = base;
 				window.__cdnLibs.mirror = base;
-				// CSS 先发起；层叠顺序由插入位置保证，与下载完成顺序无关
+				// CSS 先发起；层叠顺序由插入Location保证，与下载完成顺序无关
 				loadAsset('css', LEAFLET_CSS_PATH, 'leaflet.css', null);
 				loadAsset('js', QRCODE_PATH, 'qrcode.min.js', 'qrcode');
 				loadAsset('js', LEAFLET_JS_PATH, 'leaflet.js', 'leaflet');
@@ -224,9 +224,9 @@
 <style>
 		/* 重构提取：多处重复的长取值统一改为变量（仅替换字面量，取值不变） */
 		:root {
-			--rf-background-1: linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%);
+			--rf-background-1: linear-gradient(135deg, #8b5cf6 0, #45e9f7 100%);
 			--rf-background-2: linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%);
-			--rf-background-3: linear-gradient(135deg, #faab41 0, #f6821f 100%);
+			--rf-background-3: linear-gradient(135deg, #45e9f7 0, #8b5cf6 100%);
 			--rf-background-4: linear-gradient(135deg, #10b981 0, #059669 100%);
 			--rf-background-5: linear-gradient(135deg, #ef4444 0, #dc2626 100%);
 			--rf-font-family-6: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -388,7 +388,7 @@
 			left: 0;
 			right: 0;
 			height: 4px;
-			background: linear-gradient(90deg, #faab41 0, #f6821f 50%, #faab41 100%);
+			background: linear-gradient(90deg, #45e9f7 0, #8b5cf6 50%, #45e9f7 100%);
 			background-size: 200% 100%;
 			animation: gradientShift 3s ease infinite;
 		}
@@ -434,10 +434,10 @@
 			gap: 5px;
 			height: 26px;
 			padding: 0 12px;
-			border: 1.5px solid rgba(246, 130, 31, 0.45);
+			border: 1.5px solid rgba(139, 92, 246, 0.45);
 			border-radius: 999px;
-			background: rgba(246, 130, 31, 0.10);
-			color: #ea7d17;
+			background: rgba(139, 92, 246, 0.10);
+			color: #8b5cf6;
 			font-size: 12.5px;
 			font-weight: 600;
 			line-height: 1;
@@ -453,11 +453,11 @@
 		}
 
 		.inline-hint-btn:hover {
-			background: linear-gradient(135deg, #faab41, #f6821f);
+			background: linear-gradient(135deg, #45e9f7, #8b5cf6);
 			color: #fff;
 			border-color: transparent;
 			transform: translateY(-1px);
-			box-shadow: 0 4px 12px rgba(246, 130, 31, 0.35);
+			box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
 		}
 
 		.inline-hint-btn:active {
@@ -465,7 +465,7 @@
 		}
 
 		.inline-hint-btn:focus-visible {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 2px
 		}
 
@@ -476,15 +476,15 @@
 
 		@keyframes hintPulse {
 			0% {
-				box-shadow: 0 0 0 0 rgba(246, 130, 31, 0.55)
+				box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.55)
 			}
 
 			70% {
-				box-shadow: 0 0 0 12px rgba(246, 130, 31, 0)
+				box-shadow: 0 0 0 12px rgba(139, 92, 246, 0)
 			}
 
 			100% {
-				box-shadow: 0 0 0 0 rgba(246, 130, 31, 0)
+				box-shadow: 0 0 0 0 rgba(139, 92, 246, 0)
 			}
 		}
 
@@ -517,8 +517,8 @@
 		.form-group select:focus,
 		.form-group textarea:focus {
 			outline: 0 !important;
-			border-color: #faab41 !important;
-			box-shadow: 0 0 0 4px rgba(250, 171, 65, 0.1) !important;
+			border-color: #45e9f7 !important;
+			box-shadow: 0 0 0 4px rgba(69, 233, 247, 0.1) !important;
 		}
 
 		.form-group input:disabled,
@@ -630,35 +630,35 @@
 
 		/* 页脚提示 */
 		.footer-hint a {
-			color: #faab41;
+			color: #45e9f7;
 			text-decoration: none;
 			font-weight: 500;
 			transition: color .3s ease
 		}
 
 		.footer-hint a:hover {
-			color: #f6821f
+			color: #8b5cf6
 		}
 
 		/* 段落内链接样式 */
 		p a {
-			color: #2196F3;
+			color: #8b5cf6;
 			text-decoration: none;
-			border-bottom: 1px solid rgba(33, 150, 243, 0.3);
+			border-bottom: 1px solid rgba(139, 92, 246, 0.3);
 			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 			font-weight: 500;
 			padding: 0 2px;
 		}
 
 		p a:hover {
-			color: #1976D2;
-			border-bottom-color: #1976D2;
-			background: rgba(33, 150, 243, 0.08);
+			color: #6d28d9;
+			border-bottom-color: #6d28d9;
+			background: rgba(139, 92, 246, 0.08);
 			border-radius: 2px
 		}
 
 		p a:active {
-			color: #0d47a1
+			color: #4c1d95
 		}
 
 		/* Modal 中的段落链接样式 */
@@ -674,7 +674,7 @@
 		}
 
 		.modal p a:active {
-			color: #0D47A1
+			color: #4c1d95
 		}
 
 		/* HOSTS badge 样式 */
@@ -682,19 +682,19 @@
 			display: inline-flex;
 			align-items: center;
 			padding: 6px 12px;
-			background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+			background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
 			color: #fff;
 			border-radius: 20px;
 			font-size: 12px;
 			font-weight: 500;
 			white-space: nowrap;
-			box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+			box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
 			transition: all 0.3s ease;
 		}
 
 		.hosts-badge:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4)
+			box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4)
 		}
 
 		html.dark-mode .hosts-badge {
@@ -773,7 +773,7 @@
 
 		.toast-info {
 			background: var(--rf-background-1);
-			box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3)
+			box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3)
 		}
 
 		/* UUID easter egg */
@@ -848,7 +848,7 @@
 		.uuid-rocket-fx {
 			z-index: 9000000002;
 			font-size: 24px;
-			filter: drop-shadow(0 8px 12px rgba(59, 130, 246, 0.45));
+			filter: drop-shadow(0 8px 12px rgba(139, 92, 246, 0.45));
 			animation: uuidRocketLaunch 0.62s cubic-bezier(0.18, 0.9, 0.32, 1) forwards;
 		}
 
@@ -1145,7 +1145,7 @@
 		.uuid-snippet-display-grid {
 			position: absolute;
 			inset: -20%;
-			background-image: linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+			background-image: linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
 			background-size: 26px 26px;
 			-webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 82%);
 			mask-image: radial-gradient(circle at center, #000 30%, transparent 82%);
@@ -1218,7 +1218,7 @@
 			height: 112px;
 			transform: translate(-50%, -50%) rotate(45deg);
 			border-radius: 24px;
-			background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(59, 130, 246, 0.14) 48%, rgba(168, 85, 247, 0.16));
+			background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(139, 92, 246, 0.14) 48%, rgba(168, 85, 247, 0.16));
 			border: 1px solid rgba(186, 230, 253, 0.18);
 			box-shadow: 0 0 34px rgba(56, 189, 248, 0.18), inset 0 0 26px rgba(255, 255, 255, 0.08);
 			animation: uuidSnippetCoreFloat 2.6s ease-in-out infinite;
@@ -1295,7 +1295,7 @@
 			--uuid-copy-progress: 0%;
 			background: linear-gradient(135deg, rgba(29, 78, 216, 0.92) 0, rgba(79, 70, 229, 0.92) 100%);
 			color: #fff;
-			box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(37, 99, 235, 0.24);
+			box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(139, 92, 246, 0.24);
 			transition: transform 0.18s ease, box-shadow 0.18s ease;
 		}
 
@@ -1309,7 +1309,7 @@
 		}
 
 		.btn-uuid-copy::before {
-			background: linear-gradient(90deg, rgba(34, 211, 238, 0.88) 0%, rgba(96, 165, 250, 0.94) 48%, rgba(192, 132, 252, 0.9) 100%);
+			background: linear-gradient(90deg, rgba(34, 211, 238, 0.88) 0%, rgba(69, 233, 247, 0.94) 48%, rgba(192, 132, 252, 0.9) 100%);
 			clip-path: inset(0 calc(100% - var(--uuid-copy-progress)) 0 0);
 			opacity: 0.9;
 			transition: clip-path 0.24s ease-out, opacity 0.24s ease;
@@ -1335,12 +1335,12 @@
 
 		.btn-uuid-copy:hover:not([disabled]) {
 			transform: translateY(-2px);
-			box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5)
+			box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5)
 		}
 
 		.btn-uuid-copy:active:not([disabled]) {
 			transform: translateY(0);
-			box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+			box-shadow: 0 2px 10px rgba(139, 92, 246, 0.4);
 			transition-duration: 0.06s;
 		}
 
@@ -1348,7 +1348,7 @@
 			opacity: 1;
 			cursor: wait;
 			transform: none;
-			color: #eff6ff;
+			color: #f5f3ff;
 			box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 22px rgba(14, 165, 233, 0.18);
 		}
 
@@ -1362,8 +1362,8 @@
 		}
 
 		.btn-uuid-copy[data-phase="ready"] {
-			background: linear-gradient(135deg, #2563eb 0, #1d4ed8 100%);
-			box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(37, 99, 235, 0.28);
+			background: linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%);
+			box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(139, 92, 246, 0.28);
 		}
 
 		.btn-uuid-copy[data-phase="ready"]::before {
@@ -1872,7 +1872,7 @@
 			left: 0;
 			right: 0;
 			bottom: 0;
-			background: linear-gradient(135deg, rgba(250, 171, 65, 0) 0%, rgba(246, 130, 31, 0) 100%);
+			background: linear-gradient(135deg, rgba(69, 233, 247, 0) 0%, rgba(139, 92, 246, 0) 100%);
 			opacity: 0;
 			transition: opacity 0.35s ease;
 			border-radius: 11px;
@@ -1880,9 +1880,9 @@
 
 		.social-link:hover {
 			transform: translateY(-4px) scale(1.05);
-			border-color: rgba(250, 171, 65, 0.5);
-			box-shadow: 0 8px 24px rgba(250, 171, 65, 0.25), 0 4px 12px rgba(246, 130, 31, 0.15);
-			color: #f6821f;
+			border-color: rgba(69, 233, 247, 0.5);
+			box-shadow: 0 8px 24px rgba(69, 233, 247, 0.25), 0 4px 12px rgba(139, 92, 246, 0.15);
+			color: #8b5cf6;
 		}
 
 		.social-link:hover::before {
@@ -1891,7 +1891,7 @@
 
 		.social-link:active {
 			transform: translateY(-2px) scale(1.02);
-			box-shadow: 0 4px 12px rgba(250, 171, 65, 0.2)
+			box-shadow: 0 4px 12px rgba(69, 233, 247, 0.2)
 		}
 
 		.social-link svg {
@@ -1912,7 +1912,7 @@
 		}
 
 		.social-link.theme-toggle:hover .sun-icon {
-			color: #faab41
+			color: #45e9f7
 		}
 
 		.social-link.theme-toggle:hover .moon-icon {
@@ -1942,14 +1942,14 @@
 			opacity: 1;
 		}
 
-		/* 返回顶部图标样式 */
-		.social-link[title="返回顶部"]:hover {
+		/* Back to top图标样式 */
+		.social-link[title="Back to top"]:hover {
 			color: #10b981;
 			border-color: rgba(16, 185, 129, 0.4);
 			box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25), 0 4px 12px rgba(5, 150, 105, 0.15);
 		}
 
-		.social-link[title="返回顶部"]:hover::before {
+		.social-link[title="Back to top"]:hover::before {
 			background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.04) 100%);
 			opacity: 1;
 		}
@@ -1978,7 +1978,7 @@
 		}
 
 		.social-link.social-version:focus-visible {
-			outline: 2px solid rgba(250, 171, 65, 0.65);
+			outline: 2px solid rgba(69, 233, 247, 0.65);
 			outline-offset: 2px
 		}
 
@@ -2060,15 +2060,15 @@
 			--vp-violet: #7c3aed;
 			--vp-violet-soft: rgba(147, 51, 234, 0.10);
 			--vp-violet-line: rgba(147, 51, 234, 0.28);
-			--vp-blue: #2563eb;
+			--vp-blue: #8b5cf6;
 			--vp-del-line: rgba(138, 112, 88, 0.58);
-			--vp-dep-accent: #d96a00;
+			--vp-dep-accent: #8b5cf6;
 			--vp-dep-bg: #fcfdff;
-			--vp-dep-bg-h: #fffaf6;
+			--vp-dep-bg-h: #f7f5ff;
 			--vp-dep-line: #dde5ef;
-			--vp-dep-ic-a: rgba(250, 171, 65, 0.20);
-			--vp-dep-ic-b: rgba(246, 130, 31, 0.09);
-			--vp-dep-ic-line: rgba(246, 130, 31, 0.22);
+			--vp-dep-ic-a: rgba(69, 233, 247, 0.20);
+			--vp-dep-ic-b: rgba(139, 92, 246, 0.09);
+			--vp-dep-ic-line: rgba(139, 92, 246, 0.22);
 			--vp-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', monospace;
 		}
 
@@ -2096,7 +2096,7 @@
 			top: 0;
 			height: 3px;
 			border-radius: 18px 18px 0 0;
-			background: linear-gradient(90deg, #faab41, #f6821f 50%, #faab41);
+			background: linear-gradient(90deg, #45e9f7, #8b5cf6 50%, #45e9f7);
 			opacity: 0.9;
 			pointer-events: none;
 		}
@@ -2124,8 +2124,8 @@
 			border-radius: 13px;
 			display: grid;
 			place-items: center;
-			background: linear-gradient(135deg, #faab41, #f6821f);
-			box-shadow: 0 10px 22px -10px rgba(246, 130, 31, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+			background: linear-gradient(135deg, #45e9f7, #8b5cf6);
+			box-shadow: 0 10px 22px -10px rgba(139, 92, 246, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 			font-size: 21px;
 			line-height: 1;
 		}
@@ -2447,7 +2447,7 @@
 
 		.version-info-actions .btn-version-copy:focus-visible,
 		.version-info-actions .btn-version-download:focus-visible {
-			outline: 2px solid rgba(246, 130, 31, 0.55);
+			outline: 2px solid rgba(139, 92, 246, 0.55);
 			outline-offset: -2px;
 		}
 
@@ -3178,12 +3178,12 @@
 		}
 
 		.checkbox-group input[type="checkbox"]:hover {
-			border-color: #faab41
+			border-color: #45e9f7
 		}
 
 		.checkbox-group input[type="checkbox"]:checked {
 			background: var(--rf-background-3);
-			border-color: #faab41
+			border-color: #45e9f7
 		}
 
 		.checkbox-group input[type="checkbox"]:checked::after {
@@ -3541,7 +3541,7 @@
 
 		html.dark-mode .header {
 			background: rgba(39, 39, 39, 0.95);
-			border-image: linear-gradient(90deg, #faab41 0, #f6821f 50%, #faab41 100%) 1;
+			border-image: linear-gradient(90deg, #45e9f7 0, #8b5cf6 50%, #45e9f7 100%) 1;
 		}
 
 		html.dark-mode .module {
@@ -3657,7 +3657,7 @@
 			box-shadow: 0 8px 24px rgba(42, 171, 238, 0.3), 0 4px 12px rgba(34, 158, 217, 0.2);
 		}
 
-		html.dark-mode .social-link[title="返回顶部"]:hover {
+		html.dark-mode .social-link[title="Back to top"]:hover {
 			color: #34d399;
 			border-color: rgba(52, 211, 153, 0.5);
 			box-shadow: 0 8px 24px rgba(52, 211, 153, 0.3), 0 4px 12px rgba(16, 185, 129, 0.2);
@@ -3722,15 +3722,15 @@
 			--vp-violet: #c4b5fd;
 			--vp-violet-soft: rgba(147, 51, 234, 0.18);
 			--vp-violet-line: rgba(196, 181, 253, 0.32);
-			--vp-blue: #93c5fd;
-			--vp-del-line: rgba(209, 182, 147, 0.7);
-			--vp-dep-accent: #fbbf24;
+			--vp-blue: #45e9f7;
+			--vp-del-line: rgba(196, 181, 253, 0.7);
+			--vp-dep-accent: #a78bfa;
 			--vp-dep-bg: #212121;
-			--vp-dep-bg-h: #2a2620;
+			--vp-dep-bg-h: #2b2542;
 			--vp-dep-line: #383838;
-			--vp-dep-ic-a: rgba(251, 191, 36, 0.16);
-			--vp-dep-ic-b: rgba(251, 191, 36, 0.05);
-			--vp-dep-ic-line: rgba(251, 191, 36, 0.20);
+			--vp-dep-ic-a: rgba(139, 92, 246, 0.22);
+			--vp-dep-ic-b: rgba(69, 233, 247, 0.12);
+			--vp-dep-ic-line: rgba(167, 139, 250, 0.30);
 			background: var(--vp-surface);
 			color: var(--vp-ink-1);
 			border-color: rgba(255, 255, 255, 0.07);
@@ -3884,14 +3884,14 @@
 
 		/* 暗模式段落内链接样式 */
 		html.dark-mode p a {
-			color: #64B5F6;
+			color: #45e9f7;
 			border-bottom-color: rgba(100, 181, 246, 0.4)
 		}
 
 		html.dark-mode p a:hover,
 		html.dark-mode .modal p a:hover {
-			color: #90CAF9;
-			border-bottom-color: #90CAF9;
+			color: #c4b5fd;
+			border-bottom-color: #c4b5fd;
 			background: rgba(100, 181, 246, 0.12);
 		}
 
@@ -3901,7 +3901,7 @@
 
 		/* 暗模式 Modal 中的段落链接样式 */
 		html.dark-mode .modal p a {
-			color: #64B5F6;
+			color: #45e9f7;
 			border-bottom-color: rgba(100, 181, 246, 0.4)
 		}
 
@@ -3965,7 +3965,7 @@
 			padding: 25px 30px;
 			border-radius: 16px;
 			border-top: 4px solid;
-			border-image: linear-gradient(90deg, #faab41 0, #f6821f 50%, #faab41 100%) 1;
+			border-image: linear-gradient(90deg, #45e9f7 0, #8b5cf6 50%, #45e9f7 100%) 1;
 		}
 
 		.header-title h1 {
@@ -4065,19 +4065,19 @@
 		}
 
 		.module-icon--usage {
-			--ic-light: #f6821f;
+			--ic-light: #8b5cf6;
 			--ic-dark: #fb923c;
 			--ic-rgb: 246, 130, 31
 		}
 
 		.module-icon--network {
-			--ic-light: #0ea5e9;
+			--ic-light: #45e9f7;
 			--ic-dark: #38bdf8;
 			--ic-rgb: 14, 165, 233
 		}
 
 		.module-icon--link {
-			--ic-light: #6366f1;
+			--ic-light: #8b5cf6;
 			--ic-dark: #818cf8;
 			--ic-rgb: 99, 102, 241
 		}
@@ -4133,8 +4133,8 @@
 		.module.collapsed .collapse-icon,
 		.module.network-detail-collapsed .collapse-icon {
 			transform: rotate(90deg);
-			background: #fff7ed;
-			border-color: #fed7aa;
+			background: #f5f3ff;
+			border-color: #c4b5fd;
 			fill: #ea580c;
 			box-shadow: 0 2px 6px -4px rgba(234, 88, 12, 0.7);
 		}
@@ -4248,13 +4248,13 @@
 		#proxyIPSection .proxyip-input-box.proxyip-picker-open .proxyip-picker-trigger,
 		#echModule .ech-picker-box.proxyip-picker-open .proxyip-picker-trigger {
 			color: #b45309;
-			background: rgba(250, 171, 65, .1);
+			background: rgba(69, 233, 247, .1);
 		}
 
 		#proxyIPSection .proxyip-picker-trigger:focus-visible,
 		#echModule .proxyip-picker-trigger:focus-visible,
 		.proxyip-picker-item:focus-visible {
-			outline: 2px solid #faab41;
+			outline: 2px solid #45e9f7;
 			outline-offset: -2px;
 		}
 
@@ -4271,8 +4271,8 @@
 
 		.proxyip-input-box.proxyip-picker-open #proxyIP,
 		.ech-picker-box.proxyip-picker-open>input[type="text"] {
-			border-color: #faab41 !important;
-			box-shadow: 0 0 0 3px rgba(250, 171, 65, .1) !important;
+			border-color: #45e9f7 !important;
+			box-shadow: 0 0 0 3px rgba(69, 233, 247, .1) !important;
 		}
 
 		/* 悬浮面板：fixed 定位，left/top/width 全部由 JS 依据 .proxyip-input-box 的 getBoundingClientRect 计算——与文本框等宽等位、正下方 6px； 下方空间不足且上方更大时翻转到输入框上方（.proxyip-picker-panel-flip） */
@@ -4386,11 +4386,11 @@
 
 		/* 推荐条目：琥珀弱底常驻，不加胶囊徽章 */
 		.proxyip-picker-item.recommended {
-			background: rgba(250, 171, 65, .12)
+			background: rgba(69, 233, 247, .12)
 		}
 
 		.proxyip-picker-item.recommended:hover {
-			background: rgba(250, 171, 65, .12);
+			background: rgba(69, 233, 247, .12);
 			filter: brightness(1.06)
 		}
 
@@ -4500,13 +4500,13 @@
 		html.dark-mode #echModule .proxyip-picker-trigger:hover,
 		html.dark-mode #proxyIPSection .proxyip-input-box.proxyip-picker-open .proxyip-picker-trigger,
 		html.dark-mode #echModule .ech-picker-box.proxyip-picker-open .proxyip-picker-trigger {
-			color: #faab41;
-			background: rgba(250, 171, 65, .15);
+			color: #45e9f7;
+			background: rgba(69, 233, 247, .15);
 		}
 
 		html.dark-mode .proxyip-input-box.proxyip-picker-open #proxyIP,
 		html.dark-mode .ech-picker-box.proxyip-picker-open>input[type="text"] {
-			box-shadow: 0 0 0 3px rgba(250, 171, 65, .15) !important;
+			box-shadow: 0 0 0 3px rgba(69, 233, 247, .15) !important;
 		}
 
 		html.dark-mode #proxyIPPresetPanel,
@@ -4530,7 +4530,7 @@
 		}
 
 		html.dark-mode .proxyip-picker-group-label.accent {
-			color: #faab41
+			color: #45e9f7
 		}
 
 		html.dark-mode .proxyip-picker-count {
@@ -4544,7 +4544,7 @@
 
 		html.dark-mode .proxyip-picker-item.recommended,
 		html.dark-mode .proxyip-picker-item.recommended:hover {
-			background: rgba(250, 171, 65, .15);
+			background: rgba(69, 233, 247, .15);
 		}
 
 		html.dark-mode .proxyip-picker-name,
@@ -4556,7 +4556,7 @@
 		}
 
 		html.dark-mode .proxyip-picker-item.recommended .proxyip-picker-name {
-			color: #faab41
+			color: #45e9f7
 		}
 
 		html.dark-mode .proxyip-picker-domain {
@@ -4564,7 +4564,7 @@
 		}
 
 		html.dark-mode .proxyip-picker-check {
-			color: #faab41
+			color: #45e9f7
 		}
 
 		html.dark-mode .proxyip-picker-foot {
@@ -4574,7 +4574,7 @@
 
 		html.dark-mode .proxyip-input-box #proxyIP.proxyip-picker-flash,
 		html.dark-mode .ech-picker-box>input[type="text"].ech-picker-flash {
-			color: #faab41 !important;
+			color: #45e9f7 !important;
 		}
 
 		/* ========== ECH 预设下拉：完全复用上方 .proxyip-picker-* 视觉 ========== 两个 ECH form-group 是 display:grid（200px 1fr），.ech-picker-box 直接作网格项； 右侧留给 44px 触发按钮的留白必须用 ID 提权——移动端媒体查询里的 .module .form-group input 会覆盖普通类的 padding（PROXYIP 靠 #proxyIP 的 ID 压过去） */
@@ -4631,7 +4631,7 @@
 
 		.grpc-ua-action:hover,
 		.grpc-ua-action:focus-visible {
-			color: #3b82f6
+			color: #8b5cf6
 		}
 
 		.readonly-wrapper {
@@ -4694,14 +4694,14 @@
 		}
 
 		.readonly-wrapper input[readonly]:hover {
-			border-color: #faab41;
+			border-color: #45e9f7;
 			background-color: #fff
 		}
 
 		.readonly-wrapper input[readonly]:focus {
 			outline: 0 !important;
-			border-color: #faab41 !important;
-			box-shadow: 0 0 0 4px rgba(250, 171, 65, 0.1) !important;
+			border-color: #45e9f7 !important;
+			box-shadow: 0 0 0 4px rgba(69, 233, 247, 0.1) !important;
 		}
 
 		.copy-btn {
@@ -4753,7 +4753,7 @@
 			display: inline-block;
 			width: 16px;
 			height: 16px;
-			border: 2px solid #faab41;
+			border: 2px solid #45e9f7;
 			border-top-color: transparent;
 			border-radius: 50%;
 			animation: rotate 0.6s linear infinite;
@@ -5624,9 +5624,9 @@
 		/* 抖动开始之前刻意不给任何视觉反馈：没有进度环、没有按下缩放、没有描边变色。 彩蛋是隐藏的，长按的第一秒必须和普通点击完全一样，否则太容易被试出来 */
 		.social-link.tg-egg-shaking,
 		.social-link.tg-egg-hot {
-			border-color: rgba(246, 130, 31, 0.75);
-			color: #f6821f;
-			box-shadow: 0 0 0 3px rgba(246, 130, 31, 0.16), 0 8px 22px rgba(246, 130, 31, 0.32);
+			border-color: rgba(139, 92, 246, 0.75);
+			color: #8b5cf6;
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16), 0 8px 22px rgba(139, 92, 246, 0.32);
 		}
 
 		.social-link.tg-egg-shaking {
@@ -5687,10 +5687,10 @@
 		}
 
 		.social-link.tg-egg-glowing {
-			border-color: rgba(246, 130, 31, 0.85);
-			color: #f6821f;
+			border-color: rgba(139, 92, 246, 0.85);
+			color: #8b5cf6;
 			/* 只叠静态光晕，绝不能写成 animation —— 抖动是 transform 动画， 同一元素上再挂一个 animation 会把它顶掉，图标就停住了 */
-			box-shadow: 0 0 0 4px rgba(250, 171, 65, 0.16), 0 10px 28px rgba(246, 130, 31, 0.42);
+			box-shadow: 0 0 0 4px rgba(69, 233, 247, 0.16), 0 10px 28px rgba(139, 92, 246, 0.42);
 		}
 
 		/* 爆开的 emoji：固定定位挂 body，避免被 .social-link 的 overflow 裁掉 */
@@ -5821,7 +5821,7 @@
 			left: 0;
 			height: 2px;
 			z-index: 3;
-			background: linear-gradient(90deg, #faab41 0%, #f6821f 32%, #2aabee 100%);
+			background: linear-gradient(90deg, #45e9f7 0%, #8b5cf6 32%, #2aabee 100%);
 		}
 
 		#tgEasterEggModal .tg-proxy-head {
@@ -5831,7 +5831,7 @@
 			gap: 12px;
 			padding: 18px 18px 14px;
 			border-bottom: 1px solid #eef1f6;
-			background: linear-gradient(135deg, rgba(250, 171, 65, 0.10), rgba(42, 171, 238, 0.11) 72%);
+			background: linear-gradient(135deg, rgba(69, 233, 247, 0.10), rgba(42, 171, 238, 0.11) 72%);
 		}
 
 		#tgEasterEggModal .tg-proxy-chip {
@@ -5865,7 +5865,7 @@
 			font-weight: 600;
 			letter-spacing: 0.14em;
 			text-transform: uppercase;
-			color: #f6821f;
+			color: #8b5cf6;
 		}
 
 		#tgEasterEggModal .tg-proxy-title {
@@ -6170,9 +6170,9 @@
 			font-weight: 600;
 			cursor: pointer;
 			/* 纯色兜底，避免个别环境不支持渐变时按钮变透明 */
-			background-color: #f6821f;
-			background-image: linear-gradient(135deg, #faab41, #f6821f);
-			box-shadow: 0 8px 20px rgba(246, 130, 31, 0.32);
+			background-color: #8b5cf6;
+			background-image: linear-gradient(135deg, #45e9f7, #8b5cf6);
+			box-shadow: 0 8px 20px rgba(139, 92, 246, 0.32);
 			transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s ease, filter 0.22s ease;
 		}
 
@@ -6184,13 +6184,13 @@
 
 		#tgEasterEggModal .tg-proxy-import:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 12px 26px rgba(246, 130, 31, 0.42);
+			box-shadow: 0 12px 26px rgba(139, 92, 246, 0.42);
 			filter: saturate(1.08);
 		}
 
 		#tgEasterEggModal .tg-proxy-import:active {
 			transform: translateY(0);
-			box-shadow: 0 4px 12px rgba(246, 130, 31, 0.32)
+			box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32)
 		}
 
 		/* 致谢行：比原脚注小半档、链接色深一档 + 极细下划线，可点但不与主按钮抢层级 */
@@ -6240,7 +6240,7 @@
 
 		html.dark-mode #tgEasterEggModal .tg-proxy-head {
 			border-bottom-color: #333;
-			background: linear-gradient(135deg, rgba(250, 171, 65, 0.14), rgba(42, 171, 238, 0.16) 72%);
+			background: linear-gradient(135deg, rgba(69, 233, 247, 0.14), rgba(42, 171, 238, 0.16) 72%);
 		}
 
 		html.dark-mode #tgEasterEggModal .tg-proxy-subtitle,
@@ -6381,17 +6381,17 @@
 		.btn-api-optimize {
 			background: var(--rf-background-1);
 			color: #fff;
-			box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4)
+			box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4)
 		}
 
 		.btn-api-optimize:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5)
+			box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5)
 		}
 
 		.btn-api-optimize:active {
 			transform: translateY(0);
-			box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4)
+			box-shadow: 0 2px 10px rgba(139, 92, 246, 0.4)
 		}
 
 		.btn-chain-proxy {
@@ -6998,10 +6998,10 @@
 			display: none;
 			margin-top: 12px;
 			padding: 11px 12px;
-			border: 1px dashed #fdba74;
+			border: 1px dashed #c4b5fd;
 			border-radius: 9px;
-			background: #fff7ed;
-			color: #c2410c;
+			background: #f5f3ff;
+			color: #6d28d9;
 			font-size: 12.5px;
 			line-height: 1.5;
 			text-align: left;
@@ -7014,7 +7014,7 @@
 		html.dark-mode .chain-lib-empty {
 			border-color: rgba(251, 146, 60, 0.45);
 			background: rgba(194, 65, 12, 0.14);
-			color: #fdba74
+			color: #c4b5fd
 		}
 
 		.chain-verify-meta {
@@ -7216,7 +7216,7 @@
 
 		.btn-append-results:hover:not([disabled]) {
 			transform: translateY(-2px);
-			box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5)
+			box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5)
 		}
 
 		.btn-close-api {
@@ -7254,17 +7254,17 @@
 
 		.btn-ech-help {
 			background: var(--rf-background-1);
-			box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3)
+			box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3)
 		}
 
 		.btn-ech-help:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5)
+			box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5)
 		}
 
 		.btn-ech-help:active {
 			transform: translateY(0);
-			box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4)
+			box-shadow: 0 2px 10px rgba(139, 92, 246, 0.4)
 		}
 
 		.proxyip-help-modal {
@@ -7308,8 +7308,8 @@
 			--cip-ink: #0f172a;
 			--cip-ink-2: #334155;
 			--cip-ink-3: #64748b;
-			--cip-accent: #2563eb;
-			--cip-accent-soft: rgba(37, 99, 235, 0.08);
+			--cip-accent: #8b5cf6;
+			--cip-accent-soft: rgba(139, 92, 246, 0.10);
 			--cip-code-bg: #f8fafc;
 			--cip-code-ink: #1e293b;
 			--cip-tok-host: #1558c9;
@@ -7326,13 +7326,13 @@
 			--cip-ink: #edeef0;
 			--cip-ink-2: #c3c7ce;
 			--cip-ink-3: #8d939d;
-			--cip-accent: #60a5fa;
-			--cip-accent-soft: rgba(96, 165, 250, 0.12);
+			--cip-accent: #45e9f7;
+			--cip-accent-soft: rgba(69, 233, 247, 0.12);
 			--cip-code-bg: #101216;
 			--cip-code-ink: #d7dae0;
 			--cip-tok-host: #7db4ff;
 			--cip-tok-port: #c4b5fd;
-			--cip-tok-note: #fdba74;
+			--cip-tok-note: #c4b5fd;
 			--cip-ok: #4ade80;
 		}
 
@@ -7750,16 +7750,16 @@
 			padding: 0 20px;
 			border: 0;
 			border-radius: 9px;
-			background: #2563eb;
+			background: #8b5cf6;
 			color: #fff;
 			font-size: 12.5px;
 			font-weight: 650;
-			box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+			box-shadow: 0 2px 8px rgba(139, 92, 246, 0.28);
 			transition: all 0.15s ease;
 		}
 
 		#authTokenHelpModal[data-mode="customIPs"] .btn-close-modal:hover {
-			background: #1d4ed8;
+			background: #6d28d9;
 			transform: translateY(-1px)
 		}
 
@@ -7784,7 +7784,7 @@
 				bottom: 0;
 				width: 100%;
 				max-width: none;
-				/* 固定高度：两个分段（示例/填写规则）内容高度不同， 若按内容自适应会导致抽屉高度与关闭按钮位置不一致（切换时跳动） */
+				/* 固定高度：两个分段（示例/填写规则）内容高度不同， 若按内容自适应会导致抽屉高度与关闭按钮Location不一致（切换时跳动） */
 				height: 92vh;
 				padding: 14px 16px calc(12px + env(safe-area-inset-bottom, 0px));
 				border-radius: 18px 18px 0 0;
@@ -7948,7 +7948,7 @@
 		}
 
 		.node-uuid {
-			background: linear-gradient(135deg, #3b82f6, #1d4ed8)
+			background: linear-gradient(135deg, #8b5cf6, #6d28d9)
 		}
 
 		.node-token {
@@ -7966,7 +7966,7 @@
 		}
 
 		.logic-node.active-uuid {
-			outline: 2px solid #3b82f6;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 3px
 		}
 
@@ -8029,14 +8029,14 @@
 			margin-top: 12px;
 			padding: 12px 16px;
 			border-radius: 10px;
-			background: #fff7ed;
+			background: #f5f3ff;
 			border-left: 4px solid #f97316;
 			color: #9a3412;
 			font-size: 13px;
 		}
 
 		.auth-help-tip strong {
-			color: #c2410c
+			color: #6d28d9
 		}
 
 		/* 暗色模式适配 */
@@ -8062,7 +8062,7 @@
 		html.dark-mode .auth-help-tip {
 			background: rgba(124, 45, 18, 0.2);
 			border-color: #ea580c;
-			color: #fdba74
+			color: #c4b5fd
 		}
 
 		html.dark-mode .auth-help-modal .auth-help-summary strong {
@@ -8249,7 +8249,7 @@
 		}
 
 		.proxyip-route-card.direct {
-			border-left: 4px solid #0ea5e9
+			border-left: 4px solid #45e9f7
 		}
 
 		.proxyip-route-card.proxy {
@@ -8278,7 +8278,7 @@
 		}
 
 		.proxyip-doc-link {
-			color: #2563eb;
+			color: #8b5cf6;
 			font-weight: 700;
 			text-decoration: underline;
 			text-underline-offset: 2px
@@ -8355,13 +8355,13 @@
 		}
 
 		.proxyip-route-node.entry {
-			background: #eff6ff;
-			border-color: #bfdbfe
+			background: #f5f3ff;
+			border-color: #ddd6fe
 		}
 
 		.proxyip-route-node.worker {
-			background: #fff7ed;
-			border-color: #fed7aa
+			background: #f5f3ff;
+			border-color: #c4b5fd
 		}
 
 		.proxyip-route-node.proxy-node {
@@ -8469,12 +8469,12 @@
 
 		html.dark-mode .proxyip-route-node.entry {
 			background: #172554;
-			border-color: #1d4ed8
+			border-color: #6d28d9
 		}
 
 		html.dark-mode .proxyip-route-node.worker {
 			background: #431407;
-			border-color: #c2410c
+			border-color: #6d28d9
 		}
 
 		html.dark-mode .proxyip-route-node.proxy-node {
@@ -8488,7 +8488,7 @@
 		}
 
 		html.dark-mode .proxyip-doc-link {
-			color: #93c5fd
+			color: #45e9f7
 		}
 
 		html.dark-mode .proxyip-seen-by {
@@ -8524,18 +8524,18 @@
 
 		html.dark-mode .btn-ech-help:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5)
+			box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5)
 		}
 
 		html.dark-mode .inline-hint-btn {
-			border-color: rgba(246, 130, 31, 0.5);
-			background: rgba(246, 130, 31, 0.15);
+			border-color: rgba(139, 92, 246, 0.5);
+			background: rgba(139, 92, 246, 0.15);
 			color: #fb923c
 		}
 
 		html.dark-mode .inline-hint-btn:hover {
 			color: #fff;
-			box-shadow: 0 4px 12px rgba(246, 130, 31, 0.4)
+			box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4)
 		}
 
 		html.dark-mode .api-optimize-modal,
@@ -9212,7 +9212,7 @@
 		}
 
 		.skipverify-link {
-			color: #1976d2;
+			color: #6d28d9;
 			text-decoration: none;
 			font-weight: 500;
 			transition: all 0.3s ease
@@ -9240,7 +9240,7 @@
 		}
 
 		html.dark-mode .skipverify-link {
-			color: #64b5f6
+			color: #45e9f7
 		}
 
 		html.dark-mode .skipverify-link:hover {
@@ -9481,14 +9481,14 @@
 		}
 
 		#subAPISelect:hover {
-			border-color: #3b82f6;
-			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1)
+			border-color: #8b5cf6;
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1)
 		}
 
 		#subAPISelect:focus {
 			outline: none;
-			border-color: #3b82f6;
-			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2)
+			border-color: #8b5cf6;
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2)
 		}
 
 		html.dark-mode #subAPISelect {
@@ -9498,13 +9498,13 @@
 		}
 
 		html.dark-mode #subAPISelect:hover {
-			border-color: #60a5fa;
-			box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1)
+			border-color: #45e9f7;
+			box-shadow: 0 0 0 3px rgba(69, 233, 247, 0.1)
 		}
 
 		html.dark-mode #subAPISelect:focus {
-			border-color: #60a5fa;
-			box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2)
+			border-color: #45e9f7;
+			box-shadow: 0 0 0 3px rgba(69, 233, 247, 0.2)
 		}
 
 		/* 节点链接输入包装器 */
@@ -9521,8 +9521,8 @@
 			--t1: #101828;
 			--t2: #556070;
 			--t3: #8a94a4;
-			--brand: #2563eb;
-			--brand-2: #1d4ed8;
+			--brand: #8b5cf6;
+			--brand-2: #6d28d9;
 			--ok: #15803d;
 			--ok-bg: #f0fdf4;
 			--ok-line: #bbf7d0;
@@ -9558,8 +9558,8 @@
 			--t1: #f0f4f9;
 			--t2: #a7b1c0;
 			--t3: #7b8696;
-			--brand: #60a5fa;
-			--brand-2: #3b82f6;
+			--brand: #45e9f7;
+			--brand-2: #8b5cf6;
 			--ok: #4ade80;
 			--ok-bg: rgba(74, 222, 128, .10);
 			--ok-line: rgba(74, 222, 128, .28);
@@ -9617,8 +9617,8 @@
 			border-radius: 11px;
 			display: grid;
 			place-items: center;
-			background: linear-gradient(140deg, rgba(96, 165, 250, .20), rgba(59, 130, 246, .06));
-			border: 1px solid rgba(96, 165, 250, .26);
+			background: linear-gradient(140deg, rgba(69, 233, 247, .20), rgba(139, 92, 246, .06));
+			border: 1px solid rgba(69, 233, 247, .26);
 			color: var(--brand);
 		}
 
@@ -9800,7 +9800,7 @@
 		}
 
 		.echdlg h3.hero mark {
-			background: linear-gradient(transparent 62%, rgba(96, 165, 250, .28) 62%);
+			background: linear-gradient(transparent 62%, rgba(69, 233, 247, .28) 62%);
 			color: inherit;
 			padding: 0 2px;
 		}
@@ -10329,8 +10329,8 @@
 			border-radius: 7px;
 			display: grid;
 			place-items: center;
-			background: linear-gradient(140deg, rgba(96, 165, 250, .22), rgba(59, 130, 246, .07));
-			border: 1px solid rgba(96, 165, 250, .28);
+			background: linear-gradient(140deg, rgba(69, 233, 247, .22), rgba(139, 92, 246, .07));
+			border: 1px solid rgba(69, 233, 247, .28);
 			color: var(--brand);
 			font-size: 11.5px;
 			font-weight: 800;
@@ -10532,8 +10532,8 @@
 			margin-top: 16px;
 			padding: 15px;
 			border-radius: 14px;
-			border: 1px solid rgba(96, 165, 250, .30);
-			background: linear-gradient(140deg, rgba(96, 165, 250, .11), rgba(59, 130, 246, .03) 62%), var(--surface);
+			border: 1px solid rgba(69, 233, 247, .30);
+			background: linear-gradient(140deg, rgba(69, 233, 247, .11), rgba(139, 92, 246, .03) 62%), var(--surface);
 		}
 
 		.echdlg .tool-ico {
@@ -10544,7 +10544,7 @@
 			display: grid;
 			place-items: center;
 			background: var(--dlg-bg);
-			border: 1px solid rgba(96, 165, 250, .3);
+			border: 1px solid rgba(69, 233, 247, .3);
 			color: var(--brand);
 		}
 
@@ -10612,15 +10612,15 @@
 
 		.echdlg .btn.primary,
 		.echdlg .btn-primary {
-			background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+			background: linear-gradient(135deg, #8b5cf6, #6d28d9);
 			color: #fff;
-			box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .7);
+			box-shadow: 0 6px 16px -6px rgba(139, 92, 246, .7);
 		}
 
 		.echdlg .btn.primary:hover,
 		.echdlg .btn-primary:hover {
 			transform: translateY(-1px);
-			box-shadow: 0 10px 22px -8px rgba(37, 99, 235, .85);
+			box-shadow: 0 10px 22px -8px rgba(139, 92, 246, .85);
 		}
 
 		/* 覆盖通用 .btn-primary 的高光扫过伪元素 */
@@ -10637,7 +10637,7 @@
 		.echdlg .btn.ghost:hover {
 			border-color: var(--brand);
 			color: var(--t1);
-			background: rgba(96, 165, 250, .07)
+			background: rgba(69, 233, 247, .07)
 		}
 
 		.echdlg .btn:focus-visible {
@@ -10880,7 +10880,7 @@
 
 		/* 「稳定」徽章：橘黄色系，呼应 Cloudflare 品牌色 */
 		.optimize-card-badge-orange {
-			background: linear-gradient(135deg, #fbad41 0, #f6821f 100%)
+			background: linear-gradient(135deg, #45e9f7 0, #8b5cf6 100%)
 		}
 
 		.optimize-card-online:hover {
@@ -10889,13 +10889,13 @@
 		}
 
 		.optimize-card-local:hover {
-			border-color: #6366f1;
+			border-color: #8b5cf6;
 			background: linear-gradient(180deg, #eef2ff 0, #f8fafc 100%)
 		}
 
 		/* 在线优选域名卡片：悬停天蓝色提示可跳转 */
 		.optimize-card-domain:hover {
-			border-color: #0ea5e9;
+			border-color: #45e9f7;
 			background: linear-gradient(180deg, #f0f9ff 0, #f8fafc 100%)
 		}
 
@@ -10960,12 +10960,12 @@
 		}
 
 		html.dark-mode .optimize-card-local:hover {
-			border-color: #6366f1;
+			border-color: #8b5cf6;
 			background: rgba(99, 102, 241, .16)
 		}
 
 		html.dark-mode .optimize-card-domain:hover {
-			border-color: #0ea5e9;
+			border-color: #45e9f7;
 			background: rgba(14, 165, 233, .16)
 		}
 
@@ -11000,14 +11000,14 @@
 		}
 
 		.local-optimize-modal::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, #a5b4fc, #6366f1);
+			background: linear-gradient(180deg, #a5b4fc, #8b5cf6);
 			border-radius: 999px;
 			border: 2px solid transparent;
 			background-clip: padding-box;
 		}
 
 		.local-optimize-modal::-webkit-scrollbar-thumb:hover {
-			background: linear-gradient(180deg, #818cf8, #4f46e5)
+			background: linear-gradient(180deg, #818cf8, #6d28d9)
 		}
 
 		.local-optimize-title {
@@ -11074,9 +11074,9 @@
 		}
 
 		.local-ui-filter-btn.is-active {
-			background: #4f46e5;
+			background: #6d28d9;
 			color: #fff;
-			border-color: #4f46e5
+			border-color: #6d28d9
 		}
 
 		@keyframes localToolFadeIn {
@@ -11110,7 +11110,7 @@
 		}
 
 		.local-tool-card:hover {
-			border-color: #6366f1;
+			border-color: #8b5cf6;
 			box-shadow: 0 8px 20px rgba(23, 32, 51, .08)
 		}
 
@@ -11129,7 +11129,7 @@
 
 		.local-tool-author {
 			font-size: 12px;
-			color: #4f46e5;
+			color: #6d28d9;
 			background: #eef2ff;
 			padding: 2px 8px;
 			border-radius: 999px
@@ -11224,7 +11224,7 @@
 
 		.local-tool-github:hover {
 			transform: translateY(-1px);
-			box-shadow: 0 6px 16px rgba(37, 99, 235, .35)
+			box-shadow: 0 6px 16px rgba(139, 92, 246, .35)
 		}
 
 		.local-tools-loading,
@@ -11290,9 +11290,9 @@
 		}
 
 		html.dark-mode .local-ui-filter-btn.is-active {
-			background: #4f46e5;
+			background: #6d28d9;
 			color: #fff;
-			border-color: #4f46e5
+			border-color: #6d28d9
 		}
 
 		html.dark-mode .local-tool-card {
@@ -11301,7 +11301,7 @@
 		}
 
 		html.dark-mode .local-tool-card:hover {
-			border-color: #6366f1
+			border-color: #8b5cf6
 		}
 
 		html.dark-mode .local-tool-author {
@@ -12182,20 +12182,20 @@
 
 		.ip-text.clickable {
 			cursor: pointer;
-			color: #2196F3
+			color: #8b5cf6
 		}
 
 		.ip-text.clickable:hover {
-			color: #1976D2
+			color: #6d28d9
 		}
 
 		html.dark-mode .ip-text.clickable {
-			color: #64B5F6
+			color: #45e9f7
 		}
 
 		html.dark-mode .ip-text.clickable:hover,
 		html.dark-mode .grpc-modal-link:hover {
-			color: #90CAF9
+			color: #c4b5fd
 		}
 
 		.ip-text .error {
@@ -12319,7 +12319,7 @@
 			font-size: 20px;
 			font-weight: 800;
 			margin: 0;
-			background: linear-gradient(135deg, #f6821f 0%, #faab41 100%);
+			background: linear-gradient(135deg, #8b5cf6 0%, #45e9f7 100%);
 			-webkit-background-clip: text;
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
@@ -12435,7 +12435,7 @@
 		.ip-detail-section-title {
 			font-size: 14px;
 			font-weight: 700;
-			color: #f6821f;
+			color: #8b5cf6;
 			text-transform: uppercase;
 			letter-spacing: 1px;
 			margin-bottom: 16px;
@@ -12514,7 +12514,7 @@
 		}
 
 		.badge-info {
-			background: #3b82f6;
+			background: #8b5cf6;
 			color: white
 		}
 
@@ -12583,7 +12583,7 @@
 			display: flex;
 			align-items: center;
 			gap: 4px;
-			color: #f6821f;
+			color: #8b5cf6;
 		}
 
 		.ip-detail-popup-item {
@@ -12695,8 +12695,8 @@
 		}
 
 		html.dark-mode .badge-info {
-			background-color: #0d47a1;
-			color: #64b5f6
+			background-color: #4c1d95;
+			color: #45e9f7
 		}
 
 		html.dark-mode .badge-warning {
@@ -12778,7 +12778,7 @@
 			line-height: 1.6;
 		}
 
-		/* 气泡位置调整类 */
+		/* 气泡Location调整类 */
 		.score-tooltip.tooltip-bottom {
 			display: none
 		}
@@ -12923,19 +12923,19 @@
 
 		/* 链接 */
 		.grpc-modal-link {
-			color: #2196F3;
+			color: #8b5cf6;
 			text-decoration: underline;
 			text-underline-offset: 2px;
 			transition: color 0.2s ease
 		}
 
 		.grpc-modal-link:hover {
-			color: #1976D2
+			color: #6d28d9
 		}
 
 		/* 暗色模式：仅链接提亮，其余自动跟随 CSS 变量 */
 		html.dark-mode .grpc-modal-link {
-			color: #64B5F6
+			color: #45e9f7
 		}
 
 		.sstls-modal-requirements {
@@ -12980,7 +12980,7 @@
 			margin: 0 0 6px 0;
 			font-size: 13px;
 			font-weight: 700;
-			color: #1d4ed8
+			color: #6d28d9
 		}
 
 		.sstls-modal-note p {
@@ -13004,7 +13004,7 @@
 		.sstls-modal-confirm-btn:hover {
 			transform: translateY(-2px);
 			box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45);
-			background: linear-gradient(135deg, #f59e0b 0%, #c2410c 100%);
+			background: linear-gradient(135deg, #f59e0b 0%, #6d28d9 100%);
 		}
 
 		.sstls-modal-confirm-btn:active {
@@ -13019,13 +13019,13 @@
 		}
 
 		html.dark-mode .sstls-modal-note {
-			background: linear-gradient(180deg, rgba(14, 116, 144, 0.22) 0%, rgba(30, 64, 175, 0.18) 100%);
+			background: linear-gradient(180deg, rgba(14, 116, 144, 0.22) 0%, rgba(139, 92, 246, 0.18) 100%);
 			border-color: rgba(125, 211, 252, 0.45);
 		}
 
 		html.dark-mode .sstls-modal-note-title,
 		html.dark-mode .sstls-modal-note p {
-			color: #dbeafe
+			color: #cffafe
 		}
 
 		html.dark-mode .sstls-modal-confirm-btn {
@@ -13191,8 +13191,8 @@
 		.network-card:hover,
 		.latency-card:hover {
 			transform: translateY(-4px) scale(1.02);
-			border-color: #f6821f;
-			box-shadow: 0 12px 20px rgba(246, 130, 31, 0.15);
+			border-color: #8b5cf6;
+			box-shadow: 0 12px 20px rgba(139, 92, 246, 0.15);
 		}
 
 		.network-card-title {
@@ -13249,7 +13249,7 @@
 		}
 
 		.cf-subtitle-v6 {
-			color: #3b82f6
+			color: #8b5cf6
 		}
 
 		.cf-subtitle-sep {
@@ -13345,8 +13345,8 @@
 
 		.ip-text.clickable.is-loading::after {
 			background-image: none;
-			border: 2px solid rgba(33, 150, 243, 0.25);
-			border-top-color: #2196F3;
+			border: 2px solid rgba(139, 92, 246, 0.25);
+			border-top-color: #8b5cf6;
 			border-radius: 50%;
 			opacity: 1;
 			transform: translateY(-50%);
@@ -13355,7 +13355,7 @@
 
 		html.dark-mode .ip-text.clickable.is-loading::after {
 			border-color: rgba(144, 202, 249, 0.25);
-			border-top-color: #90CAF9
+			border-top-color: #c4b5fd
 		}
 
 		@keyframes ipIconSpin {
@@ -13432,7 +13432,7 @@
 
 		.latency-card:hover .latency-card-icon-wrapper {
 			background: white;
-			border-color: #f6821f;
+			border-color: #8b5cf6;
 			transform: rotate(5deg)
 		}
 
@@ -13467,20 +13467,20 @@
 			white-space: nowrap
 		}
 
-		.latency-card-region[data-region="国内"] {
+		.latency-card-region[data-region="Domestic"] {
 			color: #16a34a
 		}
 
-		.latency-card-region[data-region="国际"] {
-			color: #3b82f6
+		.latency-card-region[data-region="International"] {
+			color: #8b5cf6
 		}
 
-		html.dark-mode .latency-card-region[data-region="国内"] {
+		html.dark-mode .latency-card-region[data-region="Domestic"] {
 			color: #4ade80
 		}
 
-		html.dark-mode .latency-card-region[data-region="国际"] {
-			color: #60a5fa
+		html.dark-mode .latency-card-region[data-region="International"] {
+			color: #45e9f7
 		}
 
 		.latency-status {
@@ -13492,7 +13492,7 @@
 			font-size: 1.6rem;
 			font-weight: 800;
 			font-style: italic;
-			color: #f6821f;
+			color: #8b5cf6;
 			text-shadow: var(--bg-secondary);
 			z-index: 3;
 		}
@@ -13526,7 +13526,7 @@
 
 		.ecg-path {
 			fill: none;
-			stroke: #f6821f;
+			stroke: #8b5cf6;
 			stroke-width: 3.5;
 			stroke-linecap: round;
 			stroke-linejoin: round;
@@ -13553,8 +13553,8 @@
 		}
 
 		.ecg-cursor {
-			fill: #f6821f;
-			filter: drop-shadow(0 0 5px #f6821f)
+			fill: #8b5cf6;
+			filter: drop-shadow(0 0 5px #8b5cf6)
 		}
 
 		/* GitHub logo 在浅色模式下显示为黑色 */
@@ -13596,9 +13596,9 @@
 		/* 说明：内部结构类名统一 hosts-dm-* 前缀，避免与页面既有样式撞名； 旧的一套 hosts-edit-* 内部类名与 btn-hosts-* 按钮类名已随 textarea 方案整体废弃（全文件无其他引用）。 容器写成 .modal.hosts-edit-modal 复合选择器提高特异性：768px / 480px 断点里通用 .modal 的 padding、border-radius 会覆盖过来（那几条规则其他弹窗共用，不能动），这里压住它。 */
 		.modal.hosts-edit-modal {
 			/* 局部令牌：只在弹窗作用域内生效，不新增全局 CSS 变量 */
-			--hosts-dm-accent-1: #faab41;
-			--hosts-dm-accent-2: #f6821f;
-			--hosts-dm-accent-soft: rgba(246, 130, 31, 0.10);
+			--hosts-dm-accent-1: #45e9f7;
+			--hosts-dm-accent-2: #8b5cf6;
+			--hosts-dm-accent-soft: rgba(139, 92, 246, 0.10);
 			--hosts-dm-text-3: #9ca3af;
 			--hosts-dm-line-strong: #d8dde5;
 			--hosts-dm-row-bg: #f7f8fa;
@@ -13608,7 +13608,7 @@
 			--hosts-dm-danger: #dc2626;
 			--hosts-dm-danger-bg: #fef2f2;
 			--hosts-dm-ok: #16a34a;
-			/* 加权态文字色：--hosts-dm-accent-2(#f6821f) 当正文色在浅底上偏亮，单独给一个可读的深橙 */
+			/* 加权态文字色：--hosts-dm-accent-2(#8b5cf6) 当正文色在浅底上偏亮，单独给一个可读的深橙 */
 			--hosts-dm-accent-ink: #b45309;
 			--hosts-dm-wt-w: 70px;
 			/* 权重控件宽 */
@@ -13649,7 +13649,7 @@
 			place-items: center;
 			border-radius: 11px;
 			background: linear-gradient(135deg, var(--hosts-dm-accent-1) 0, var(--hosts-dm-accent-2) 100%);
-			box-shadow: 0 6px 16px -6px rgba(246, 130, 31, 0.6);
+			box-shadow: 0 6px 16px -6px rgba(139, 92, 246, 0.6);
 			color: #fff;
 		}
 
@@ -13740,7 +13740,7 @@
 
 		.hosts-dm-field:focus-within {
 			border-color: var(--hosts-dm-accent-2);
-			box-shadow: 0 0 0 3px rgba(246, 130, 31, 0.14)
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14)
 		}
 
 		.hosts-dm-field.is-error {
@@ -13821,12 +13821,12 @@
 		.hosts-dm-btn-primary {
 			color: #fff;
 			background: linear-gradient(135deg, var(--hosts-dm-accent-1) 0, var(--hosts-dm-accent-2) 100%);
-			box-shadow: 0 6px 18px -8px rgba(246, 130, 31, 0.8);
+			box-shadow: 0 6px 18px -8px rgba(139, 92, 246, 0.8);
 		}
 
 		.hosts-dm-btn-primary:hover {
 			transform: translateY(-1px);
-			box-shadow: 0 10px 24px -8px rgba(246, 130, 31, 0.85)
+			box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.85)
 		}
 
 		.hosts-dm-btn-ghost {
@@ -13842,7 +13842,7 @@
 		.hosts-dm-btn-outline {
 			color: var(--hosts-dm-accent-2);
 			background: transparent;
-			border: 1.5px solid rgba(246, 130, 31, 0.42);
+			border: 1.5px solid rgba(139, 92, 246, 0.42);
 			box-shadow: none;
 		}
 
@@ -14054,7 +14054,7 @@
 			}
 
 			40% {
-				background: rgba(246, 130, 31, 0.16)
+				background: rgba(139, 92, 246, 0.16)
 			}
 		}
 
@@ -14094,8 +14094,8 @@
 
 		/* 加权态（weight ≥ 2）才转橙：权重 1 是默认值，整列发橙会让人以为每一行都改过 */
 		.hosts-dm-weight.is-boost {
-			background: rgba(246, 130, 31, 0.075);
-			border-color: rgba(246, 130, 31, 0.52)
+			background: rgba(139, 92, 246, 0.075);
+			border-color: rgba(139, 92, 246, 0.52)
 		}
 
 		.wt-btn {
@@ -14326,7 +14326,7 @@
 		/* 权重控件是复合控件：键盘焦点落在内部的输入框上，描边要画在容器上 */
 		.hosts-dm-weight:focus-within {
 			border-color: var(--hosts-dm-accent-2);
-			box-shadow: 0 0 0 3px rgba(246, 130, 31, 0.14)
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14)
 		}
 
 		/* --- 窄屏（≤640px）：弹窗全宽，输入框独占一行，行操作折到第二行 --- */
@@ -14487,8 +14487,8 @@
 
 		/* 节点域名管理弹窗：暗色令牌（只覆盖颜色，尺寸沿用浅色规则） */
 		html.dark-mode .modal.hosts-edit-modal {
-			--hosts-dm-accent-soft: rgba(250, 171, 65, 0.12);
-			--hosts-dm-accent-ink: #faab41;
+			--hosts-dm-accent-soft: rgba(69, 233, 247, 0.12);
+			--hosts-dm-accent-ink: #45e9f7;
 			--hosts-dm-text-3: #6b7280;
 			--hosts-dm-line-strong: #3a3e46;
 			/* 行卡片比面板 (#181b20) 亮一档，靠亮度阶梯而不是亮度相同来分层次。 实测：行 #23272f vs 面板 = 1.1531（≥1.15 验收线，留 0.0031 余量）， hover #2b2f38 = 1.2877，与行之间仍有明显跳变 */
@@ -14538,11 +14538,11 @@
 
 		html.dark-mode .hosts-dm-btn-outline {
 			color: var(--hosts-dm-accent-1);
-			border-color: rgba(250, 171, 65, 0.42)
+			border-color: rgba(69, 233, 247, 0.42)
 		}
 
 		html.dark-mode .hosts-dm-btn-outline:hover {
-			background: rgba(250, 171, 65, 0.12);
+			background: rgba(69, 233, 247, 0.12);
 			border-color: var(--hosts-dm-accent-1)
 		}
 
@@ -14578,8 +14578,8 @@
 		}
 
 		html.dark-mode .hosts-dm-weight.is-boost {
-			background: rgba(250, 171, 65, 0.1);
-			border-color: rgba(250, 171, 65, 0.5)
+			background: rgba(69, 233, 247, 0.1);
+			border-color: rgba(69, 233, 247, 0.5)
 		}
 
 		html.dark-mode .hosts-dm-pct {
@@ -14610,8 +14610,8 @@
 		}
 
 		.line-editor:focus-within {
-			border-color: #3b82f6;
-			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1)
+			border-color: #8b5cf6;
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1)
 		}
 
 		.line-editor .gutter {
@@ -14766,21 +14766,21 @@
 			--hl-p-hysteria2: #ea580c;
 			--hl-p-hysteria: #f97316;
 			--hl-p-tuic: #10b981;
-			--hl-p-net: #4f46e5;
-			--hl-p-other: #0d9488;
+			--hl-p-net: #6d28d9;
+			--hl-p-other: #6d28d9;
 			--hl-p-comment: #d97706;
 			--hl-chain: #4d7c0f;
 		}
 
 		/* 高亮配色变量（深色主题覆盖） */
 		html.dark-mode #subCustomEditor {
-			--hl-p-vless: #60a5fa;
+			--hl-p-vless: #45e9f7;
 			--hl-p-vmess: #22d3ee;
 			--hl-p-trojan: #f87171;
 			--hl-p-ss: #a78bfa;
 			--hl-p-ssr: #e879f9;
 			--hl-p-hysteria2: #fb923c;
-			--hl-p-hysteria: #fdba74;
+			--hl-p-hysteria: #c4b5fd;
 			--hl-p-tuic: #34d399;
 			--hl-p-net: #818cf8;
 			--hl-p-other: #2dd4bf;
@@ -14875,20 +14875,20 @@
 		/* 启用高亮后 textarea 正文透明化，透出高亮层颜色；保留光标与选区 */
 		#subCustomEditor textarea {
 			color: transparent !important;
-			caret-color: #2563eb
+			caret-color: #8b5cf6
 		}
 
 		html.dark-mode #subCustomEditor textarea {
-			caret-color: #3b82f6
+			caret-color: #8b5cf6
 		}
 
 		#subCustomEditor textarea::selection {
-			background: rgba(59, 130, 246, 0.25);
+			background: rgba(139, 92, 246, 0.25);
 			color: transparent
 		}
 
 		html.dark-mode #subCustomEditor textarea::selection {
-			background: rgba(59, 130, 246, 0.35);
+			background: rgba(139, 92, 246, 0.35);
 			color: transparent
 		}
 
@@ -15664,8 +15664,8 @@
 		}
 
 		.xmux-modal {
-			--xmux-accent: #f6821f;
-			--xmux-accent-soft: rgba(246, 130, 31, 0.28);
+			--xmux-accent: #8b5cf6;
+			--xmux-accent-soft: rgba(139, 92, 246, 0.28);
 			--xmux-line: #e5e7eb;
 			--xmux-surface: #f8fafc;
 			--xmux-surface-raised: #ffffff;
@@ -15795,7 +15795,7 @@
 		.xmux-field input:focus {
 			outline: 0;
 			border-color: var(--xmux-accent);
-			box-shadow: 0 0 0 3px rgba(250, 171, 65, 0.16)
+			box-shadow: 0 0 0 3px rgba(69, 233, 247, 0.16)
 		}
 
 		.xmux-field input:disabled {
@@ -15838,7 +15838,7 @@
 
 		@keyframes xmuxConflictFlash {
 			0% {
-				box-shadow: 0 0 0 0 rgba(246, 130, 31, 0.65)
+				box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.65)
 			}
 
 			45% {
@@ -15846,7 +15846,7 @@
 			}
 
 			100% {
-				box-shadow: 0 0 0 0 rgba(246, 130, 31, 0)
+				box-shadow: 0 0 0 0 rgba(139, 92, 246, 0)
 			}
 		}
 
@@ -15902,11 +15902,11 @@
 
 		/* ==================== 节点配置向导 ==================== */
 
-		/* 视觉规范：admin/_design/node-config-wizard-v2.html（组件前缀 nw-） 色值全部沿用页面既有 token，不新增 CSS 变量： 品牌渐变 #faab41 → #f6821f、品牌文字 #c2410c、浅橙底 #fff7ed、描边 #e5e7eb、 正文 #1f2937、次级 #667085、深色面板 rgba(39,39,39,.95) / 描边 #333 */
+		/* 视觉规范：admin/_design/node-config-wizard-v2.html（组件前缀 nw-） 色值全部沿用页面既有 token，不新增 CSS 变量： 品牌渐变 #45e9f7 → #8b5cf6、品牌文字 #6d28d9、浅橙底 #f5f3ff、描边 #e5e7eb、 正文 #1f2937、次级 #667085、深色面板 rgba(39,39,39,.95) / 描边 #333 */
 
 		/* ---------- 右下角浮动入口（双功能：配置向导 + 常见问题） ---------- */
 
-		/* 结构：.nw-fabwrap（负责定位） > [ .nw-fab-menu（绝对定位，不占布局）, .nw-fab（负责视觉） ] 拖拽 / 位置记忆 / 边界钳制的目标都是 wrap，按钮只画外观（详见文件末尾的新增样式块）。 仅在任一份数据拉取成功后出现：display:none → .show 任何尺寸测量都必须发生在 .show 之后（display:none 时量不到） */
+		/* 结构：.nw-fabwrap（负责定位） > [ .nw-fab-menu（绝对定位，不占布局）, .nw-fab（负责视觉） ] 拖拽 / Location记忆 / 边界钳制的目标都是 wrap，按钮只画外观（详见文件末尾的新增样式块）。 仅在任一份数据拉取成功后出现：display:none → .show 任何尺寸测量都必须发生在 .show 之后（display:none 时量不到） */
 		.nw-fab {
 			position: relative;
 			display: flex;
@@ -15929,7 +15929,7 @@
 			user-select: none;
 			-webkit-user-select: none;
 			-webkit-touch-callout: none;
-			/* 拖到贴近右边缘时 left 固定，固定定位的 width:auto 会退化成 shrink-to-fit 把文字挤成多行， nowrap 让 min-content = 整行宽度，按钮尺寸才不会被拖拽位置改变 */
+			/* 拖到贴近右边缘时 left 固定，固定定位的 width:auto 会退化成 shrink-to-fit 把文字挤成多行， nowrap 让 min-content = 整行宽度，按钮尺寸才不会被拖拽Location改变 */
 			white-space: nowrap;
 		}
 
@@ -15958,7 +15958,7 @@
 			height: 15px;
 			border-radius: 50%;
 			background: #fff;
-			color: #f6821f;
+			color: #8b5cf6;
 			font-size: 10px;
 			font-weight: 900;
 			line-height: 15px;
@@ -16068,10 +16068,10 @@
 
 		.nw-fab:focus-visible {
 			outline: 0;
-			box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(246, 130, 31, .55), 0 12px 26px rgba(16, 24, 40, .18);
+			box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(139, 92, 246, .55), 0 12px 26px rgba(16, 24, 40, .18);
 		}
 
-		/* 拖拽态：位置改由 wrap 的 inline left/top 接管，这里的 transform 只做视觉放大。 animation:none 是必需的：.nw-fabwrap.show .nw-fab 的 nwFabIn 带 fill-mode:both， 动画层优先级高于普通声明，不清掉的话 scale 会被动画残留的 transform 覆盖 */
+		/* 拖拽态：Location改由 wrap 的 inline left/top 接管，这里的 transform 只做视觉放大。 animation:none 是必需的：.nw-fabwrap.show .nw-fab 的 nwFabIn 带 fill-mode:both， 动画层优先级高于普通声明，不清掉的话 scale 会被动画残留的 transform 覆盖 */
 		.nw-fabwrap.is-dragging {
 			cursor: grabbing
 		}
@@ -16146,9 +16146,9 @@
 			border-radius: 11px;
 			display: grid;
 			place-items: center;
-			background: #fff7ed;
-			border: 1px solid #fed7aa;
-			color: #c2410c;
+			background: #f5f3ff;
+			border: 1px solid #c4b5fd;
+			color: #6d28d9;
 		}
 
 		.nw-mark svg {
@@ -16206,7 +16206,7 @@
 		}
 
 		.nw-x:focus-visible {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 2px
 		}
 
@@ -16283,12 +16283,12 @@
 		.nw-btn-primary {
 			background: var(--rf-background-3);
 			color: #fff;
-			box-shadow: 0 6px 16px rgba(246, 130, 31, .28)
+			box-shadow: 0 6px 16px rgba(139, 92, 246, .28)
 		}
 
 		.nw-btn-primary:hover:not(:disabled) {
 			transform: translateY(-1px);
-			box-shadow: 0 10px 22px rgba(246, 130, 31, .36)
+			box-shadow: 0 10px 22px rgba(139, 92, 246, .36)
 		}
 
 		.nw-btn-primary:active:not(:disabled) {
@@ -16309,7 +16309,7 @@
 
 		.nw-btn-ghost:hover {
 			background: #ffedd5;
-			color: #c2410c
+			color: #6d28d9
 		}
 
 		.nw-btn-text {
@@ -16319,8 +16319,8 @@
 		}
 
 		.nw-btn-text:hover {
-			color: #c2410c;
-			background: #fff7ed
+			color: #6d28d9;
+			background: #f5f3ff
 		}
 
 		.nw-btn-sm {
@@ -16331,7 +16331,7 @@
 		}
 
 		.nw-btn:focus-visible {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 2px
 		}
 
@@ -16347,7 +16347,7 @@
 
 		/* 浅色底上的旋转圈：品牌橙描边 */
 		.nw-spin-brand {
-			border-color: rgba(246, 130, 31, .3);
+			border-color: rgba(139, 92, 246, .3);
 			border-top-color: currentColor
 		}
 
@@ -16374,9 +16374,9 @@
 			flex: 0 0 auto;
 			padding: 2px 6px;
 			border-radius: 6px;
-			background: #fff7ed;
-			border: 1px solid #fed7aa;
-			color: #c2410c;
+			background: #f5f3ff;
+			border: 1px solid #c4b5fd;
+			color: #6d28d9;
 			font-family: 'Fira Code', 'Consolas', monospace;
 			font-size: 10.5px;
 			font-weight: 700;
@@ -16399,7 +16399,7 @@
 		}
 
 		.nw-q-hint.is-req {
-			color: #c2410c
+			color: #6d28d9
 		}
 
 		/* Q1 二选一卡片：label 包原生 radio，点击与键盘都走浏览器默认行为 */
@@ -16427,12 +16427,12 @@
 		}
 
 		.nw-choice:hover {
-			border-color: #fed7aa;
-			background: #fff7ed
+			border-color: #c4b5fd;
+			background: #f5f3ff
 		}
 
 		.nw-choice:focus-within {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 2px
 		}
 
@@ -16503,9 +16503,9 @@
 		}
 
 		.nw-choice[aria-checked="true"] {
-			border-color: #f6821f;
-			background: #fff7ed;
-			box-shadow: 0 0 0 3px rgba(246, 130, 31, .1)
+			border-color: #8b5cf6;
+			background: #f5f3ff;
+			box-shadow: 0 0 0 3px rgba(139, 92, 246, .1)
 		}
 
 		.nw-choice[aria-checked="true"] .nw-choice-ic {
@@ -16514,13 +16514,13 @@
 		}
 
 		.nw-choice[aria-checked="true"] .nw-choice-txt b {
-			color: #c2410c
+			color: #6d28d9
 		}
 
 		.nw-choice[aria-checked="true"] .nw-choice-check,
 		html.dark-mode .nw-choice[aria-checked="true"] .nw-choice-check {
-			background: #f6821f;
-			border-color: #f6821f;
+			background: #8b5cf6;
+			border-color: #8b5cf6;
 		}
 
 		.nw-choice[aria-checked="true"] .nw-choice-check svg {
@@ -16568,12 +16568,12 @@
 
 		.nw-seg-btn[aria-pressed="true"] {
 			background: #fff;
-			color: #c2410c;
+			color: #6d28d9;
 			box-shadow: 0 1px 2px rgba(16, 24, 40, .05)
 		}
 
 		.nw-seg-btn:focus-visible {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 1px
 		}
 
@@ -16666,9 +16666,9 @@
 			flex: 0 0 auto;
 			padding: 1px 6px;
 			border-radius: 6px;
-			background: #fff7ed;
-			border: 1px solid #fed7aa;
-			color: #c2410c;
+			background: #f5f3ff;
+			border: 1px solid #c4b5fd;
+			color: #6d28d9;
 			font-family: 'Fira Code', 'Consolas', monospace;
 			font-size: 10.5px;
 			font-style: normal;
@@ -16705,9 +16705,9 @@
 		}
 
 		.nw-chip-back:hover {
-			border-color: #fed7aa;
-			color: #c2410c;
-			background: #fff7ed
+			border-color: #c4b5fd;
+			color: #6d28d9;
+			background: #f5f3ff
 		}
 
 		.nw-chip-back svg {
@@ -16721,7 +16721,7 @@
 		}
 
 		.nw-chip-back:focus-visible {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 2px
 		}
 
@@ -16755,9 +16755,9 @@
 		}
 
 		.nw-status.is-loading {
-			background: #fff7ed;
-			border-color: #fed7aa;
-			color: #c2410c
+			background: #f5f3ff;
+			border-color: #c4b5fd;
+			color: #6d28d9
 		}
 
 		.nw-status.is-ok {
@@ -16804,13 +16804,13 @@
 		}
 
 		.nw-tpl:hover {
-			border-color: #fed7aa;
-			background: #fff7ed;
-			box-shadow: 0 6px 18px rgba(246, 130, 31, .12)
+			border-color: #c4b5fd;
+			background: #f5f3ff;
+			box-shadow: 0 6px 18px rgba(139, 92, 246, .12)
 		}
 
 		.nw-tpl:focus-visible {
-			outline: 2px solid #f6821f;
+			outline: 2px solid #8b5cf6;
 			outline-offset: 2px
 		}
 
@@ -16860,7 +16860,7 @@
 			align-items: center;
 			gap: 6px;
 			min-width: 0;
-			--nw-bar: linear-gradient(90deg, #faab41 0, #f6821f 100%);
+			--nw-bar: linear-gradient(90deg, #45e9f7 0, #8b5cf6 100%);
 		}
 
 		.nw-dim>i {
@@ -17015,7 +17015,7 @@
 		}
 
 		.nw-tpl:hover .nw-go {
-			color: #c2410c;
+			color: #6d28d9;
 			transform: translateY(-50%) translateX(2px)
 		}
 
@@ -17092,9 +17092,9 @@
 			border-radius: 14px;
 			display: grid;
 			place-items: center;
-			background: #fff7ed;
-			border: 1px solid #fed7aa;
-			color: #c2410c;
+			background: #f5f3ff;
+			border: 1px solid #c4b5fd;
+			color: #6d28d9;
 		}
 
 		.nw-empty-ic.is-err {
@@ -17159,9 +17159,9 @@
 			border-radius: 13px;
 			display: grid;
 			place-items: center;
-			background: #fff7ed;
-			border: 1px solid #fed7aa;
-			color: #c2410c;
+			background: #f5f3ff;
+			border: 1px solid #c4b5fd;
+			color: #6d28d9;
 		}
 
 		.nw-cf-ic svg {
@@ -17196,8 +17196,8 @@
 			gap: 10px;
 			padding: 10px 12px;
 			border-radius: 12px;
-			background: #fff7ed;
-			border: 1px solid #fed7aa;
+			background: #f5f3ff;
+			border: 1px solid #c4b5fd;
 			text-align: left;
 		}
 
@@ -17208,7 +17208,7 @@
 		.nw-cf-target .t-name {
 			font-size: 12.5px;
 			font-weight: 700;
-			color: #c2410c;
+			color: #6d28d9;
 			word-break: break-word
 		}
 
@@ -17224,7 +17224,7 @@
 			font-family: 'Fira Code', 'Consolas', monospace;
 			font-size: 11px;
 			font-weight: 700;
-			color: #c2410c;
+			color: #6d28d9;
 			opacity: .7;
 		}
 
@@ -17334,9 +17334,9 @@
 		html.dark-mode .nw-empty-ic,
 		html.dark-mode .nw-q-num,
 		html.dark-mode .nw-res-title em {
-			background: rgba(246, 130, 31, .14);
-			border-color: rgba(246, 130, 31, .36);
-			color: #fdba74;
+			background: rgba(139, 92, 246, .14);
+			border-color: rgba(139, 92, 246, .36);
+			color: #c4b5fd;
 		}
 
 		html.dark-mode .nw-prog,
@@ -17368,14 +17368,14 @@
 		html.dark-mode .nw-choice[aria-checked="true"],
 		html.dark-mode .nw-tpl:hover,
 		html.dark-mode .nw-chip-back:hover {
-			background: rgba(246, 130, 31, .16);
-			border-color: #f6821f;
+			background: rgba(139, 92, 246, .16);
+			border-color: #8b5cf6;
 		}
 
 		html.dark-mode .nw-choice[aria-checked="true"] .nw-choice-txt b,
 		html.dark-mode .nw-chip-back:hover,
 		html.dark-mode .nw-rating-overall>b {
-			color: #fdba74;
+			color: #c4b5fd;
 		}
 
 		html.dark-mode .nw-choice-ic,
@@ -17394,9 +17394,9 @@
 		}
 
 		html.dark-mode .nw-seg-btn[aria-pressed="true"] {
-			background: rgba(246, 130, 31, .22);
-			color: #fdba74;
-			box-shadow: inset 0 0 0 1px rgba(246, 130, 31, .36);
+			background: rgba(139, 92, 246, .22);
+			color: #c4b5fd;
+			box-shadow: inset 0 0 0 1px rgba(139, 92, 246, .36);
 		}
 
 		html.dark-mode .nw-note {
@@ -17412,9 +17412,9 @@
 		}
 
 		html.dark-mode .nw-status.is-loading {
-			background: rgba(246, 130, 31, .12);
-			border-color: rgba(246, 130, 31, .35);
-			color: #fdba74;
+			background: rgba(139, 92, 246, .12);
+			border-color: rgba(139, 92, 246, .35);
+			color: #c4b5fd;
 		}
 
 		html.dark-mode .nw-status.is-ok {
@@ -17447,8 +17447,8 @@
 		}
 
 		html.dark-mode .nw-btn-ghost:hover {
-			background: rgba(246, 130, 31, .18);
-			color: #fdba74
+			background: rgba(139, 92, 246, .18);
+			color: #c4b5fd
 		}
 
 		html.dark-mode .nw-btn-text {
@@ -17456,8 +17456,8 @@
 		}
 
 		html.dark-mode .nw-btn-text:hover {
-			background: rgba(246, 130, 31, .14);
-			color: #fdba74
+			background: rgba(139, 92, 246, .14);
+			color: #c4b5fd
 		}
 
 		html.dark-mode .nw-rating {
@@ -17504,7 +17504,7 @@
 		}
 
 		html.dark-mode .nw-q-hint.is-req {
-			color: #fdba74
+			color: #c4b5fd
 		}
 
 		html.dark-mode .nw-sk {
@@ -17517,13 +17517,13 @@
 		}
 
 		html.dark-mode .nw-cf-target {
-			background: rgba(246, 130, 31, .14);
-			border-color: rgba(246, 130, 31, .36)
+			background: rgba(139, 92, 246, .14);
+			border-color: rgba(139, 92, 246, .36)
 		}
 
 		html.dark-mode .nw-cf-target .t-name,
 		html.dark-mode .nw-cf-target .t-id {
-			color: #fdba74
+			color: #c4b5fd
 		}
 
 		html.dark-mode .nw-cf-target .t-meta {
@@ -17531,7 +17531,7 @@
 		}
 
 		html.dark-mode .nw-fab:focus-visible {
-			box-shadow: 0 0 0 3px #272727, 0 0 0 6px rgba(246, 130, 31, .55), 0 12px 26px rgba(16, 24, 40, .28);
+			box-shadow: 0 0 0 3px #272727, 0 0 0 6px rgba(139, 92, 246, .55), 0 12px 26px rgba(16, 24, 40, .28);
 		}
 
 		/* ---------- 窄屏 ---------- */
@@ -17601,7 +17601,7 @@
 				padding: 14px 16px 16px
 			}
 
-			/* 抽屉贴底后要给 iPhone 手势条留位置，否则会压住主按钮 */
+			/* 抽屉贴底后要给 iPhone 手势条留Location，否则会压住主按钮 */
 			.nw-foot {
 				padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px))
 			}
@@ -17699,14 +17699,14 @@
 
 		/* ==================== 双功能悬浮入口 + 常见问题汇总 ==================== */
 
-		/* 设计源：admin/_design/faq-wizard-redesign.html - 入口：.nw-fabwrap（负责定位 / 拖拽 / 位置记忆）> [ .nw-fab-menu（绝对定位，不占布局）, .nw-fab（负责视觉） ] - 弹窗：沿用 nw-shell / nw-head / nw-mark / nw-body / nw-foot / nw-btn，新增类前缀 qa-* - 颜色 token 只收敛在本组件内（--hc-*），不写进 :root，避免污染页面其它模块 */
+		/* 设计源：admin/_design/faq-wizard-redesign.html - 入口：.nw-fabwrap（负责定位 / 拖拽 / Location记忆）> [ .nw-fab-menu（绝对定位，不占布局）, .nw-fab（负责视觉） ] - 弹窗：沿用 nw-shell / nw-head / nw-mark / nw-body / nw-foot / nw-btn，新增类前缀 qa-* - 颜色 token 只收敛在本组件内（--hc-*），不写进 :root，避免污染页面其它模块 */
 		.nw-fabwrap,
 		#edtFaqModal {
-			--hc-brand-1: #faab41;
-			--hc-brand-2: #f6821f;
-			--hc-brand-ink: #c2410c;
-			--hc-brand-soft: #fff7ed;
-			--hc-brand-line: #fed7aa;
+			--hc-brand-1: #45e9f7;
+			--hc-brand-2: #8b5cf6;
+			--hc-brand-ink: #6d28d9;
+			--hc-brand-soft: #f5f3ff;
+			--hc-brand-line: #c4b5fd;
 			--hc-surface: #fff;
 			--hc-surface-2: #f8fafc;
 			--hc-line: #e5e7eb;
@@ -17721,9 +17721,9 @@
 
 		html.dark-mode .nw-fabwrap,
 		html.dark-mode #edtFaqModal {
-			--hc-brand-ink: #fdba74;
-			--hc-brand-soft: rgba(246, 130, 31, .14);
-			--hc-brand-line: rgba(246, 130, 31, .36);
+			--hc-brand-ink: #c4b5fd;
+			--hc-brand-soft: rgba(139, 92, 246, .14);
+			--hc-brand-line: rgba(139, 92, 246, .36);
 			--hc-surface: rgba(39, 39, 39, .95);
 			--hc-surface-2: rgba(255, 255, 255, .04);
 			--hc-line: #333;
@@ -17736,7 +17736,7 @@
 			--hc-chip: rgba(255, 255, 255, .08);
 		}
 
-		/* ---------- 定位容器：拖拽 / 边界钳制 / 位置记忆都作用在它身上 ---------- */
+		/* ---------- 定位容器：拖拽 / 边界钳制 / Location记忆都作用在它身上 ---------- */
 		.nw-fabwrap {
 			position: fixed;
 			right: 24px;
@@ -18093,7 +18093,7 @@
 			background: var(--hc-brand-soft)
 		}
 
-		/* 选中态用「浅橙底 + 深橙字」而不是渐变白字： 12px 白字压 #f6821f 只有 2.58:1，达不到 AA；浅橙底是 4.88:1 */
+		/* 选中态用「浅橙底 + 深橙字」而不是渐变白字： 12px 白字压 #8b5cf6 只有 2.58:1，达不到 AA；浅橙底是 4.88:1 */
 		.qa-chip[aria-pressed="true"] {
 			background: var(--hc-brand-soft);
 			border-color: var(--hc-brand-line);
@@ -18101,7 +18101,7 @@
 		}
 
 		.qa-chip[aria-pressed="true"] em {
-			background: rgba(246, 130, 31, .18);
+			background: rgba(139, 92, 246, .18);
 			color: var(--hc-brand-ink)
 		}
 
@@ -18747,7 +18747,7 @@ html.dark-mode .module { border: 1px solid rgba(167, 139, 250, .2); }
 html.dark-mode .btn-primary,
 html.dark-mode .btn-close-modal,
 html.dark-mode .btn-full-width {
-  background: linear-gradient(135deg, #7c3aed, #6366f1) !important;
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6) !important;
   border-color: rgba(196, 181, 253, .4) !important;
   color: #fff !important;
   box-shadow: 0 8px 22px rgba(124, 58, 237, .22);
@@ -18904,45 +18904,45 @@ html.dark-mode .omid-brand-meta { color: #c4b5fd; }
   .latency-card-region { font-size: 9px; letter-spacing: 0; }
 }
 
-</style><style id="omid-arctic-mint-light-theme">
+</style><style id="omid-edge-neon-light-theme">
 
-/* Arctic Mint light theme: deliberately scoped away from html.dark-mode. */
+/* OMID Edge Neon light theme: deliberately scoped away from html.dark-mode. */
 html:not(.dark-mode) {
   color-scheme: light;
-  --admin-bg-base: #eaf5f2;
+  --admin-bg-base: #f5f2ff;
   --bg-primary: rgba(255, 255, 255, .78);
   --bg-secondary: rgba(247, 253, 251, .88);
-  --text-primary: #203b3a;
-  --text-secondary: #607a78;
-  --border-color: rgba(25, 137, 126, .20);
+  --text-primary: #261f3f;
+  --text-secondary: #786f9d;
+  --border-color: rgba(109, 40, 217, .20);
   --border-light: rgba(255, 255, 255, .72);
   --input-bg: rgba(255, 255, 255, .68);
-  --input-border: rgba(13, 148, 136, .26);
+  --input-border: rgba(109, 40, 217, .26);
   --overlay-bg: rgba(232, 247, 243, .72);
   --blur-overlay: rgba(18, 65, 61, .24);
-  --bg: #eaf5f2;
+  --bg: #f5f2ff;
   --panel: rgba(255, 255, 255, .73);
-  --panel-soft: rgba(224, 244, 239, .72);
-  --text: #203b3a;
-  --muted: #607a78;
-  --line: rgba(25, 137, 126, .18);
-  --line-strong: rgba(13, 148, 136, .32);
-  --blue: #0e9fa6;
-  --blue-dark: #0d827f;
-  --ink-soft: rgba(14, 159, 166, .10);
+  --panel-soft: rgba(242, 238, 255, .72);
+  --text: #261f3f;
+  --muted: #786f9d;
+  --line: rgba(109, 40, 217, .18);
+  --line-strong: rgba(109, 40, 217, .32);
+  --blue: #8b5cf6;
+  --blue-dark: #6d28d9;
+  --ink-soft: rgba(139, 92, 246, .10);
   --shadow: 0 18px 42px rgba(42, 105, 98, .13);
 }
 html:not(.dark-mode) body {
-  color: #203b3a !important;
+  color: #261f3f !important;
   background:
-    radial-gradient(ellipse at 8% 0%, rgba(122, 219, 201, .27), transparent 40%),
-    radial-gradient(ellipse at 96% 8%, rgba(132, 192, 229, .20), transparent 36%),
-    linear-gradient(135deg, #edf7f4 0%, #e7f3ef 54%, #edf4f8 100%) !important;
+    radial-gradient(ellipse at 8% 0%, rgba(139, 92, 246, .27), transparent 40%),
+    radial-gradient(ellipse at 96% 8%, rgba(69, 233, 247, .20), transparent 36%),
+    linear-gradient(135deg, #f8f6ff 0%, #f2eeff 54%, #f1f8ff 100%) !important;
   background-attachment: fixed !important;
 }
 html:not(.dark-mode) .page-wrapper { background: transparent !important; }
 html:not(.dark-mode) .card-container {
-  color: #203b3a !important;
+  color: #261f3f !important;
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
@@ -18958,17 +18958,17 @@ html:not(.dark-mode) .modal-content,
 html:not(.dark-mode) .auth-help-modal,
 html:not(.dark-mode) .bestcf-panel,
 html:not(.dark-mode) .card-container .panel-card {
-  color: #203b3a !important;
-  background: linear-gradient(142deg, rgba(255,255,255,.82), rgba(239,250,247,.70)) !important;
-  border: 1px solid rgba(91, 173, 162, .26) !important;
-  box-shadow: 0 16px 38px rgba(39, 103, 96, .12),
-              0 3px 10px rgba(57, 121, 114, .06),
+  color: #261f3f !important;
+  background: linear-gradient(142deg, rgba(255,255,255,.82), rgba(248, 246, 255,.70)) !important;
+  border: 1px solid rgba(139, 92, 246, .26) !important;
+  box-shadow: 0 16px 38px rgba(109, 40, 217, .12),
+              0 3px 10px rgba(69, 233, 247, .06),
               inset 0 1px 0 rgba(255,255,255,.92) !important;
   -webkit-backdrop-filter: blur(24px) saturate(145%);
   backdrop-filter: blur(24px) saturate(145%);
 }
 html:not(.dark-mode) .header {
-  border-top: 3px solid rgba(14,159,166,.72) !important;
+  border-top: 3px solid rgba(139, 92, 246,.72) !important;
   border-image: none !important;
   border-radius: 20px !important;
 }
@@ -18978,19 +18978,19 @@ html:not(.dark-mode) .module {
 }
 html:not(.dark-mode) .module:hover,
 html:not(.dark-mode) .module:focus-within {
-  box-shadow: 0 18px 42px rgba(39, 103, 96, .15),
+  box-shadow: 0 18px 42px rgba(109, 40, 217, .15),
               inset 0 1px 0 rgba(255,255,255,.94) !important;
 }
 html:not(.dark-mode) .header-title h1,
 html:not(.dark-mode) .page-title {
-  background: linear-gradient(120deg, #087f80 0%, #0e9fa6 54%, #487cc7 100%) !important;
+  background: linear-gradient(120deg, #6d28d9 0%, #8b5cf6 54%, #45e9f7 100%) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
 }
-html:not(.dark-mode) .omid-brand-meta { color: #397b77 !important; }
-html:not(.dark-mode) .omid-brand-meta span { color: #0e9fa6 !important; }
+html:not(.dark-mode) .omid-brand-meta { color: #62568c !important; }
+html:not(.dark-mode) .omid-brand-meta span { color: #8b5cf6 !important; }
 html:not(.dark-mode) .module-title,
 html:not(.dark-mode) .network-card-title,
 html:not(.dark-mode) .form-group label,
@@ -18999,58 +18999,58 @@ html:not(.dark-mode) .cf-stat-label,
 html:not(.dark-mode) .version-info-title,
 html:not(.dark-mode) .modal-close,
 html:not(.dark-mode) .modal-content-side .section-title {
-  color: #254744 !important;
+  color: #31294f !important;
 }
-html:not(.dark-mode) .network-card-title { border-bottom-color: rgba(22,132,124,.20) !important; }
+html:not(.dark-mode) .network-card-title { border-bottom-color: rgba(139, 92, 246,.20) !important; }
 html:not(.dark-mode) .network-card,
 html:not(.dark-mode) .latency-card {
   border-radius: 17px !important;
-  box-shadow: 0 10px 26px rgba(41, 96, 91, .10), inset 0 1px 0 rgba(255,255,255,.90) !important;
+  box-shadow: 0 10px 26px rgba(109, 40, 217, .10), inset 0 1px 0 rgba(255,255,255,.90) !important;
 }
 html:not(.dark-mode) .network-card:hover,
 html:not(.dark-mode) .latency-card:hover {
-  border-color: rgba(14,159,166,.55) !important;
-  box-shadow: 0 16px 34px rgba(14, 141, 137, .17), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  border-color: rgba(139, 92, 246,.55) !important;
+  box-shadow: 0 16px 34px rgba(139, 92, 246, .17), inset 0 1px 0 rgba(255,255,255,.95) !important;
 }
 html:not(.dark-mode) .network-card.has-flag-badge::after { opacity: .12 !important; }
-html:not(.dark-mode) .latency-card-region[data-region="Domestic"] { color: #0f9288 !important; }
-html:not(.dark-mode) .latency-card-region[data-region="International"] { color: #467bc1 !important; }
+html:not(.dark-mode) .latency-card-region[data-region="Domestic"] { color: #8b5cf6 !important; }
+html:not(.dark-mode) .latency-card-region[data-region="International"] { color: #5b8ee6 !important; }
 html:not(.dark-mode) .cf-stats-card {
-  border-left: 4px solid #0e9fa6 !important;
+  border-left: 4px solid #8b5cf6 !important;
   border-radius: 16px !important;
 }
 html:not(.dark-mode) .cf-stat-label,
 html:not(.dark-mode) .cf-stat-value,
 html:not(.dark-mode) .network-info-content,
 html:not(.dark-mode) tbody td,
-html:not(.dark-mode) table { color: #294946; }
+html:not(.dark-mode) table { color: #3c325d; }
 html:not(.dark-mode) .btn-primary,
 html:not(.dark-mode) .btn-full-width,
 html:not(.dark-mode) .btn-close-modal {
   color: #fff !important;
-  background: linear-gradient(135deg, #0e9fa6 0%, #0d9488 62%, #3389a6 100%) !important;
-  border-color: rgba(13, 148, 136, .36) !important;
-  box-shadow: 0 9px 22px rgba(13, 148, 136, .20), inset 0 1px 0 rgba(255,255,255,.22) !important;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 62%, #45e9f7 100%) !important;
+  border-color: rgba(109, 40, 217, .36) !important;
+  box-shadow: 0 9px 22px rgba(109, 40, 217, .20), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
 html:not(.dark-mode) .btn-primary:hover,
 html:not(.dark-mode) .btn-full-width:hover,
 html:not(.dark-mode) .btn-close-modal:hover {
   filter: saturate(1.08) brightness(1.03);
-  box-shadow: 0 12px 26px rgba(13, 148, 136, .26) !important;
+  box-shadow: 0 12px 26px rgba(109, 40, 217, .26) !important;
 }
 html:not(.dark-mode) .btn-secondary,
 html:not(.dark-mode) .social-link {
-  color: #315451 !important;
-  background: linear-gradient(140deg, rgba(255,255,255,.84), rgba(225,244,239,.70)) !important;
-  border: 1px solid rgba(91,173,162,.30) !important;
-  box-shadow: 0 8px 19px rgba(49,108,101,.10), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  color: #3b315d !important;
+  background: linear-gradient(140deg, rgba(255,255,255,.84), rgba(242, 238, 255,.70)) !important;
+  border: 1px solid rgba(139, 92, 246,.30) !important;
+  box-shadow: 0 8px 19px rgba(139, 92, 246,.10), inset 0 1px 0 rgba(255,255,255,.96) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
 }
 html:not(.dark-mode) .social-link:hover {
-  color: #087f80 !important;
-  border-color: rgba(14,159,166,.56) !important;
-  box-shadow: 0 12px 24px rgba(13,148,136,.15), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  color: #6d28d9 !important;
+  border-color: rgba(139, 92, 246,.56) !important;
+  box-shadow: 0 12px 24px rgba(109, 40, 217,.15), inset 0 1px 0 rgba(255,255,255,.95) !important;
 }
 html:not(.dark-mode) .form-group input:not([type="checkbox"]):not([type="radio"]),
 html:not(.dark-mode) .form-group select,
@@ -19059,16 +19059,16 @@ html:not(.dark-mode) .modal input:not([type="checkbox"]):not([type="radio"]),
 html:not(.dark-mode) .modal select,
 html:not(.dark-mode) .modal textarea,
 html:not(.dark-mode) .module .subscription-link-wrapper > input {
-  color: #254744 !important;
+  color: #31294f !important;
   background: rgba(255,255,255,.70) !important;
-  border-color: rgba(13,148,136,.24) !important;
+  border-color: rgba(109, 40, 217,.24) !important;
   border-radius: 12px !important;
-  box-shadow: inset 0 1px 2px rgba(39,103,96,.04), 0 4px 12px rgba(39,103,96,.035) !important;
+  box-shadow: inset 0 1px 2px rgba(109, 40, 217,.04), 0 4px 12px rgba(109, 40, 217,.035) !important;
 }
 html:not(.dark-mode) .form-group input::placeholder,
 html:not(.dark-mode) .form-group textarea::placeholder,
 html:not(.dark-mode) .module .subscription-link-wrapper > input::placeholder {
-  color: #78918e !important;
+  color: #9188aa !important;
 }
 html:not(.dark-mode) .form-group input:focus,
 html:not(.dark-mode) .form-group select:focus,
@@ -19077,33 +19077,33 @@ html:not(.dark-mode) .modal input:focus,
 html:not(.dark-mode) .modal select:focus,
 html:not(.dark-mode) .modal textarea:focus {
   outline: none !important;
-  border-color: #0e9fa6 !important;
-  box-shadow: 0 0 0 3px rgba(14,159,166,.14), 0 7px 18px rgba(13,148,136,.07) !important;
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246,.14), 0 7px 18px rgba(109, 40, 217,.07) !important;
 }
 html:not(.dark-mode) input[type="checkbox"],
-html:not(.dark-mode) input[type="radio"] { accent-color: #0e9fa6; }
-html:not(.dark-mode) .modal-overlay { background: rgba(27, 68, 64, .26) !important; }
+html:not(.dark-mode) input[type="radio"] { accent-color: #8b5cf6; }
+html:not(.dark-mode) .modal-overlay { background: rgba(18, 19, 45, .26) !important; }
 html:not(.dark-mode) .modal,
 html:not(.dark-mode) .auth-help-modal,
 html:not(.dark-mode) .bestcf-panel { border-radius: 22px !important; }
 html:not(.dark-mode) thead,
 html:not(.dark-mode) thead th {
-  background: rgba(208, 239, 232, .82) !important;
-  color: #28504d !important;
-  border-color: rgba(25,137,126,.18) !important;
+  background: rgba(226, 220, 255, .82) !important;
+  color: #3b315d !important;
+  border-color: rgba(109, 40, 217,.18) !important;
 }
-html:not(.dark-mode) tbody tr { border-color: rgba(25,137,126,.14) !important; }
-html:not(.dark-mode) tbody tr:hover { background: rgba(212, 241, 234, .40) !important; }
-html:not(.dark-mode) a { text-decoration-color: rgba(14,159,166,.35); }
-html:not(.dark-mode) a:hover { text-decoration-color: #0e9fa6; }
-html:not(.dark-mode) option { background: #f2faf7; color: #254744; }
-html:not(.dark-mode) ::selection { color: #164442; background: rgba(14,159,166,.22); }
+html:not(.dark-mode) tbody tr { border-color: rgba(109, 40, 217,.14) !important; }
+html:not(.dark-mode) tbody tr:hover { background: rgba(139, 92, 246, .40) !important; }
+html:not(.dark-mode) a { text-decoration-color: rgba(139, 92, 246,.35); }
+html:not(.dark-mode) a:hover { text-decoration-color: #8b5cf6; }
+html:not(.dark-mode) option { background: #f8f7ff; color: #31294f; }
+html:not(.dark-mode) ::selection { color: #31294f; background: rgba(139, 92, 246,.22); }
 html:not(.dark-mode) ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(14,159,166,.58), rgba(13,148,136,.40));
+  background: linear-gradient(180deg, rgba(139, 92, 246,.58), rgba(109, 40, 217,.40));
   border-radius: 10px;
-  border: 2px solid rgba(234,245,242,.8);
+  border: 2px solid rgba(247, 245, 255,.8);
 }
-html:not(.dark-mode) ::-webkit-scrollbar-track { background: rgba(215,237,231,.42); }
+html:not(.dark-mode) ::-webkit-scrollbar-track { background: rgba(139, 92, 246,.42); }
 @media (prefers-reduced-transparency: reduce) {
   html:not(.dark-mode) .header,
   html:not(.dark-mode) .module,
@@ -19117,7 +19117,7 @@ html:not(.dark-mode) ::-webkit-scrollbar-track { background: rgba(215,237,231,.4
   html:not(.dark-mode) .social-link {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: #f0f9f6 !important;
+    background: #f8f7ff !important;
   }
 }
 
@@ -19148,12 +19148,12 @@ html:not(.dark-mode) ::-webkit-scrollbar-track { background: rgba(215,237,231,.4
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
 #ogFx .og-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,3,12,.62) 100%)}
 @keyframes ogRun{to{background-position:0 56px}}
-html:not(.dark-mode) #ogFx{background:#eaf5f2}
+html:not(.dark-mode) #ogFx{background:#f5f2ff}
 html:not(.dark-mode) #ogFx .og-bg{background:
   radial-gradient(900px 520px at 10% -5%,rgba(139,92,246,.18),transparent 60%),
-  radial-gradient(760px 460px at 96% 8%,rgba(14,159,166,.2),transparent 62%),
+  radial-gradient(760px 460px at 96% 8%,rgba(139, 92, 246,.2),transparent 62%),
   radial-gradient(700px 500px at 50% 112%,rgba(255,79,216,.1),transparent 65%)}
-html:not(.dark-mode) #ogFx .og-floor{opacity:.35;background-image:linear-gradient(rgba(13,130,127,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(13,130,127,.35) 1px,transparent 1px)}
+html:not(.dark-mode) #ogFx .og-floor{opacity:.35;background-image:linear-gradient(rgba(139, 92, 246,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(139, 92, 246,.35) 1px,transparent 1px)}
 html:not(.dark-mode) #ogFx .og-scan,html:not(.dark-mode) #ogFx .og-vig{display:none}
 
 html.dark-mode body{background:var(--og-void) !important;font-family:var(--og-body);color:var(--og-text)}
@@ -19219,7 +19219,7 @@ html.dark-mode .btn{font-family:var(--og-display);font-weight:700;letter-spacing
 html.dark-mode .btn::before{pointer-events:none}
 html.dark-mode .btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12) saturate(1.1)}
 html.dark-mode .btn-primary,html.dark-mode .btn-close-modal,html.dark-mode .btn-full-width{
-  background:linear-gradient(100deg,#6d28d9,#8b5cf6 55%,#6366f1) !important;border:0 !important;color:#fff !important;
+  background:linear-gradient(100deg,#6d28d9,#8b5cf6 55%,#8b5cf6) !important;border:0 !important;color:#fff !important;
   box-shadow:0 0 22px rgba(139,92,246,.45) !important}
 html.dark-mode .btn-primary::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s !important;opacity:1 !important}
 html.dark-mode .btn-primary:hover::before{transform:translateX(120%)}
@@ -19308,16 +19308,16 @@ html.dark-mode .omid-brand-footer a{color:var(--og-cyan) !important}
 .og-chip b{color:var(--og-cyan);font-weight:800}
 @keyframes ogBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:900px){.og-chips{display:none}}
-html:not(.dark-mode) .og-chip{background:rgba(255,255,255,.85);color:#203b3a;border-color:rgba(13,148,136,.3)}
+html:not(.dark-mode) .og-chip{background:rgba(255,255,255,.85);color:#261f3f;border-color:rgba(109, 40, 217,.3)}
 
 /* ---------- light theme: keep mint, add neon accents ---------- */
-html:not(.dark-mode) .og-core{filter:drop-shadow(0 0 10px rgba(14,159,166,.5))}
-html:not(.dark-mode) .og-eyebrow .og-tag{color:#607a78}
-html:not(.dark-mode) .og-boot{color:#0d827f}
+html:not(.dark-mode) .og-core{filter:drop-shadow(0 0 10px rgba(139, 92, 246,.5))}
+html:not(.dark-mode) .og-eyebrow .og-tag{color:#786f9d}
+html:not(.dark-mode) .og-boot{color:#6d28d9}
 html:not(.dark-mode) .header-title h1{font-family:var(--og-display) !important;letter-spacing:.02em;text-transform:uppercase}
 html:not(.dark-mode) .module-title{font-family:var(--og-display);letter-spacing:.1em;text-transform:uppercase;font-size:15px}
 html:not(.dark-mode) .btn{font-family:var(--og-display);letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}
-html:not(.dark-mode) .card-container::before{background:linear-gradient(90deg,#0d9488,#8b5cf6,#ff4fd8,#0d9488) !important;background-size:300% 100% !important}
+html:not(.dark-mode) .card-container::before{background:linear-gradient(90deg,#6d28d9,#8b5cf6,#ff4fd8,#6d28d9) !important;background-size:300% 100% !important}
 
 /* ---------- performance / accessibility ---------- */
 html.low-performance-mode #ogFx .og-floor,html.low-performance-mode #ogFx .og-scan,html.low-performance-mode .og-ticker .og-track,
@@ -19414,7 +19414,7 @@ html.dark-mode .network-cards-container .network-card:hover{transform:translateY
   position: static !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
   z-index: auto !important; margin: 0 !important; min-height: 36px; padding: 8px 13px !important;
   border: 1px solid rgba(139,92,246,.42) !important; border-radius: 9px !important;
-  background: linear-gradient(115deg,#6d28d9,#8b5cf6 55%,#0e9fa6) !important;
+  background: linear-gradient(115deg,#6d28d9,#8b5cf6 55%,#8b5cf6) !important;
   color: #fff !important; font: 800 11px/1.2 var(--og-display,Inter,sans-serif) !important;
   letter-spacing: .05em; text-transform: uppercase; box-shadow: 0 5px 18px rgba(109,40,217,.22) !important;
   clip-path: none !important; cursor: pointer;
@@ -19534,10 +19534,10 @@ html.dark-mode .network-cards-container .network-card:hover{transform:translateY
 #etAdvancedManagement #etProfiles #etProfileSave,
 #etAdvancedManagement #etAdminSecurity .ets-primary {
   border: 0 !important;
-  background: linear-gradient(115deg,#6d28d9,#8b5cf6 55%,#0e9fa6) !important;
+  background: linear-gradient(115deg,#6d28d9,#8b5cf6 55%,#8b5cf6) !important;
   color: #fff !important;
 }
-#etAdvancedManagement #etOverview .eto-bar-fill { background: linear-gradient(90deg,#8b5cf6,#0e9fa6) !important; }
+#etAdvancedManagement #etOverview .eto-bar-fill { background: linear-gradient(90deg,#8b5cf6,#8b5cf6) !important; }
 #etAdvancedManagement #etOverview .eto-log { border-bottom-color: var(--border-color) !important; }
 #etAdvancedManagement #etProfiles input,
 #etAdvancedManagement #etAdminSecurity input,
@@ -19545,14 +19545,100 @@ html.dark-mode .network-cards-container .network-card:hover{transform:translateY
   background: var(--input-bg) !important; color: var(--text-primary) !important;
   border-color: var(--input-border) !important;
 }
-html:not(.dark-mode) #etAdvancedManagement { box-shadow: 0 18px 42px rgba(39,103,96,.10) !important; }
+html:not(.dark-mode) #etAdvancedManagement { box-shadow: 0 18px 42px rgba(109, 40, 217,.10) !important; }
 html.dark-mode #etAdvancedManagement { box-shadow: 0 18px 48px rgba(0,0,0,.24), 0 0 28px rgba(139,92,246,.08) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .header .omid-storm-layer *, .header .omid-storm-layer { animation: none !important; }
 }
 html.low-performance-mode .header .omid-storm-layer { display: none !important; }
-</style></head>
+</style>
+<style id="omid-edge-final-brand-palette">
+:root {
+  --rf-background-3: linear-gradient(135deg,#8b5cf6 0%,#45e9f7 100%) !important;
+  --vp-dep-accent: #8b5cf6 !important;
+  --vp-dep-bg-h: #f5f3ff !important;
+  --vp-dep-ic-a: rgba(139,92,246,.16) !important;
+  --vp-dep-ic-b: rgba(69,233,247,.10) !important;
+  --vp-dep-ic-line: rgba(139,92,246,.24) !important;
+  --ic-light: #8b5cf6 !important;
+  --ic-dark: #45e9f7 !important;
+  --ic-rgb: 139,92,246 !important;
+  --brand: #8b5cf6;
+  --brand-2: #45e9f7;
+}
+html:not(.dark-mode) {
+  --admin-bg-base: #f5f2ff !important;
+  --bg-primary: rgba(255,255,255,.82) !important;
+  --bg-secondary: rgba(248,246,255,.92) !important;
+  --text-primary: #261f3f !important;
+  --text-secondary: #786f9d !important;
+  --border-color: rgba(139,92,246,.22) !important;
+  --input-border: rgba(139,92,246,.28) !important;
+  --blue: #8b5cf6 !important;
+  --blue-dark: #6d28d9 !important;
+}
+html:not(.dark-mode) .btn-primary,
+html:not(.dark-mode) .btn-full-width,
+html:not(.dark-mode) .btn-close-modal,
+html:not(.dark-mode) .btn-primary-action,
+html:not(.dark-mode) .nw-btn-primary {
+  background: linear-gradient(125deg,#8b5cf6 0%,#45e9f7 100%) !important;
+  border-color: rgba(139,92,246,.34) !important;
+}
+html:not(.dark-mode) input:focus,
+html:not(.dark-mode) select:focus,
+html:not(.dark-mode) textarea:focus,
+html:not(.dark-mode) input[type="checkbox"],
+html:not(.dark-mode) input[type="radio"] {
+  accent-color: #8b5cf6 !important;
+  border-color: #8b5cf6 !important;
+}
+html.dark-mode {
+  --rf-background-3: linear-gradient(135deg,#8b5cf6 0%,#45e9f7 100%) !important;
+  --vp-dep-accent: #a78bfa !important;
+  --vp-dep-ic-a: rgba(139,92,246,.22) !important;
+  --vp-dep-ic-b: rgba(69,233,247,.14) !important;
+  --vp-dep-ic-line: rgba(69,233,247,.28) !important;
+  --ic-light: #a78bfa !important;
+  --ic-dark: #45e9f7 !important;
+  --ic-rgb: 139,92,246 !important;
+}
+</style>
+
+
+<style id="omid-edge-final-accent-completion">
+:root {
+  --rf-background-1: linear-gradient(135deg,#8b5cf6 0%,#45e9f7 100%) !important;
+  --brand: #8b5cf6 !important;
+  --brand-2: #45e9f7 !important;
+  --blue: #8b5cf6 !important;
+  --blue-dark: #6d28d9 !important;
+}
+.version-info-modal, .version-changelog-modal {
+  --vp-dep-accent: #8b5cf6 !important;
+  --vp-dep-bg-h: #f5f2ff !important;
+  --vp-dep-ic-line: rgba(139,92,246,.24) !important;
+}
+.auth-token-help-modal, .auth-help-modal {
+  --cip-accent: #8b5cf6 !important;
+  --cip-accent-soft: rgba(139,92,246,.10) !important;
+}
+html.dark-mode .auth-token-help-modal, html.dark-mode .auth-help-modal {
+  --cip-accent: #45e9f7 !important;
+  --cip-accent-soft: rgba(69,233,247,.12) !important;
+}
+html.dark-mode .version-info-modal, html.dark-mode .version-changelog-modal {
+  --vp-blue: #45e9f7 !important;
+  --vp-dep-accent: #a78bfa !important;
+  --vp-dep-bg-h: #2b2542 !important;
+  --vp-dep-ic-a: rgba(139,92,246,.22) !important;
+  --vp-dep-ic-b: rgba(69,233,247,.12) !important;
+  --vp-dep-ic-line: rgba(167,139,250,.30) !important;
+}
+</style>
+
+</head>
 <body>
 <!-- 管理后台容器 -->
 <div class="page-wrapper">
@@ -19564,7 +19650,7 @@ html.low-performance-mode .header .omid-storm-layer { display: none !important; 
 <h1 id="pageTitle">Loading...</h1>
 </div>
 <div class="header-buttons">
-<button class="btn btn-mode-toggle" id="modeToggleBtn" onclick="toggleUserMode()" type="button">🐣 I'm new here! Keep it simple!</button>
+<button class="btn btn-mode-toggle" id="modeToggleBtn" onclick="toggleUserMode()" type="button">🐣 I'</button>
 <button class="btn btn-danger btn-reset" onclick="resetConfigWithConfirm()" type="button">⚠️ Reset Configuration</button>
 <button class="btn btn-primary" onclick="logout()" type="button">👋 Log Out</button>
 </div>
@@ -19604,7 +19690,7 @@ html.low-performance-mode .header .omid-storm-layer { display: none !important; 
 <div class="cf-hero-fig"><b id="cfHeroTotal">0</b><span>/ <span id="cfHeroMax">100,000</span></span></div>
 </div>
 <!-- 主进度条 -->
-<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="暂无用量数据" class="cf-meter" role="progressbar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="No usage data yet" class="cf-meter" role="progressbar">
 <div class="cf-seg cf-seg--w" style="width: 0%"></div>
 <div class="cf-seg cf-seg--p" style="width: 0%"></div>
 </div>
@@ -20716,7 +20802,7 @@ Sing-box">Enable</label>
 <div class="social-link social-version" hidden="" id="versionBadge" onclick="openVersionInfoModal()" onkeydown="onVersionBadgeKeydown(event)" role="button" style="display: none;" tabindex="0" title="Current Version">
 <span id="versionValue"></span>
 </div>
-<!-- 返回顶部按钮 -->
+<!-- Back to top按钮 -->
 <button class="social-link" onclick="scrollToTop()" title="Back to Top" type="button">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 19V5M5 12l7-7l7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
@@ -21208,7 +21294,7 @@ Sing-box">Enable</label>
 <div class="form-group subapi-form-group">
 <label>UsageAPI URL</label>
 <input id="cloudflareUsageAPI" placeholder="https://usagepanel.pages.dev/usage.json?token=4941477918857b30d8234ac19441ebb2" type="text"/>
-<small style="font-size: 12px; color: #9ca3af; margin-top: 6px; display: block;">💡 Multiple accounts can be aggregated. Deploy the <a href="https://github.com/cmliu/CF-Workers-UsagePanel" rel="noopener" style="color: #3b82f6; text-decoration: none;" target="_blank">UsagePanel</a> project to obtain a UsageAPI URL.</small>
+<small style="font-size: 12px; color: #9ca3af; margin-top: 6px; display: block;">💡 Multiple accounts can be aggregated. Deploy the <a href="https://github.com/cmliu/CF-Workers-UsagePanel" rel="noopener" style="color: #8b5cf6; text-decoration: none;" target="_blank">UsagePanel</a> project to obtain a UsageAPI URL.</small>
 </div>
 </div>
 <!-- 验证状态提示 -->
@@ -21293,8 +21379,8 @@ Sing-box">Enable</label>
 					--muted: #667085;
 					--line: #d9e0ea;
 					--line-strong: #b8c4d6;
-					--blue: #2563eb;
-					--blue-dark: #1d4ed8;
+					--blue: #8b5cf6;
+					--blue-dark: #6d28d9;
 					--green: #0f9f6e;
 					--green-soft: #e8f7f0;
 					--amber: #b7791f;
@@ -21361,7 +21447,7 @@ Sing-box">Enable</label>
 					border: 1px solid #c9d7eb;
 					border-radius: var(--radius);
 					background: #ffffff;
-					box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+					box-shadow: 0 8px 24px rgba(139, 92, 246, 0.12);
 					color: var(--blue);
 					flex: 0 0 auto;
 				}
@@ -21652,7 +21738,7 @@ Sing-box">Enable</label>
 				}
 
 				.advanced-settings-summary:focus-visible {
-					outline: 2px solid rgba(37, 99, 235, 0.24);
+					outline: 2px solid rgba(139, 92, 246, 0.24);
 					outline-offset: -2px
 				}
 
@@ -21819,7 +21905,7 @@ Sing-box">Enable</label>
 				.select:focus,
 				textarea:focus {
 					border-color: var(--blue);
-					box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14)
+					box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14)
 				}
 
 				.input:disabled,
@@ -21848,7 +21934,7 @@ Sing-box">Enable</label>
 
 				.btn:hover:not(:disabled) {
 					background: var(--blue-dark);
-					box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+					box-shadow: 0 10px 24px rgba(139, 92, 246, 0.18);
 					transform: translateY(-1px);
 				}
 
@@ -22098,7 +22184,7 @@ Sing-box">Enable</label>
 					width: 0;
 					height: 100%;
 					border-radius: inherit;
-					background: linear-gradient(90deg, #2563eb, #0f9f6e);
+					background: linear-gradient(90deg, #8b5cf6, #45e9f7);
 					transition: width 0.2s ease;
 				}
 
@@ -22452,9 +22538,9 @@ Sing-box">Enable</label>
 					position: absolute;
 					inset: -4px -6px;
 					border-radius: 10px;
-					border: 1px solid rgba(59, 130, 246, 0.42);
-					background: rgba(59, 130, 246, 0.08);
-					box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.08), 0 8px 18px rgba(59, 130, 246, 0.12);
+					border: 1px solid rgba(139, 92, 246, 0.42);
+					background: rgba(139, 92, 246, 0.08);
+					box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.08), 0 8px 18px rgba(139, 92, 246, 0.12);
 					pointer-events: none;
 				}
 
@@ -22859,8 +22945,8 @@ Sing-box">Enable</label>
 					--muted: #9ca3af;
 					--line: #263247;
 					--line-strong: #3a475c;
-					--blue: #60a5fa;
-					--blue-dark: #3b82f6;
+					--blue: #45e9f7;
+					--blue-dark: #8b5cf6;
 					--green: #34d399;
 					--green-soft: rgba(52, 211, 153, 0.16);
 					--amber: #fbbf24;
@@ -22981,7 +23067,7 @@ Sing-box">Enable</label>
 				}
 
 				html.dark-mode .advanced-settings-summary:hover {
-					background: rgba(96, 165, 250, 0.12)
+					background: rgba(69, 233, 247, 0.12)
 				}
 
 				html.dark-mode .field label,
@@ -23008,13 +23094,13 @@ Sing-box">Enable</label>
 
 				html.dark-mode .link-btn,
 				html.dark-mode .copy-address-btn {
-					color: #93c5fd
+					color: #45e9f7
 				}
 
 				html.dark-mode .copy-address-btn:hover,
 				html.dark-mode .copy-address-btn:focus,
 				html.dark-mode .link-btn:hover:not(:disabled) {
-					color: #bfdbfe;
+					color: #ddd6fe;
 				}
 
 				html.dark-mode .copy-address-tip {
@@ -23238,7 +23324,7 @@ Sing-box">Enable</label>
 <div class="field">
 <div class="label-row">
 <label for="portInput">Optimization Port</label>
-<span aria-label="Port Information" class="help-tip" data-tip="端口为 0 时，随机设置 443、2053、2083、2087、2096、8443 端口。" role="img" tabindex="0">!</span>
+<span aria-label="Port Information" class="help-tip" data-tip="When the port is 0, one of 443, 2053, 2083, 2087, 2096, or 8443 is selected at random." role="img" tabindex="0">!</span>
 </div>
 <input class="input" id="portInput" max="65535" min="0" step="1" type="number" value="0"/>
 </div>
@@ -24053,7 +24139,7 @@ IP range:
 					value.textContent = maskIpForDisplay(info.ip, info.ipType || family);
 					if (note) note.textContent = info.preferredType || preferredTypeFromCnIspCode(info.cnIspCode);
 					tag.className = "tag ok";
-					tag.textContent = `${info.country || "未知"} · ${String(info.cnIspCode || "unknown").toUpperCase()}`;
+					tag.textContent = `${info.country || "Unknown"} · ${String(info.cnIspCode || "unknown").toUpperCase()}`;
 				}
 
 				function maskIpForDisplay(ip, family) {
@@ -24724,7 +24810,7 @@ IP range:
 					syncOpenResultFilterMenu();
 					syncSelectionWithResults();
 					if (!state.results.length || !rows.length) {
-						els.resultBody.innerHTML = `<tr><td class="empty" colspan="8">${state.results.length ? "筛选后暂无结果" : "暂无结果"}</td></tr>`;
+						els.resultBody.innerHTML = `<tr><td class="empty" colspan="8">${state.results.length ? "No results match the current filters" : "No results yet"}</td></tr>`;
 						updateSelectionState();
 						updateActionAvailability();
 						return;
@@ -24735,12 +24821,12 @@ IP range:
 						const selected = state.selectedIds.has(id);
 						const safeAddress = escapeHtml(item.address);
 						return `<tr class="result-row${selected ? " is-selected" : ""}" data-result-id="${escapeHtml(id)}">
-		  <td class="selection-cell"><input type="checkbox" data-select-id="${escapeHtml(id)}" aria-label="选择 ${safeAddress}" ${selected ? "checked" : ""}></td>
-		  <td class="ip-cell"><button class="copy-address-btn" type="button" data-copy-address="${safeAddress}" title="点击复制" aria-label="复制 ${safeAddress}">${safeAddress}</button></td>
-		  <td>${escapeHtml(item.ipType || "未知")}</td>
+		  <td class="selection-cell"><input type="checkbox" data-select-id="${escapeHtml(id)}" aria-label="Select ${safeAddress}" ${selected ? "checked" : ""}></td>
+		  <td class="ip-cell"><button class="copy-address-btn" type="button" data-copy-address="${safeAddress}" title="Click to copy" aria-label="Copy ${safeAddress}">${safeAddress}</button></td>
+		  <td>${escapeHtml(item.ipType || "Unknown")}</td>
 		  <td>${escapeHtml(item.type)}</td>
 		  <td>${renderCountryCell(item.country)}</td>
-		  <td>${escapeHtml(item.colo || "未知")}</td>
+		  <td>${escapeHtml(item.colo || "Unknown")}</td>
 		  <td>${item.latency}ms</td>
 		  <td>${renderSpeedCell(item, index)}</td>
 		</tr>`;
@@ -25105,7 +25191,7 @@ IP range:
 				async function copySelectedResults(lines) {
 					try {
 						await writeClipboardText(lines.join("\n"));
-						els.selectionStatus.textContent = `已复制 ${lines.length} 个`;
+						els.selectionStatus.textContent = `Copied ${lines.length} entries`;
 					} catch (error) {
 						els.selectionStatus.textContent = "Save failed";
 					}
@@ -25164,7 +25250,7 @@ IP range:
 						document.body.appendChild(toast);
 					}
 
-					toast.textContent = message;
+					toast.textContent = displayMessage;
 					window.clearTimeout(optimizeToastTimer);
 					requestAnimationFrame(() => toast.classList.add("is-visible"));
 					optimizeToastTimer = window.setTimeout(() => {
@@ -25217,8 +25303,8 @@ IP range:
 						label.classList.toggle("is-filtered", isResultFilterActive(key));
 						label.classList.toggle("is-active", state.openResultFilterKey === key);
 						label.title = isResultFilterActive(key)
-							? `${RESULT_FILTER_LABELS[key] || "Field"} 已筛选`
-							: `筛选 ${RESULT_FILTER_LABELS[key] || "Field"}`;
+							? `${RESULT_FILTER_LABELS[key] || "Field"} — Filtered`
+							: `Filter ${RESULT_FILTER_LABELS[key] || "Field"}`;
 					});
 				}
 
@@ -25243,8 +25329,8 @@ IP range:
 					menu.dataset.filterMenuKey = key;
 					menu.innerHTML = `
 						<div class="result-filter-actions">
-							<button class="result-filter-action" type="button" data-filter-action="all">全选</button>
-							<button class="result-filter-action" type="button" data-filter-action="invert">反选</button>
+							<button class="result-filter-action" type="button" data-filter-action="all">Select all</button>
+							<button class="result-filter-action" type="button" data-filter-action="invert">Invert selection</button>
 						</div>
 						<div class="result-filter-options">
 							${options.map((option) => {
@@ -25432,14 +25518,14 @@ IP range:
 					if (item.speedState === "pending") {
 						const pendingTargets = state.speedRun && state.speedRun.batchTargets;
 						if (!pendingTargets || !pendingTargets.has(index)) {
-							return `<button class="link-btn speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}" title="Click to start testing" aria-label="Click to start testing">${svgRunIcon()}<span>测速</span></button>`;
+							return `<button class="link-btn speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}" title="Click to start testing" aria-label="Click to start testing">${svgRunIcon()}<span>Test Speed</span></button>`;
 						}
-						return `<button class="link-btn speed-test-btn is-speed-pending" type="button" data-speed-index="${index}" disabled aria-disabled="true" title="Waiting for test" aria-label="Waiting for test">${svgRunIcon()}<span>测速中</span></button>`;
+						return `<button class="link-btn speed-test-btn is-speed-pending" type="button" data-speed-index="${index}" disabled aria-disabled="true" title="Waiting for test" aria-label="Waiting for test">${svgRunIcon()}<span>Testing...</span></button>`;
 					}
 					if (item.speedState === "done") return `<button class="link-btn speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}"><strong>${formatSpeedMbps(item.speedMbps)}Mbps</strong></button>`;
-					if (item.speedState === "failed") return `<button class="tag bad speed-retry-tag speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}" title="Click to retry the test" aria-label="Test failed. Click to retry.">失败</button>`;
+					if (item.speedState === "failed") return `<button class="tag bad speed-retry-tag speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}" title="Click to retry the test" aria-label="Test failed. Click to retry.">Failed</button>`;
 					if (item.speedState === "stopped") return '<span class="muted">Testing stopped</span>';
-					return `<button class="link-btn speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}" title="Click to start testing" aria-label="Click to start testing">${svgRunIcon()}<span>测速</span></button>`;
+					return `<button class="link-btn speed-test-btn${isBatchTarget ? " is-speed-batch-target" : ""}" type="button" data-speed-index="${index}" title="Click to start testing" aria-label="Click to start testing">${svgRunIcon()}<span>Test Speed</span></button>`;
 				}
 
 				function formatSpeedMbps(speedMbps) {
@@ -25922,9 +26008,9 @@ IP range:
 				}
 
 				function friendlyError(error) {
-					if (!error) return "操作失败";
-					if (error.name === "AbortError") return "请求超时或已停止";
-					return error.message || "操作失败";
+					if (!error) return "Operation failed";
+					if (error.name === "AbortError") return "Request timed out or was stopped";
+					return error.message || "Operation failed";
 				}
 			</script>
 </body>
@@ -26144,8 +26230,8 @@ IP range:
 <div class="proxyip-route-node entry">
 <div aria-hidden="true" class="proxyip-logo-row">
 <svg class="proxyip-logo proxyip-logo-ip" focusable="false" viewbox="0 0 48 48">
-<rect fill="#2563eb" height="32" rx="8" width="38" x="5" y="8"></rect>
-<path d="M14 18h20M14 30h20M24 14c-3 4-3 16 0 20M24 14c3 4 3 16 0 20" fill="none" stroke="#bfdbfe" stroke-linecap="round" stroke-width="2"></path>
+<rect fill="#8b5cf6" height="32" rx="8" width="38" x="5" y="8"></rect>
+<path d="M14 18h20M14 30h20M24 14c-3 4-3 16 0 20M24 14c3 4 3 16 0 20" fill="none" stroke="#ddd6fe" stroke-linecap="round" stroke-width="2"></path>
 <circle cx="24" cy="24" fill="none" r="12" stroke="#fff" stroke-width="2"></circle>
 </svg>
 </div>
@@ -26156,7 +26242,7 @@ IP range:
 <div class="proxyip-route-node worker">
 <div aria-hidden="true" class="proxyip-logo-row">
 <svg class="proxyip-logo proxyip-logo-cloudflare" focusable="false" viewbox="0 0 64 40">
-<path d="M46.2 16.8C44.8 9.5 38.4 4 30.8 4c-6 0-11.2 3.4-13.9 8.5C9.7 13 4 19 4 26.3c0 1.3.2 2.6.6 3.8h40.8c4.9 0 8.8-4 8.8-8.9 0-4.6-3.5-8.4-8-8.4Z" fill="#f6821f"></path>
+<path d="M46.2 16.8C44.8 9.5 38.4 4 30.8 4c-6 0-11.2 3.4-13.9 8.5C9.7 13 4 19 4 26.3c0 1.3.2 2.6.6 3.8h40.8c4.9 0 8.8-4 8.8-8.9 0-4.6-3.5-8.4-8-8.4Z" fill="#8b5cf6"></path>
 <path d="M55.2 30.1c2.9-1.5 4.8-4.5 4.8-8 0-4.8-3.7-8.8-8.4-9.1C49.9 7.8 46.2 3.7 41.4 1.7c2 2.4 3.2 5.5 3.2 8.8 0 2.1-.5 4.1-1.3 5.9h2.1c4.9 0 8.8 4 8.8 8.9 0 1.7-.5 3.4-1.4 4.8h2.4Z" fill="#faae40"></path>
 </svg>
 </div>
@@ -26200,8 +26286,8 @@ IP range:
 <div class="proxyip-route-node entry">
 <div aria-hidden="true" class="proxyip-logo-row">
 <svg class="proxyip-logo proxyip-logo-ip" focusable="false" viewbox="0 0 48 48">
-<rect fill="#2563eb" height="32" rx="8" width="38" x="5" y="8"></rect>
-<path d="M14 18h20M14 30h20M24 14c-3 4-3 16 0 20M24 14c3 4 3 16 0 20" fill="none" stroke="#bfdbfe" stroke-linecap="round" stroke-width="2"></path>
+<rect fill="#8b5cf6" height="32" rx="8" width="38" x="5" y="8"></rect>
+<path d="M14 18h20M14 30h20M24 14c-3 4-3 16 0 20M24 14c3 4 3 16 0 20" fill="none" stroke="#ddd6fe" stroke-linecap="round" stroke-width="2"></path>
 <circle cx="24" cy="24" fill="none" r="12" stroke="#fff" stroke-width="2"></circle>
 </svg>
 </div>
@@ -26212,7 +26298,7 @@ IP range:
 <div class="proxyip-route-node worker">
 <div aria-hidden="true" class="proxyip-logo-row">
 <svg class="proxyip-logo proxyip-logo-cloudflare" focusable="false" viewbox="0 0 64 40">
-<path d="M46.2 16.8C44.8 9.5 38.4 4 30.8 4c-6 0-11.2 3.4-13.9 8.5C9.7 13 4 19 4 26.3c0 1.3.2 2.6.6 3.8h40.8c4.9 0 8.8-4 8.8-8.9 0-4.6-3.5-8.4-8-8.4Z" fill="#f6821f"></path>
+<path d="M46.2 16.8C44.8 9.5 38.4 4 30.8 4c-6 0-11.2 3.4-13.9 8.5C9.7 13 4 19 4 26.3c0 1.3.2 2.6.6 3.8h40.8c4.9 0 8.8-4 8.8-8.9 0-4.6-3.5-8.4-8-8.4Z" fill="#8b5cf6"></path>
 <path d="M55.2 30.1c2.9-1.5 4.8-4.5 4.8-8 0-4.8-3.7-8.8-8.4-9.1C49.9 7.8 46.2 3.7 41.4 1.7c2 2.4 3.2 5.5 3.2 8.8 0 2.1-.5 4.1-1.3 5.9h2.1c4.9 0 8.8 4 8.8 8.9 0 1.7-.5 3.4-1.4 4.8h2.4Z" fill="#faae40"></path>
 </svg>
 </div>
@@ -26475,7 +26561,7 @@ IP range:
 <summary>For a more technical explanation</summary>
 <div class="acc-body">
 <p>Cloudflare's official announcement (available in English and Chinese):<br/>
-<a href="https://blog.cloudflare.com/zh-cn/announcing-encrypted-client-hello/" rel="noopener" style="color:var(--brand);text-decoration:none;word-break:break-all" target="_blank">blog.cloudflare.com/zh-cn/announcing-encrypted-client-hello/</a>
+<a href="https://developers.cloudflare.com/ssl/edge-certificates/ech/" rel="noopener" style="color:var(--brand);text-decoration:none;word-break:break-all" target="_blank">blog.cloudflare.com/zh-cn/announcing-encrypted-client-hello/</a>
 </p>
 </div>
 </details>
@@ -26605,7 +26691,7 @@ IP range:
 </div>
 <p>Route the node traffic through the tool. It forwards the traffic and checks the domain in the handshake. Enter the address and port, click once, and you're done.</p>
 <div class="tool-actions">
-<a class="btn primary" href="https://blog.cmliussss.com/p/CheckECH/#%F0%9F%93%9D-%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B" rel="noopener" target="_blank">
+<a class="btn primary" href="https://developers.cloudflare.com/ssl/edge-certificates/ech/" rel="noopener" target="_blank">
 									Open User Guide
 									<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
 <path d="M5 12h13"></path>
@@ -26659,7 +26745,7 @@ IP range:
 </div>
 <!-- 底部 -->
 <div class="dlg-foot">
-<span class="hint">The full guide is in this article:<a href="https://blog.cmliussss.com/p/CheckECH/" rel="noopener" target="_blank">How to Verify That a Node Really Uses ECH</a></span>
+<span class="hint">See the official guide:<a href="https://developers.cloudflare.com/ssl/edge-certificates/ech/" rel="noopener" target="_blank">Cloudflare ECH Documentation</a></span>
 <button class="btn btn-primary btn-close-modal" onclick="closeECHHelpModal()" type="button">Disable</button>
 </div>
 </div>
@@ -26797,21 +26883,21 @@ IP range:
 <div class="cip-code-wrap">
 <code class="cip-code"><span class="cip-addr">cf.090227.xyz</span><span class="cip-t-n">#PreferredDomain</span></code>
 </div>
-<button class="cip-copy" data-copy="cf.090227.xyz#优选域名" type="button">Copy</button>
+<button class="cip-copy" data-copy="cf.090227.xyz#PreferredDomain" type="button">Copy</button>
 </div>
 <div class="cip-row">
 <span class="cip-chip is-port">IPv4</span>
 <div class="cip-code-wrap">
 <code class="cip-code"><span class="cip-addr">104.24.0.232<span class="cip-t-p">:8443</span></span><span class="cip-t-n">#PreferredIPv4</span></code>
 </div>
-<button class="cip-copy" data-copy="104.24.0.232:8443#优选IPv4" type="button">Copy</button>
+<button class="cip-copy" data-copy="104.24.0.232:8443#PreferredIPv4" type="button">Copy</button>
 </div>
 <div class="cip-row">
 <span class="cip-chip is-port">IPv6</span>
 <div class="cip-code-wrap">
 <code class="cip-code"><span class="cip-addr"><span class="cip-t-h">[2606:4700::]</span><span class="cip-t-p">:2053</span></span><span class="cip-t-n">#PreferredIPv6</span></code>
 </div>
-<button class="cip-copy" data-copy="[2606:4700::]:2053#优选IPv6" type="button">Copy</button>
+<button class="cip-copy" data-copy="[2606:4700::]:2053#PreferredIPv6" type="button">Copy</button>
 </div>
 </div>
 </section>
@@ -26827,31 +26913,24 @@ IP range:
 <div class="cip-code-wrap">
 <code class="cip-code"><span class="cip-addr">https://raw.githubusercontent.com/cmliu/WorkerVless2sub/main/addressesapi.txt</span><span class="cip-t-n">#PreferredIP_API</span></code>
 </div>
-<button class="cip-copy" data-copy="https://raw.githubusercontent.com/cmliu/WorkerVless2sub/main/addressesapi.txt#优选IP_API" type="button">Copy</button>
+<button class="cip-copy" data-copy="https://raw.githubusercontent.com/cmliu/WorkerVless2sub/main/addressesapi.txt#PreferredIP_API" type="button">Copy</button>
 </div>
 <div class="cip-row">
 <span class="cip-chip">Subscription Provider</span>
 <div class="cip-code-wrap">
 <code class="cip-code"><span class="cip-addr"><span class="cip-t-h">sub://</span>sub.cmliussss.net</span><span class="cip-t-n">#CMPreferredSubscription</span></code>
 </div>
-<button class="cip-copy" data-copy="sub://sub.cmliussss.net#CM优选订阅" type="button">Copy</button>
+<button class="cip-copy" data-copy="sub://sub.cmliussss.net#ExternalPreferredSubscription" type="button">Copy</button>
 </div>
 </div>
 </section>
 <section>
 <div class="cip-grp-head">
 <span class="cip-grp-t">Aggregated Subscription</span>
-<span class="cip-grp-n">2</span>
+<span class="cip-grp-n">1</span>
 <span class="cip-grp-d">Import an entire subscription or an individual node.</span>
 </div>
 <div class="cip-rows">
-<div class="cip-row">
-<span class="cip-chip">VPN Subscription</span>
-<div class="cip-code-wrap">
-<code class="cip-code"><span class="cip-addr">https://69yun69.net/auth/register?code=RSuNkt</span><span class="cip-t-n">#69yunSubscription</span></code>
-</div>
-<button class="cip-copy" data-copy="https://69yun69.net/auth/register?code=RSuNkt#69云机场" type="button">Copy</button>
-</div>
 <div class="cip-row">
 <span class="cip-chip">Self-Hosted Node</span>
 <div class="cip-code-wrap">
@@ -27220,7 +27299,7 @@ IP range:
 <div style="text-align: center; padding: 20px 0;">
 <h2 style="color: #f44336; margin: 0 0 16px 0; font-size: 22px; font-weight: 700;">⚠️ Domain Configuration Notice</h2>
 <p style="margin: 0 0 12px 0; font-size: 14px; line-height: 1.6; text-align: left;">
-					You are currently accessing the admin dashboard through this domain:<strong id="currentHostname" style="color: #2196F3;"></strong>
+					You are currently accessing the admin dashboard through this domain:<strong id="currentHostname" style="color: #8b5cf6;"></strong>
 </p>
 <p style="margin: 0 0 12px 0; font-size: 14px; line-height: 1.6; text-align: left; color: #f44336;">
 <strong>⚠️ Attention:</strong>This domain <strong>is not configured as the node's camouflage domain</strong>. This means the generated subscription configuration <strong>will not use the current domain</strong> as
@@ -27232,7 +27311,7 @@ IP range:
 <div id="currentHosts" style="margin: 0 0 16px 0; padding: 12px; background-color: transparent; border-radius: 0; text-align: left; font-size: 13px; max-height: 120px; overflow-y: auto; word-break: break-all; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start;">
 </div>
 <p style="margin: 0 0 16px 0; font-size: 13px; line-height: 1.6; text-align: left;">
-<strong>How do I change this?</strong>In "⚙️ Detailed Configuration" (available in both Simple and Expert modes), add your domain under "HOST"<strong id="hostToAdd" style="color: #2196F3;"></strong>and save the configuration to apply the change.
+<strong>How do I change this?</strong>In "⚙️ Detailed Configuration" (available in both Simple and Expert modes), add your domain under "HOST"<strong id="hostToAdd" style="color: #8b5cf6;"></strong>and save the configuration to apply the change.
 				</p>
 </div>
 <div style="display: flex; gap: 12px; justify-content: center;">
@@ -27317,7 +27396,7 @@ IP range:
 </div>
 </div>
 <!-- 帮助中心：右下角浮动入口（配置向导 + 常见问题，任一份数据拉取成功后显示；可拖动定位）
-	     结构：.nw-fabwrap 负责定位（拖拽 / 位置记忆 / 边界钳制都作用于它）
+	     结构：.nw-fabwrap 负责定位（拖拽 / Location记忆 / 边界钳制都作用于它）
 	           > .nw-fab（只负责视觉）
 	           > .nw-fab-menu（绝对定位在按钮上方，不占布局；DOM 上排在按钮之后，Tab 顺序 = 视觉顺序） -->
 <div class="nw-fabwrap" id="helpFabWrap">
@@ -27342,7 +27421,7 @@ IP range:
 </span>
 </button>
 <!-- 菜单放在按钮之后：Tab 顺序才和视觉顺序一致（按钮 → 条目1 → 条目2 → 条目3 → 外链「Pages 部署入口」）。
-		     它本身是 position:absolute 且贴按钮顶部，DOM 顺序不影响渲染位置 -->
+		     它本身是 position:absolute 且贴按钮顶部，DOM 顺序不影响渲染Location -->
 <div class="nw-fab-menu" id="helpFabMenu">
 <button aria-disabled="true" class="nw-fab-item" id="helpWizardEntry" type="button">
 <span aria-hidden="true" class="nw-fab-item-ic">
@@ -27420,7 +27499,7 @@ IP range:
 </a>
 </div>
 </div>
-<!-- 菜单展开时的全屏虚化遮罩：必须紧跟 .nw-fabwrap 之后（相邻选择器 .nw-fabwrap.is-open + .nw-fab-scrim 依赖这个位置），
+<!-- 菜单展开时的全屏虚化遮罩：必须紧跟 .nw-fabwrap 之后（相邻选择器 .nw-fabwrap.is-open + .nw-fab-scrim 依赖这个Location），
 	     层级低于 FAB(900000)、高于页面内容；点击它由现有 document click-outside 逻辑收起菜单 -->
 <div aria-hidden="true" class="nw-fab-scrim" id="helpFabScrim"></div>
 <!-- 节点配置向导弹窗：头部 / 进度条 / 正文（唯一滚动区）/ 底部操作栏 -->
@@ -28080,7 +28159,7 @@ IP range:
 					valueElement.style.color = 'var(--latency-999)';
 				} else {
 					valueElement.innerHTML = '...<span class="unit">ms</span>';
-					valueElement.style.color = '#f6821f';
+					valueElement.style.color = '#8b5cf6';
 				}
 			} else {
 				const siteState = latencyUIState[siteName] || { current: targetValue, timer: null };
@@ -28161,7 +28240,7 @@ IP range:
 				const avgColor = getLatencyColor(targetValue);
 				pathElement.style.stroke = avgColor;
 
-				// 更新光标位置
+				// 更新光标Location
 				if (cursorElement) {
 					cursorElement.style.display = 'block';
 					cursorElement.setAttribute('cx', lastPoint.x);
@@ -28248,7 +28327,7 @@ IP range:
 			applyTheme(isDark ? 'light' : 'dark');
 		}
 
-		// 返回顶部
+		// Back to top
 		function scrollToTop() {
 			const pageWrapper = document.querySelector('.page-wrapper');
 			const behavior = isLowPerformanceMode ? 'auto' : 'smooth';
@@ -29022,7 +29101,7 @@ IP range:
 			if (新增功能.includes(normalized)) {
 				return {
 					type: 'new',
-					label: '新增功能',
+					label: 'New Features',
 					icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus w-4 h-4"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>`
 				};
 			}
@@ -29761,7 +29840,7 @@ IP range:
 					const ghOnly = width.hashCount + width.colonCount === 0;
 					parts.push(ghOnly ? `${gh.convertCount} GitHub links converted to raw URLs` : `${gh.convertCount} GitHub links`);
 				}
-				showToast(`已自动修正 ${parts.join('、')}`, 'info');
+				showToast(`Automatically corrected: ${parts.join(', ')}`, 'info');
 			}
 			return total;
 		}
@@ -31041,7 +31120,7 @@ IP range:
 			let rafId = 0;
 			let repositionHandler = null;
 
-			// 依据输入框位置计算面板 fixed 坐标（等宽等位，正下方 6px）；
+			// 依据输入框Location计算面板 fixed 坐标（等宽等位，正下方 6px）；
 			// 下方剩余空间不足且上方更大时翻转到输入框上方。
 			// 面板收起时 visibility:hidden 但布局保留，offsetHeight 仍可测量：
 			// 先定位（含切换 wide 排版后测高）再展开，避免闪烁
@@ -31171,7 +31250,7 @@ IP range:
 				closePicker();
 			});
 
-			// Esc 全局兜底：焦点不在面板/容器内（如停留在页面其他位置）时也能关闭
+			// Esc 全局兜底：焦点不在面板/容器内（如停留在页面其他Location）时也能关闭
 			document.addEventListener('keydown', function (e) {
 				if (e.key !== 'Escape') return;
 				if (!panel.classList.contains('proxyip-picker-panel-open')) return;
@@ -31251,7 +31330,7 @@ IP range:
 			let rafId = 0;
 			let repositionHandler = null;
 
-			// 依据输入框位置计算面板 fixed 坐标（等宽等位，正下方 6px）；
+			// 依据输入框Location计算面板 fixed 坐标（等宽等位，正下方 6px）；
 			// 下方剩余空间不足且上方更大时翻转到输入框上方。
 			// 面板收起时 visibility:hidden 但布局保留，offsetHeight 仍可测量：
 			// 先定位（含切换 wide 排版后测高）再展开，避免闪烁
@@ -31402,7 +31481,7 @@ IP range:
 				closePicker();
 			});
 
-			// Esc 全局兜底：焦点不在面板/容器内（如停留在页面其他位置）时也能关闭；
+			// Esc 全局兜底：焦点不在面板/容器内（如停留在页面其他Location）时也能关闭；
 			// 面板内与容器内的 Esc 已由上方 pickerKeydown 处理并归还焦点
 			document.addEventListener('keydown', function (e) {
 				if (e.key !== 'Escape') return;
@@ -31660,7 +31739,7 @@ IP range:
 			// 更新 "路径模板配置" 按钮的显示状态
 			const pathTemplateConfigBtn = document.getElementById('pathTemplateConfigBtn');
 			if (pathTemplateConfigBtn) {
-				const supportsPathTemplate = currentConfig.反代?.路径模板 !== undefined && ['auto', 'socks5', 'http'].includes(mode);
+				const supportsPathTemplate = currentConfig.反代?.路径Template !== undefined && ['auto', 'socks5', 'http'].includes(mode);
 				pathTemplateConfigBtn.style.display = supportsPathTemplate ? 'inline-block' : 'none';
 			}
 
@@ -32472,7 +32551,7 @@ IP range:
 				}
 			});
 
-			// 焦点回到触发它的 Telegram 图标，键盘操作不丢位置
+			// 焦点回到触发它的 Telegram 图标，键盘操作不丢Location
 			const link = tgEggGetLinkEl();
 			if (link && typeof link.focus === 'function') {
 				try {
@@ -32594,7 +32673,7 @@ IP range:
 		}
 
 		// 页脚的 GitHub / Telegram 是 <a>，移动端长按会被浏览器当成「链接手势」，
-		// 弹出「打开链接 / 复制链接」的系统菜单（主题切换、返回顶部是 <button>，所以没有）。
+		// 弹出「打开链接 / 复制链接」的系统菜单（主题切换、Back to top是 <button>，所以没有）。
 		// 这里只拦触摸与触控笔：桌面右键菜单保持原样，"复制链接地址"还能用。
 		function initSocialLinkLongPressGuard() {
 			const links = document.querySelectorAll('.social-links a.social-link');
@@ -33677,7 +33756,7 @@ IP range:
 			}
 		}
 
-		/** 让某一行闪一次橙色边框（重复域名 / 新增成功时给的位置反馈） */
+		/** 让某一行闪一次橙色边框（重复域名 / 新增成功时给的Location反馈） */
 		function hostsEditHighlight(index) {
 			const list = hostsEditEl('hostsEditList');
 			if (!list) return;
@@ -34122,7 +34201,7 @@ IP range:
 			hostsEditBound = true;
 		}
 
-		/** 关闭后把焦点还给触发元素，键盘操作不丢位置 */
+		/** 关闭后把焦点还给触发元素，键盘操作不丢Location */
 		function hostsEditRestoreFocus() {
 			const target = hostsEditTriggerEl;
 			hostsEditTriggerEl = null;
@@ -35187,7 +35266,11 @@ IP range:
 		}
 
 		function showToast(message, type = 'info') {
-			// 移除现有的toast
+			const rawMessage = String(message ?? '');
+			const displayMessage = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3040-\u30FF\uAC00-\uD7AF]/u.test(rawMessage)
+				? 'The operation returned a localized message that is not available in English. Please review the settings and try again.'
+				: rawMessage;
+			// Remove any existing toast.
 			const existingToast = document.querySelector('.toast');
 			if (existingToast) {
 				existingToast.remove();
@@ -35196,7 +35279,7 @@ IP range:
 			// 创建新的toast
 			const toast = document.createElement('div');
 			toast.className = `toast toast-${type}`;
-			toast.textContent = message;
+			toast.textContent = displayMessage;
 			document.body.appendChild(toast);
 
 			// 显示动画
@@ -35601,7 +35684,7 @@ IP range:
 			setUUIDSnippetStageState('processing');
 			setUUIDSnippetDisplayStatus(
 				'The dedicated source decoder has been activated.',
-				`正在为 ${String(uuidValue || '').slice(0, 8) || '当前 UUID'} 建立加密通道`,
+				`Establishing an encrypted channel for ${String(uuidValue || '').slice(0, 8) || 'current UUID'}`,
 				'boot'
 			);
 
@@ -36140,7 +36223,7 @@ IP range:
 			if (type === 'Get_SUB') {
 				const uaLowercase = (ua || '').toLowerCase();
 				if (uaLowercase.includes('subconverter')) {
-					return { text: 'Subscription Conversion', color: '#3b82f6' };
+					return { text: 'Subscription Conversion', color: '#8b5cf6' };
 				}
 				return { text: 'Get Subscription', color: '#10b981' };
 			}
@@ -36233,7 +36316,7 @@ IP range:
 				container.innerHTML = html;
 			} catch (error) {
 				const container = document.getElementById('logsContainer');
-				container.innerHTML = `<div style="text-align: center; padding: 20px; color: #ef4444;">Failed to load logs: ${error.message}</div>`;
+				container.innerHTML = `<div style="text-align: center; padding: 20px; color: #ef4444;">Failed to load logs: ${escapeHtml(omidEnglishLabel(error.message, 'Unknown error'))}</div>`;
 			}
 		}
 
@@ -36384,7 +36467,7 @@ IP range:
 				verifyBtn.disabled = true;
 				statusEl.textContent = '⏳ Verifying…';
 				statusEl.style.display = 'block';
-				statusEl.style.background = 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+				statusEl.style.background = 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 				statusEl.style.color = '#fff';
 				statusEl.style.padding = '16px';
 				statusEl.style.borderRadius = '8px';
@@ -36418,7 +36501,7 @@ IP range:
 					statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
 					statusEl.style.padding = '16px';
 					statusEl.style.borderRadius = '8px';
-					statusEl.innerHTML = `❌ <strong>代理无效</strong><br/><small style="opacity: 0.9;">${data.error || 'Unknown error'}</small>`;
+					statusEl.innerHTML = `❌ <strong>Proxy is invalid</strong><br/><small style="opacity: 0.9;">${omidEnglishLabel(data.error, 'Unknown error')}</small>`;
 					document.getElementById('proxyConfirmBtn').disabled = true;
 					document.getElementById('proxyConfirmBtn').style.opacity = '0.5';
 				} else if (data.success === true) {
@@ -36485,7 +36568,7 @@ IP range:
 				if (error.name === 'AbortError') {
 					statusEl.innerHTML = `❌ <strong>Verification timed out</strong><br/><small style="opacity: 0.9;">No response after 10 seconds. Check the proxy connection.</small>`;
 				} else {
-					statusEl.innerHTML = `❌ <strong>Verification failed</strong><br/><small style="opacity: 0.9;">${error.message}</small>`;
+					statusEl.innerHTML = `❌ <strong>Verification failed</strong><br/><small style="opacity: 0.9;">${escapeHtml(omidEnglishLabel(error.message, 'Unknown error'))}</small>`;
 				}
 
 				document.getElementById('proxyConfirmBtn').disabled = true;
@@ -36561,7 +36644,7 @@ IP range:
 			if (type === 'error') {
 				statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
 			} else {
-				statusEl.style.background = 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+				statusEl.style.background = 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 			}
 			statusEl.style.color = '#fff';
 		}
@@ -36997,6 +37080,28 @@ IP range:
 			}
 		}
 
+
+		// Public feeds may include localized country/city fields. Keep the interface English-only.
+		function omidEnglishLabel(...values) {
+			for (const value of values) {
+				if (value === undefined || value === null) continue;
+				const candidate = String(value).trim();
+				if (!candidate) continue;
+				if (/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3040-\u30FF\uAC00-\uD7AF]/u.test(candidate)) continue;
+				return candidate;
+			}
+			return 'Unknown';
+		}
+
+		// Strip CJK fragments from mixed-language values returned by public data feeds.
+		function omidCleanEnglishText(value, fallback = 'Unknown') {
+			const cleaned = String(value ?? '')
+				.replace(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3040-\u30FF\uAC00-\uD7AF]+/gu, ' ')
+				.replace(/\s+/g, ' ')
+				.trim();
+			return cleaned || fallback;
+		}
+
 		function applyChainLibSelection(protocol, proxyUrl, proxyData, status) {
 			const protocolSelect = document.getElementById('chainProxyProtocol');
 			const addressInput = document.getElementById('chainProxyAddress');
@@ -37013,7 +37118,7 @@ IP range:
 			addressInput.value = cleanAddress;
 
 			const loc = proxyData
-				? `[${proxyData.country || '未知'}]${proxyData.country_cn || proxyData.country_en || ''}`
+				? `[${omidEnglishLabel(proxyData.country, 'Unknown')}] ${omidEnglishLabel(proxyData.country_en, proxyData.country)}`
 				: 'Unknown';
 			const ip = (proxyData && (proxyData.clientIp || proxyData.ip)) || 'Unknown';
 			const latency = status && status.responseTime > 0 ? `${status.responseTime}ms` : 'Unknown';
@@ -37176,8 +37281,8 @@ IP range:
 				attributionControl: false
 			}).setView([22.2783, 114.1747], 3);
 
-			L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
-				subdomains: '1234',
+			L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+				subdomains: 'abcd',
 				minZoom: 1,
 				maxZoom: 18
 			}).addTo(map);
@@ -37188,24 +37293,24 @@ IP range:
 
 		function buildChainLibMapInfo(proxyData) {
 			const safe = value => escapeMarkdownHtml(String(value ?? ''));
-			const city = proxyData.city || proxyData.country_cn || 'Location';
-			const country = `[${proxyData.country || '-'}] ${proxyData.country_cn || ''}`.trim();
+			const city = omidEnglishLabel(proxyData.city_en, proxyData.city, proxyData.country_en, proxyData.country);
+			const country = `[${omidEnglishLabel(proxyData.country, '-')}] ${omidEnglishLabel(proxyData.country_en, proxyData.country)}`.trim();
 			return `
 				<div class="chain-map-info-head">
 					<span class="chain-map-info-city">${safe(proxyData.country_emoji || '🌐')} ${safe(city)}</span>
 					<span class="chain-map-info-country">${safe(country)}</span>
 				</div>
 				<div class="chain-map-info-row">
-					<span class="chain-map-info-label">落地IP</span>
+					<span class="chain-map-info-label">Observed IP</span>
 					<span class="chain-map-info-value is-mono">${safe(proxyData.clientIp || proxyData.ip || '-')}</span>
 				</div>
 				<div class="chain-map-info-row">
 					<span class="chain-map-info-label">ASN</span>
-					<span class="chain-map-info-value">${safe(proxyData.asn || '')}</span>
+					<span class="chain-map-info-value">${safe(omidEnglishLabel(proxyData.asn, ''))}</span>
 				</div>
 				<div class="chain-map-info-row">
-					<span class="chain-map-info-label">运营商</span>
-					<span class="chain-map-info-value is-wrap">${safe(proxyData.asOrganization || '未知')}</span>
+					<span class="chain-map-info-label">Provider</span>
+					<span class="chain-map-info-value is-wrap">${safe(omidEnglishLabel(proxyData.asOrganization, 'Unknown'))}</span>
 				</div>
 			`;
 		}
@@ -37626,7 +37731,7 @@ IP range:
 			if (!cleanAddress) return;
 
 			const regionCode = entry.country || status.loc || '';
-			const loc = `[${regionCode || '未知'}]`;
+			const loc = `[${regionCode || 'Unknown'}]`;
 			const ip = entry.ip || status.ip || 'Unknown';
 			const latency = status.responseTime > 0 ? `${status.responseTime}ms` : 'Unknown';
 			const previewHost = normalizeChainProxyPreferredHost(
@@ -37915,7 +38020,7 @@ IP range:
 					? 'linear-gradient(135deg, #10b981 0, #059669 100%)'
 					: type === 'error'
 						? 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)'
-						: 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+						: 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 		}
 
 		function maskChainProxyAddressForDisplay(address) {
@@ -38069,7 +38174,7 @@ IP range:
 				}
 
 				if (data.success === false) {
-					showChainProxyStatus(`❌ <strong>代理无效</strong><br><small style="opacity: 0.9;">${escapeMarkdownHtml(data.error || 'Unknown error')}</small>`, 'error', true);
+					showChainProxyStatus(`❌ <strong>Proxy is invalid</strong><br><small style="opacity: 0.9;">${escapeMarkdownHtml(omidEnglishLabel(data.error, 'Unknown error'))}</small>`, 'error', true);
 					return;
 				}
 
@@ -38227,10 +38332,10 @@ IP range:
 				selectEl.innerHTML = '';
 
 				// 添加 API 列表的选项
-				apiList.forEach(item => {
+				apiList.forEach((item, index) => {
 					const option = document.createElement('option');
 					option.value = item.value;
-					option.textContent = `${item.label}[${item.value}]`;
+					option.textContent = omidEnglishLabel(item.label, `External API ${index + 1}`);
 					selectEl.appendChild(option);
 				});
 
@@ -38311,7 +38416,7 @@ IP range:
 			modal.classList.add('show');
 
 			// 初始化原始值
-			pathTemplateOriginal = JSON.parse(JSON.stringify(currentConfig.反代?.路径模板 || {}));
+			pathTemplateOriginal = JSON.parse(JSON.stringify(currentConfig.反代?.路径Template || {}));
 
 			// 加载预设模板
 			await loadPathTemplatePresets();
@@ -38358,7 +38463,7 @@ IP range:
 				pathTemplatePresets.forEach(preset => {
 					const option = document.createElement('option');
 					option.value = preset.项目名;
-					option.textContent = preset.项目名;
+					option.textContent = omidEnglishLabel(preset.项目名, `Preset ${select.options.length}`);
 					select.appendChild(option);
 				});
 			} catch (error) {
@@ -38473,7 +38578,7 @@ IP range:
 					currentConfig.反代 = {};
 				}
 				if (!currentConfig.反代.路径模板) {
-					currentConfig.反代.路径模板 = {};
+					currentConfig.反代.路径Template = {};
 				}
 
 				currentConfig.反代.路径模板.PROXYIP = proxyIP;
@@ -38517,7 +38622,7 @@ IP range:
 		function preventPathPrefixDeletion(event, input) {
 			// 只在删除键时处理
 			if (event.key === 'Backspace' || event.key === 'Delete') {
-				// 如果选中的文本包括位置0（开头），阻止删除
+				// 如果选中的文本包括Location0（开头），阻止删除
 				if (input.selectionStart === 0 && event.key === 'Backspace') {
 					event.preventDefault();
 					return false;
@@ -38530,7 +38635,7 @@ IP range:
 			}
 			// 防止在开头输入任何内容
 			if (input.selectionStart === 0 && event.key && event.key.length === 1 && event.key !== '/') {
-				// 将光标移动到位置1
+				// 将光标移动到Location1
 				setTimeout(() => {
 					input.setSelectionRange(1, 1);
 				}, 0);
@@ -38856,7 +38961,7 @@ IP range:
 				testBtn.disabled = true;
 				statusEl.textContent = '⏳ Checking…';
 				statusEl.style.display = 'block';
-				statusEl.style.background = 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+				statusEl.style.background = 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 				statusEl.style.color = '#fff';
 
 				const response = await fetch(testURL, {
@@ -38869,7 +38974,7 @@ IP range:
 
 					if (lowerContent.includes('subconverter')) {
 						statusEl.style.background = 'linear-gradient(135deg, #10b981 0, #059669 100%)';
-						statusEl.textContent = '✅ ' + content;
+						statusEl.textContent = '✅ ' + omidCleanEnglishText(content, 'Subconverter endpoint responded successfully.');
 						document.getElementById('subAPIConfirmBtn').disabled = false;
 						document.getElementById('subAPIConfirmBtn').style.opacity = '1';
 						document.getElementById('subAPIConfirmBtn').dataset.validURL = baseURL;
@@ -38887,7 +38992,7 @@ IP range:
 				}
 			} catch (error) {
 				statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
-				statusEl.textContent = '❌ Check failed: ' + error.message;
+				statusEl.textContent = '❌ Check failed: ' + omidCleanEnglishText(error.message, 'Unknown error');
 				document.getElementById('subAPIConfirmBtn').disabled = true;
 				document.getElementById('subAPIConfirmBtn').style.opacity = '0.5';
 			} finally {
@@ -38903,7 +39008,7 @@ IP range:
 			if (type === 'error') {
 				statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
 			} else {
-				statusEl.style.background = 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+				statusEl.style.background = 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 			}
 			statusEl.style.color = '#fff';
 		}
@@ -39085,7 +39190,7 @@ IP range:
 					}
 				}
 
-				throw new Error(`官方API与备用API均Request failed（${errors.join('；')}）`);
+				throw new Error(`Both the primary and backup APIs failed: ${errors.join('; ')}`);
 			}
 
 			if (!token || !chatID) {
@@ -39102,7 +39207,7 @@ IP range:
 				testBtn.disabled = true;
 				statusEl.textContent = '⏳ Verifying…';
 				statusEl.style.display = 'block';
-				statusEl.style.background = 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+				statusEl.style.background = 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 				statusEl.style.color = '#fff';
 
 				// 第一步：验证 Bot Token 的有效性
@@ -39133,7 +39238,7 @@ IP range:
 
 			} catch (error) {
 				statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
-				statusEl.textContent = '❌ Verification failed: ' + error.message;
+				statusEl.textContent = '❌ Verification failed: ' + omidEnglishLabel(error.message, 'Unknown error');
 				confirmBtn.disabled = true;
 				confirmBtn.style.opacity = '0.5';
 			} finally {
@@ -39325,7 +39430,7 @@ IP range:
 				testBtn.disabled = true;
 				statusEl.textContent = '⏳ Checking…';
 				statusEl.style.display = 'block';
-				statusEl.style.background = 'linear-gradient(135deg, #3b82f6 0, #1d4ed8 100%)';
+				statusEl.style.background = 'linear-gradient(135deg, #8b5cf6 0, #6d28d9 100%)';
 				statusEl.style.color = '#fff';
 
 				let response;
@@ -39373,14 +39478,14 @@ IP range:
 				} else {
 					// 验证失败
 					statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
-					statusEl.textContent = '❌ Verification failed: ' + (data.msg || 'Invalid credentials or insufficient permissions.');
+					statusEl.textContent = '❌ Verification failed: ' + omidEnglishLabel(data.msg, 'Invalid credentials or insufficient permissions.');
 					confirmBtn.disabled = true;
 					confirmBtn.style.opacity = '0.5';
 					confirmBtn.dataset.testPassed = 'false';
 				}
 			} catch (error) {
 				statusEl.style.background = 'linear-gradient(135deg, #ef4444 0, #dc2626 100%)';
-				statusEl.textContent = '❌ Check failed: ' + error.message;
+				statusEl.textContent = '❌ Check failed: ' + omidEnglishLabel(error.message, 'Unknown error');
 				confirmBtn.disabled = true;
 				confirmBtn.style.opacity = '0.5';
 				confirmBtn.dataset.testPassed = 'false';
@@ -39812,12 +39917,12 @@ IP range:
 			}
 
 			list.innerHTML = filtered.map(({ project, index }, i) => {
-				const name = escapeHtml(String(project.name || ''));
-				const author = project.author ? escapeHtml(String(project.author)) : '';
-				const description = project.description ? escapeHtml(String(project.description)) : '';
+				const name = escapeHtml(omidEnglishLabel(project.name, `Optimization Tool ${index + 1}`));
+				const author = project.author ? escapeHtml(omidEnglishLabel(project.author, 'Community contributor')) : '';
+				const description = project.description ? escapeHtml(omidCleanEnglishText(project.description, 'No English description available.')) : 'No English description available.';
 				const platforms = Array.isArray(project.platforms) ? project.platforms : [];
 				const platformBadges = platforms
-					.map(p => `<span class="local-tool-platform">${escapeHtml(String(p))}</span>`)
+					.map((p, platformIndex) => `<span class="local-tool-platform">${escapeHtml(omidEnglishLabel(p, `Platform ${platformIndex + 1}`))}</span>`)
 					.join('');
 				const uiList = Array.isArray(project.ui) ? project.ui : [];
 				const uiBadges = uiList
@@ -39826,7 +39931,7 @@ IP range:
 						const key = String(u).trim().toLowerCase();
 						const meta = uiLabels[key];
 						if (!meta) {
-							return `<span class="local-tool-ui">${escapeHtml(String(u))}</span>`;
+							return `<span class="local-tool-ui">${escapeHtml(omidEnglishLabel(u, 'Other'))}</span>`;
 						}
 						return `<span class="local-tool-ui local-tool-ui-${key}">${meta.emoji} ${meta.label}</span>`;
 					})
@@ -39913,7 +40018,7 @@ IP range:
 				.filter(Boolean);
 
 			if (!newLines.length) {
-				showToast('没有可保存的优选结果', 'warning');
+				showToast('No optimization results are available to save.', 'warning');
 				return false;
 			}
 
@@ -39921,7 +40026,7 @@ IP range:
 			textarea.value = currentValue ? `${currentValue}\n${newLines.join('\n')}` : newLines.join('\n');
 			refreshLineEditor(textarea);
 			markModified('sub');
-			showToast(`✅ 已追加 ${newLines.length} 条优选结果到自定义优选地址`, 'success');
+			showToast(`✅ Added ${newLines.length} optimization results to the custom IP list.`, 'success');
 			closeOnlineOptimizeModal();
 			return true;
 		}
@@ -40048,17 +40153,17 @@ IP range:
 				}
 			} catch (error) {
 				// URL格式错误，忽略
-				console.log('URL格式检查失败:', error);
+				console.log('URL format check failed:', error);
 			}
 		}
 
-		// 可用性验证
+		// Verify Availability
 		async function verifyAPIOptimize() {
 			let urlInput = document.getElementById('apiOptimizeURL').value.trim();
 			const portInput = document.getElementById('apiOptimizePort').value.trim();
 
 			if (!urlInput) {
-				alert('请输入API URL');
+				alert('Enter an API URL.');
 				return;
 			}
 
@@ -40067,11 +40172,11 @@ IP range:
 			if (convertedURL !== urlInput) {
 				document.getElementById('apiOptimizeURL').value = convertedURL;
 				urlInput = convertedURL;
-				showToast('✅ GitHub链接已自动转换为raw格式', 'info');
+				showToast('✅ Converted the GitHub URL to its raw format.', 'info');
 			}
 
 			if (!isValidURL(urlInput)) {
-				alert('请输入有效的URL格式');
+				alert('Enter a valid URL.');
 				return;
 			}
 
@@ -40097,10 +40202,10 @@ IP range:
 					// 更新端口输入框
 					document.getElementById('apiOptimizePort').value = detectedPort;
 
-					showToast(`✅ 已自动识别URL中的端口号: ${detectedPort}，并已移除port参数`, 'success');
+					showToast(`✅ Detected port ${detectedPort} in the URL and removed the port parameter.`, 'success');
 				}
 			} catch (error) {
-				console.log('URL port参数提取失败:', error);
+				console.log('Failed to extract the port parameter from the URL:', error);
 			}
 
 			// 规范化端口（如果没有从URL中检测到端口，则使用输入框中的值）
@@ -40128,7 +40233,7 @@ IP range:
 			try {
 				const btn = document.getElementById('btnVerifyAPI');
 				btn.disabled = true;
-				btn.textContent = '验证中...';
+				btn.textContent = 'Verifying...';
 
 				const response = await fetch(requestURL);
 				const data = await response.json();
@@ -40144,10 +40249,10 @@ IP range:
 					}
 					document.getElementById('btnAppendAPI').disabled = false;
 					document.getElementById('btnAppendResults').disabled = false;
-					showToast('✅ API接口验证成功！', 'success');
+					showToast('✅ API endpoint verified successfully.', 'success');
 				} else {
 					// 接口不可用
-					document.getElementById('apiOptimizeResults').value = '❌ 接口不可用，请检查URL和端口是否正确';
+					document.getElementById('apiOptimizeResults').value = '❌ The endpoint is unavailable. Check the URL and port.';
 					// 刷新line-editor行数
 					const resultsTA = document.getElementById('apiOptimizeResults');
 					if (resultsTA._refreshLineEditor) {
@@ -40155,11 +40260,11 @@ IP range:
 					}
 					document.getElementById('btnAppendAPI').disabled = true;
 					document.getElementById('btnAppendResults').disabled = true;
-					showToast('❌ API接口验证失败，请检查接口', 'error');
+					showToast('❌ API endpoint verification failed. Check the endpoint.', 'error');
 				}
 			} catch (error) {
-				console.error('API验证错误:', error);
-				document.getElementById('apiOptimizeResults').value = `❌ 验证出错: ${error.message}`;
+				console.error('API verification error:', error);
+				document.getElementById('apiOptimizeResults').value = `❌ Verification error: ${omidEnglishLabel(error.message, 'Unknown error')}`;
 				// 刷新line-editor行数
 				const resultsTA = document.getElementById('apiOptimizeResults');
 				if (resultsTA._refreshLineEditor) {
@@ -40167,11 +40272,11 @@ IP range:
 				}
 				document.getElementById('btnAppendAPI').disabled = true;
 				document.getElementById('btnAppendResults').disabled = true;
-				showToast('❌ 验证出错，请稍后重试', 'error');
+				showToast('❌ Verification failed. Please try again later.', 'error');
 			} finally {
 				const btn = document.getElementById('btnVerifyAPI');
 				btn.disabled = false;
-				btn.textContent = '可用性验证';
+				btn.textContent = 'Verify Availability';
 			}
 		}
 
@@ -40182,7 +40287,7 @@ IP range:
 			const useProxyIP = document.getElementById('useProxyIPCheckbox').checked;
 
 			if (!urlInput) {
-				alert('请输入API URL');
+				alert('Enter an API URL.');
 				return;
 			}
 
@@ -40193,7 +40298,7 @@ IP range:
 				urlObj.searchParams.delete('proxyip');
 				urlInput = urlObj.toString();
 			} catch (error) {
-				console.log('URL处理失败:', error);
+				console.log('URL processing failed:', error);
 			}
 
 			// 构建完整URL
@@ -40225,7 +40330,7 @@ IP range:
 			// 标记为已修改
 			markModified('sub');
 
-			showToast('✅ API URL已追加到自定义优选地址', 'success');
+			showToast('✅ API URL added to the custom IP list.', 'success');
 			closeAPIOptimizeModal();
 		}
 
@@ -40235,7 +40340,7 @@ IP range:
 			const results = resultsTextarea.value.trim();
 
 			if (!results || results.startsWith('❌')) {
-				alert('请先进行可用性验证且验证通过');
+				alert('Verify the endpoint successfully before continuing.');
 				return;
 			}
 
@@ -40257,25 +40362,25 @@ IP range:
 			// 标记为已修改
 			markModified('sub');
 
-			showToast('✅ API结果已追加到自定义优选地址', 'success');
+			showToast('✅ API results added to the custom IP list.', 'success');
 			closeAPIOptimizeModal();
 		}
 
 		// 智能镜像拉取函数 - 原始地址与镜像并发抢占，谁先成功就用谁
-		async function fetchWithAutoMirror(originalUrl, description = '资源') {
+		async function fetchWithAutoMirror(originalUrl, description = 'resource') {
 			const rawGithubPrefix = 'https://raw.githubusercontent.com';
 			const mirrorDomains = [
 				'https://github.090227.xyz/raw.githubusercontent.com',
 				'https://github.cmliussss.com/raw.githubusercontent.com',
 				'https://github.cmliussss.net/raw.githubusercontent.com',
 			];
-			const candidates = [{ url: originalUrl, label: '原始链接' }];
+			const candidates = [{ url: originalUrl, label: 'Original URL' }];
 
 			if (originalUrl.startsWith(rawGithubPrefix)) {
 				mirrorDomains.forEach((mirrorDomain, index) => {
 					candidates.push({
 						url: originalUrl.replace(rawGithubPrefix, mirrorDomain),
-						label: `备用镜像 ${index + 1}`
+						label: `Backup mirror ${index + 1}`
 					});
 				});
 			}
@@ -40348,7 +40453,7 @@ IP range:
 			// 按协议注册表生成公开库的协议胶囊（新增协议后无需改 HTML）
 			renderChainLibProtocols();
 			// 独立预加载 SubConfig 数据，不阻塞主流程
-			loadSubConfigData().catch(err => console.error('SubConfig预加载失败:', err));
+			loadSubConfigData().catch(err => console.error('SubConfig preload failed:', err));
 		});
 
 		// 启动倒计时更新
@@ -40445,7 +40550,7 @@ IP range:
 				await waitForBrowserIdle();
 				await loadNetworkInfo();
 			})().catch(error => {
-				console.warn('[网络信息] 后台加载调度失败:', error);
+				console.warn('[Network information] Background load scheduling failed:', error);
 			}).finally(() => {
 				networkInfoScheduled = false;
 			});
@@ -40516,7 +40621,7 @@ IP range:
 
 		function maskNetworkIpValue(ip) {
 			const value = String(ip || '').trim();
-			if (!value || value === '未知') return value;
+			if (!value || value === 'Unknown') return value;
 
 			if (value.includes('.') && !value.includes(':')) {
 				const parts = value.split('.');
@@ -40547,7 +40652,7 @@ IP range:
 
 		function maskNetworkLocationValue(location) {
 			const value = String(location || '').trim();
-			if (!value || value === '未知') return value;
+			if (!value || value === 'Unknown') return value;
 
 			const tokens = value.split(/\s+/).filter(Boolean);
 			if (!tokens.length) return value;
@@ -40649,7 +40754,9 @@ IP range:
 			const fieldElement = document.getElementById(fieldId);
 			if (!fieldElement) return;
 
-			fieldElement.dataset.rawValue = String(rawValue || '').trim();
+			fieldElement.dataset.rawValue = maskType === 'location'
+				? omidCleanEnglishText(rawValue, 'Unknown')
+				: String(rawValue || '').trim();
 			fieldElement.dataset.maskType = maskType;
 			fieldElement.dataset.displayState = 'ready';
 			renderNetworkFieldDisplay(fieldElement);
@@ -40970,39 +41077,39 @@ IP range:
 				/*
 				{
 					type: 'head',
-					name: '字节跳动',
+					name: 'ByteDance',
 					url: 'https://perfops2.byte-test.com/500b-bench.jpg',
 					ipHeader: 'X-Request-Ip'
 				},
 				{
 					type: 'head',
-					name: '字节跳动',
+					name: 'ByteDance',
 					url: 'https://perfops.byte-test.com',
 					ipHeader: 'X-Request-Ip'
 				},
 				{
 					type: 'head',
-					name: '网易科技',
+					name: 'NetEase',
 					url: 'https://necaptcha.nosdn.127.net/ab7f4275c1744aa28e0a8f3a1c58c532.png',
 					ipHeader: 'cdn-user-ip'
 				},
 				{
 					type: 'jsonp',
-					name: '腾讯新闻',
+					name: 'Tencent News',
 					url: 'https://r.inews.qq.com/api/ip2city?otype=jsonp',
 					callbackParam: 'callback',
 					extractIp: payload => payload?.ip
 				},
 				{
 					type: 'jsonp',
-					name: '太平洋科技',
+					name: 'Pacific Technology',
 					url: 'https://whois.pconline.com.cn/ipJson.jsp',
 					callbackParam: 'callback',
 					extractIp: payload => payload?.ip
 				},
 				{
 					type: 'jsonp',
-					name: '阿里巴巴',
+					name: 'Alibaba',
 					url: `https://${Date.now()}.dns-detect.alicdn.com/api/detect/DescribeDNSLookup`,
 					callbackParam: 'cb',
 					extractIp: payload => payload?.content?.localIp
@@ -41091,12 +41198,12 @@ IP range:
 				/*
 				{
 					url: `https://api.ipapi.is`,
-					parse: d => ({ ip: d.ip, loc: `${d.cc || '未知'} AS${d.asn_num || ''} ${d.asn_org || ''}`.trim() })
+					parse: d => ({ ip: d.ip, loc: `${d.cc || 'Unknown'} AS${d.asn_num || ''} ${d.asn_org || ''}`.trim() })
 				},
 				*/
 				{
 					url: `https://api.cmliussss.net/api/ipinfo`,
-					parse: d => ({ ip: d.ip, loc: `${d.country_code || '未知'} ${d.asn || ''} ${d.as_name || ''}`.trim() })
+					parse: d => ({ ip: d.ip, loc: `${d.country_code || 'Unknown'} ${d.asn || ''} ${d.as_name || ''}`.trim() })
 				}
 			];
 
@@ -41639,7 +41746,7 @@ IP range:
 
 					const rawIp = String(this.dataset.rawValue || this.textContent || '').trim();
 
-					// 跳过显示"加载中..."或"未知"的元素
+					// 跳过显示"加载中..."或"Unknown"的元素
 					if (!rawIp || rawIp === 'Loading…' || rawIp === 'Unknown') {
 						return;
 					}
@@ -41664,7 +41771,8 @@ IP range:
 				'business': { text: 'Business', class: 'ip-type-business' }
 			};
 
-			const typeInfo = typeMap[type.toLowerCase()] || { text: type, class: 'ip-type-unknown' };
+			const safeType = omidEnglishLabel(type, 'Unknown');
+			const typeInfo = typeMap[safeType.toLowerCase()] || { text: safeType, class: 'ip-type-unknown' };
 			return `<span class="${typeInfo.class}">${typeInfo.text}</span>`;
 		}
 
@@ -41695,9 +41803,9 @@ IP range:
 			let riskAddition = 0;
 			const riskFlags = [
 				securityFlags.is_crawler,   // 爬虫
-				securityFlags.is_proxy,     // 代理服务器
+				securityFlags.is_proxy,     // Proxy Server
 				securityFlags.is_vpn,       // VPN
-				securityFlags.is_tor,       // Tor 网络
+				securityFlags.is_tor,       // Tor Network
 				securityFlags.is_abuser     // 滥用 IP
 			];
 
@@ -41751,7 +41859,7 @@ IP range:
 			// 切换当前气泡
 			tooltip.classList.toggle('show');
 
-			// 如果显示气泡，调整位置并添加点击事件监听器来关闭它
+			// 如果显示气泡，调整Location并添加点击事件监听器来关闭它
 			if (!isShowing) {
 				setTimeout(() => {
 					positionTooltipNearMouse(tooltip, helpIcon);
@@ -41767,7 +41875,7 @@ IP range:
 			}
 		}
 
-		// 将气泡位置设置在鼠标附近
+		// 将气泡Location设置在鼠标附近
 		function positionTooltipNearMouse(tooltip, helpIcon) {
 			const iconRect = helpIcon.getBoundingClientRect();
 			const tooltipWidth = tooltip.offsetWidth;
@@ -41884,10 +41992,10 @@ IP range:
 				<div class="ip-detail-content">
 					<div class="ip-detail-header">
 						<h2 class="ip-detail-title">
-							🔍 IP 详细信息
-							<span class="ip-detail-source-tag">数据来源: ipapi.is</span>
+							🔍 IP Details
+							<span class="ip-detail-source-tag">Source: ipapi.is</span>
 						</h2>
-						<button class="ip-detail-close" title="关闭">&times;</button>
+						<button class="ip-detail-close" title="Close">&times;</button>
 					</div>
 					<div class="ip-detail-body">
 						<!-- 地图展示区 -->
@@ -41900,25 +42008,25 @@ IP range:
 							<!-- 左栏: 基本信息 (整合地理、运营商信息) -->
 							<div class="ip-detail-left-col">
 								<div class="ip-detail-card" style="height: 100%;">
-									<div class="ip-detail-section-title">📍 基本信息</div>
-									<div class="ip-detail-item" title="当前查询的公网 IP 地址，用于在互联网上唯一标识设备">
-										<span class="ip-detail-label">IP 地址</span>
-										<span class="ip-detail-value">${data.ip || '未知'}</span>
+									<div class="ip-detail-section-title">📍 General Information</div>
+									<div class="ip-detail-item" title="The public IP address being queried.">
+										<span class="ip-detail-label">IP Address</span>
+										<span class="ip-detail-value">${data.ip || 'Unknown'}</span>
 									</div>
-									<div class="ip-detail-item" title="IP 地址的物理位置，通过 IP 地址段分配数据库推算得出，包括国家/地区、州省和城市信息">
-										<span class="ip-detail-label">地理位置</span>
-										<span class="ip-detail-value">${data.location?.country_code ? `[${data.location.country_code}]` : ''}${data.location?.country || ''} ${[data.location?.state, data.location?.city].filter(Boolean).join('/') || '未知'}</span>
+									<div class="ip-detail-item" title="Estimated location based on IP allocation data, including country, region, and city.">
+										<span class="ip-detail-label">Geolocation</span>
+										<span class="ip-detail-value">${data.location?.country_code ? `[${data.location.country_code}]` : ''}${omidEnglishLabel(data.location?.country, '')} ${[omidEnglishLabel(data.location?.state, ''), omidEnglishLabel(data.location?.city, '')].filter(Boolean).join('/') || 'Unknown'}</span>
 									</div>
-									<div class="ip-detail-item" title="该 IP 地址所在地区使用的标准时区，格式为洲/城市，如 Asia/Shanghai">
-										<span class="ip-detail-label">时区</span>
-										<span class="ip-detail-value">${data.location?.timezone || '未知'}</span>
+									<div class="ip-detail-item" title="The standard time zone for this IP location, formatted as Continent/City, for example Europe/Stockholm.">
+										<span class="ip-detail-label">Time Zone</span>
+										<span class="ip-detail-value">${data.location?.timezone || 'Unknown'}</span>
 									</div>
-									<div class="ip-detail-item" title="IP 的网络类型:【住宅】家庭宽带、【机房】数据中心或云服务器、【商用】企业专线。左侧为运营商分类，右侧为 ASN (自治系统)分类">
-										<span class="ip-detail-label">运营商 / ASN 类型</span>
+									<div class="ip-detail-item" title="Network category reported by the provider, alongside the Autonomous System (ASN) category.">
+										<span class="ip-detail-label">Network / ASN Type</span>
 										<span class="ip-detail-value">${formatIpType(data.company?.type)} / ${formatIpType(data.asn?.type)}</span>
 									</div>
-									<div class="ip-detail-item" title="综合滥用评分，基于运营商/ASN 历史记录和安全风险项计算。评分越低表示 IP 越纯净，越高表示被滥用可能性越大">
-										<span class="ip-detail-label">风控评级</span>
+									<div class="ip-detail-item" title="A provider-derived risk estimate based on network and security indicators. It is not proof of abuse.">
+										<span class="ip-detail-label">Risk Rating</span>
 										<span class="ip-detail-value">${riskControlHTML}</span>
 									</div>
 								</div>
@@ -41928,43 +42036,43 @@ IP range:
 							<div class="ip-detail-right-col">
 								<!-- 安全检测内容保持不变 -->
 								<div class="ip-detail-card" style="height: 100%;">
-									<div class="ip-detail-section-title">🛡️ 安全检测</div>
+									<div class="ip-detail-section-title">🛡️ Security Checks</div>
 									<div class="ip-detail-security-grid">
-										<div class="ip-detail-item" title="该 IP 是否属于数据中心(IDC)、云服务商或主机托管服务。数据中心 IP 常被用于服务器部署，部分网站可能限制此类 IP 访问">
-											<span class="ip-detail-label">数据中心</span>
-											<span class="ip-detail-value">${data.is_datacenter ? '<span class="warning-text">🏢 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether the IP is associated with a data center, cloud provider, or hosting service.">
+											<span class="ip-detail-label">Data Center</span>
+											<span class="ip-detail-value">${data.is_datacenter ? '<span class="warning-text">🏢 Yes</span>' : '✅ No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否被识别为公开的代理服务器(如 HTTP/SOCKS 代理)。代理服务器可能被用于隐藏真实 IP，部分服务会限制代理访问">
-											<span class="ip-detail-label">代理服务器</span>
-											<span class="ip-detail-value">${data.is_proxy ? '<span class="danger-text">⚠️ 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether this IP is identified as a public proxy, such as an HTTP or SOCKS proxy. Some services restrict proxy traffic.">
+											<span class="ip-detail-label">Proxy Server</span>
+											<span class="ip-detail-value">${data.is_proxy ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否属于已知的 VPN (虚拟私人网络)服务提供商。VPN 用于加密网络流量和隐藏真实位置，部分网站会限制 VPN 访问">
-											<span class="ip-detail-label">VPN 连线</span>
-											<span class="ip-detail-value">${data.is_vpn ? '<span class="danger-text">⚠️ 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether the IP is associated with a known VPN provider.">
+											<span class="ip-detail-label">VPN</span>
+											<span class="ip-detail-value">${data.is_vpn ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否属于 Tor (洋葱路由)匿名网络的出口节点。Tor 提供高度匿名性，但也常被用于非法活动，因此大多数网站会限制或禁止 Tor 访问">
-											<span class="ip-detail-label">Tor 网络</span>
-											<span class="ip-detail-value">${data.is_tor ? '<span class="danger-text">⚠️ 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether the IP is listed as a Tor exit node.">
+											<span class="ip-detail-label">Tor Network</span>
+											<span class="ip-detail-value">${data.is_tor ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否被识别为网络爬虫(搜索引擎蜘蛛、数据采集机器人等)。爬虫可能对网站造成额外负担，部分网站会限制或特殊处理爬虫流量">
-											<span class="ip-detail-label">网络爬虫</span>
-											<span class="ip-detail-value">${data.is_crawler ? '<span class="danger-text">🤖 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether this IP is identified as a web crawler or automated client. Some websites restrict automated traffic.">
+											<span class="ip-detail-label">Web Crawler</span>
+											<span class="ip-detail-value">${data.is_crawler ? '<span class="danger-text">🤖 Yes</span>' : '✅ No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否来自移动网络运营商(如 4G/5G 网络)。移动网络 IP 通常动态分配且更换频繁，属于住宅类 IP">
-											<span class="ip-detail-label">移动网络</span>
-											<span class="ip-detail-value">${data.is_mobile ? '<span class="success-text">📱 是</span>' : '否'}</span>
+										<div class="ip-detail-item" title="Whether this IP is associated with a mobile network operator, such as a 4G or 5G provider. Mobile IP addresses are often dynamic.">
+											<span class="ip-detail-label">Mobile Network</span>
+											<span class="ip-detail-value">${data.is_mobile ? '<span class="success-text">📱 Yes</span>' : 'No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否来自卫星互联网服务(如 Starlink、OneWeb 等)。卫星网络通常用于偏远地区或移动场景的互联网接入，延迟较高">
-											<span class="ip-detail-label">卫星网络</span>
-											<span class="ip-detail-value">${data.is_satellite ? '<span class="success-text">🛰️ 是</span>' : '否'}</span>
+										<div class="ip-detail-item" title="Whether this IP is associated with satellite internet service, such as Starlink or OneWeb.">
+											<span class="ip-detail-label">Satellite Network</span>
+											<span class="ip-detail-value">${data.is_satellite ? '<span class="success-text">🛰️ Yes</span>' : 'No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否存在已知的滥用记录(如垃圾邮件、DDoS 攻击、恶意扫描等)。滥用 IP 通常会被安全系统拦截或限制访问">
-											<span class="ip-detail-label">已知滥用</span>
-											<span class="ip-detail-value">${data.is_abuser ? '<span class="danger-text">⚠️ 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether the IP has known abuse reports, such as spam, DDoS, or malicious scanning.">
+											<span class="ip-detail-label">Known Abuse</span>
+											<span class="ip-detail-value">${data.is_abuser ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
 										</div>
-										<div class="ip-detail-item" title="该 IP 是否为虚假 IP (Bogon IP)，即保留地址、私有地址或未分配的地址段。此类 IP 不应出现在公网上，可能表示异常流量或蜜罐">
-											<span class="ip-detail-label">虚假 IP</span>
-											<span class="ip-detail-value">${data.is_bogon ? '<span class="danger-text">⚠️ 是</span>' : '✅ 否'}</span>
+										<div class="ip-detail-item" title="Whether this is a reserved, private, or otherwise non-globally-routable IP address.">
+											<span class="ip-detail-label">Reserved / Bogon IP</span>
+											<span class="ip-detail-value">${data.is_bogon ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
 										</div>
 									</div>
 								</div>
@@ -41991,8 +42099,8 @@ IP range:
 						attributionControl: false
 					}).setView([lat + 5, lng], 4); // 向上偏移中心点，使标记在视野内偏下
 
-					L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
-						subdomains: '1234',
+					L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+						subdomains: 'abcd',
 						minZoom: 1,
 						maxZoom: 18
 					}).addTo(detailMap);
@@ -42000,14 +42108,14 @@ IP range:
 					const popupHTML = `
 						<div class="ip-detail-popup-content">
 							<div class="ip-detail-popup-city">
-								${data.location?.city || data.location?.country || '位置'}
+								${data.location?.city || data.location?.country || 'Location'}
 							</div>
 							<div class="ip-detail-popup-item">
-								<span class="ip-detail-popup-label">国家:</span>
-								<span class="ip-detail-popup-value">[${data.location?.country_code || '-'}]${data.location?.country || '未知'}</span>
+								<span class="ip-detail-popup-label">Country:</span>
+								<span class="ip-detail-popup-value">[${data.location?.country_code || '-'}]${data.location?.country || 'Unknown'}</span>
 							</div>
 							<div class="ip-detail-popup-item">
-								<span class="ip-detail-popup-label">落地IP:</span>
+								<span class="ip-detail-popup-label">Observed IP:</span>
 								<span class="ip-detail-popup-value">${data.ip}</span>
 							</div>
 							<div class="ip-detail-popup-item">
@@ -42015,8 +42123,8 @@ IP range:
 								<span class="ip-detail-popup-value">${data.asn?.asn || ''}</span>
 							</div>
 							<div class="ip-detail-popup-item">
-								<span class="ip-detail-popup-label">运营商:</span>
-								<span class="ip-detail-popup-value">${data.company?.name || '未知'}</span>
+								<span class="ip-detail-popup-label">Provider:</span>
+								<span class="ip-detail-popup-value">${data.company?.name || 'Unknown'}</span>
 							</div>
 						</div>
 					`;
@@ -42432,8 +42540,8 @@ IP range:
 				attributionControl: false
 			}).setView([22.2783, 114.1747], 4);
 
-			L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
-				subdomains: '1234',
+			L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+				subdomains: 'abcd',
 				minZoom: 1,
 				maxZoom: 18
 			}).addTo(map);
@@ -42466,7 +42574,7 @@ IP range:
 				proxyMaps[type].marker = L.marker([lat, lng]).addTo(map);
 			}
 
-			// 平滑移动地图 - 将标记点定位到地图的下方60%位置，避免气泡被遮挡
+			// 平滑移动地图 - 将标记点定位到地图的下方60%Location，避免气泡被遮挡
 			map.setZoom(4);
 
 			// 计算偏移后的中心点，使标记显示在视图的60%处（下方）
@@ -42488,23 +42596,23 @@ IP range:
 			const textColor = isDark ? '#ffffff' : '#333333';
 			const popupContent = `
 				<div class="ip-detail-popup-city">
-					${proxyData.city || proxyData.country || '位置'}
+					${escapeMarkdownHtml(omidEnglishLabel(proxyData.city_en, proxyData.city, proxyData.country_en, proxyData.country))}
 				</div>
 				<div class="ip-detail-popup-item">
-					<span class="ip-detail-popup-label">国家:</span>
-					<span class="ip-detail-popup-value">[${proxyData.country || '-'}]${proxyData.country_cn || ''}</span>
+					<span class="ip-detail-popup-label">Country:</span>
+					<span class="ip-detail-popup-value">[${escapeMarkdownHtml(omidEnglishLabel(proxyData.country, '-'))}] ${escapeMarkdownHtml(omidEnglishLabel(proxyData.country_en, proxyData.country))}</span>
 				</div>
 				<div class="ip-detail-popup-item">
-					<span class="ip-detail-popup-label">落地IP:</span>
+					<span class="ip-detail-popup-label">Observed IP:</span>
 					<span class="ip-detail-popup-value">${proxyData.clientIp || proxyData.ip || '-'}</span>
 				</div>
 				<div class="ip-detail-popup-item">
 					<span class="ip-detail-popup-label">ASN:</span>
-					<span class="ip-detail-popup-value">${proxyData.asn || ''}</span>
+					<span class="ip-detail-popup-value">${escapeMarkdownHtml(omidEnglishLabel(proxyData.asn, ''))}</span>
 				</div>
 				<div class="ip-detail-popup-item">
-					<span class="ip-detail-popup-label">运营商:</span>
-					<span class="ip-detail-popup-value">${proxyData.asOrganization || '未知'}</span>
+					<span class="ip-detail-popup-label">Provider:</span>
+					<span class="ip-detail-popup-value">${escapeMarkdownHtml(omidEnglishLabel(proxyData.asOrganization, 'Unknown'))}</span>
 				</div>
 			`;
 			proxyMaps[type].marker.bindPopup(popupContent, { offset: L.point(0, -32) }).openPopup();
@@ -42598,7 +42706,7 @@ IP range:
 
 				continentMap[continent].countries[country] = {
 					count: proxies.length,
-					name: proxy.country_cn || country,
+					name: omidEnglishLabel(proxy.country_en, proxy.country, country),
 					emoji: proxy.country_emoji || ''
 				};
 			}
@@ -43179,7 +43287,7 @@ IP range:
 
 		// ==================== 节点配置向导 ====================
 		// 数据源与后台其它 RAW 资源保持一致：原始链接 + 全部镜像并发抢占，谁先成功用谁
-		const NODE_CONFIG_WIZARD_URL = 'https://raw.githubusercontent.com/cmliu/cmliu/main/json/edt-node-config.json';
+		const NODE_CONFIG_WIZARD_URL = '/data/omid-node-config.json';
 		const NODE_CONFIG_RETRY_DELAYS = [2000, 6000];   // 首次失败后的两次静默重试，都失败才提示
 		const NODE_CONFIG_STORE_KEY = '节点配置模板';
 		const NODE_CONFIG_VERSION_WAIT_TIMEOUT = 8000;   // 等版本号的上限，超时后按"当前已知版本"判定，避免一直转圈
@@ -43193,9 +43301,9 @@ IP range:
 		const NODE_CONFIG_FAB_MARGIN = 8;                                 // 拖拽时距视口边缘的留白（桌面）
 		const NODE_CONFIG_FAB_SAFE_MARGIN_MOBILE = 12;                    // 窄屏的安全边距（手势区更好避让）
 		const NODE_CONFIG_FAB_SNAP_MS = 240;                              // 越界自愈滑回默认位的时长
-		const NODE_CONFIG_FAB_STORAGE_KEY = 'nodeConfigFabPosition';      // 位置持久化 key
+		const NODE_CONFIG_FAB_STORAGE_KEY = 'nodeConfigFabPosition';      // Location持久化 key
 
-		// 模板 config 里用到的字段 → 该功能的最低版本（与面板功能开关共用同一份常量，避免两处漂移）
+		// Template config 里用到的字段 → 该功能的最低版本（与面板功能开关共用同一份常量，避免两处漂移）
 		// 只收录当前面板真正做了版本门控的字段：
 		// - ALPN：只有非空字符串才算"用到"（空串表示不指定 ALPN，老版本也能用）
 		// - 连接复用（XHTTP xmux）：只有 启用===true 或带了 xmux 参数才算"用到"，启用:false 的空壳不算
@@ -43311,7 +43419,7 @@ IP range:
 		}
 
 		// ---------- 帮助中心入口：定位容器 / 按钮 / 菜单 ----------
-		// 定位、拖拽、位置记忆、边界钳制全部作用在 .nw-fabwrap 上；
+		// 定位、拖拽、Location记忆、边界钳制全部作用在 .nw-fabwrap 上；
 		// 按钮 #nodeConfigFab 只负责视觉、指针捕获与尺寸测量（菜单绝对定位，不影响 wrap 的盒子）
 		let helpMenuOpen = false;                    // 展开菜单当前是否打开
 		let helpOutsideClickBound = false;           // 「点外面收起菜单」只绑一次
@@ -43335,9 +43443,9 @@ IP range:
 		let nodeConfigFabSuppressClick = false;      // 真的移动过 / 长按成立 → 吞掉随后的那次 click
 		let nodeConfigFabOffsetX = 0;                // 指针相对按钮「布局左上角」的偏移
 		let nodeConfigFabOffsetY = 0;
-		let nodeConfigFabBaseLeft = 0;               // 手势开始时的布局位置（offsetLeft/offsetTop，不含 transform）
+		let nodeConfigFabBaseLeft = 0;               // 手势开始时的布局Location（offsetLeft/offsetTop，不含 transform）
 		let nodeConfigFabBaseTop = 0;
-		let nodeConfigFabStartX = 0;                 // 按下时的指针位置，用于判断是否滚动 / 是否真的移动过
+		let nodeConfigFabStartX = 0;                 // 按下时的指针Location，用于判断是否滚动 / 是否真的移动过
 		let nodeConfigFabStartY = 0;
 		let nodeConfigFabResizeTimer = null;         // resize 防抖
 		let nodeConfigFabSnapTimer = null;           // 越界自愈的滑回动画计时器
@@ -43391,7 +43499,7 @@ IP range:
 			return overlapWidth * overlapHeight / area;
 		}
 
-		// 位置一律走 inline left/top，同时把 right/bottom 置为 auto，避免两套定位互相打架。
+		// Location一律走 inline left/top，同时把 right/bottom 置为 auto，避免两套定位互相打架。
 		// 边界用 getNodeConfigFabViewport() 而不是 window.innerWidth/Height：移动端两者不等价
 		function setNodeConfigFabPosition(fab, left, top) {
 			if (!fab) return;
@@ -43427,12 +43535,12 @@ IP range:
 			try {
 				window.localStorage.setItem(NODE_CONFIG_FAB_STORAGE_KEY, JSON.stringify(payload));
 			} catch (error) {
-				// 隐私模式 / 存储被禁用会抛异常，位置存不下就当没存过
+				// 隐私模式 / 存储被禁用会抛异常，Location存不下就当没存过
 				console.warn('[Node Configuration Wizard] Failed to save the floating entry position (possibly due to private browsing):', error);
 			}
 		}
 
-		// 读回比例；任何非法数据（非 JSON、非有限数、rx/ry 越界）都返回 null，让调用方用默认位置
+		// 读回比例；任何非法数据（非 JSON、非有限数、rx/ry 越界）都返回 null，让调用方用默认Location
 		function readNodeConfigFabPosition() {
 			let raw = null;
 			try {
@@ -43481,12 +43589,12 @@ IP range:
 		// 进入「可拖拽」手势：只记录抓取偏移 + 捕获指针。
 		// 这里刻意不写 inline left/top、不加 is-dragging、也不吞 click：
 		// - 纯单击时不能把 right/bottom 定位固化成 inline（否则 resize 后按钮不再跟着视口走，会跑出屏幕）
-		// - 是否算「真的拖过」由 pointermove 按位移判定，位置也在那一刻才固化
+		// - 是否算「真的拖过」由 pointermove 按位移判定，Location也在那一刻才固化
 		// 偏移用 offsetLeft/offsetTop（布局值）而不是 getBoundingClientRect（含 :hover 的 translateY(-3px)
-		// 与拖拽态 scale），否则每次点击/拖拽都会把视觉位移当成新位置累积下来
+		// 与拖拽态 scale），否则每次点击/拖拽都会把视觉位移当成新Location累积下来
 		function startNodeConfigFabDrag(fab, clientX, clientY) {
 			if (!fab || nodeConfigFabDragging) return;
-			// 位置一律读 wrap 的布局值（菜单绝对定位，wrap 的盒子 == 按钮的盒子）
+			// Location一律读 wrap 的布局值（菜单绝对定位，wrap 的盒子 == 按钮的盒子）
 			const wrap = getHelpFabWrap();
 			if (!wrap) return;
 
@@ -43579,7 +43687,7 @@ IP range:
 			}
 
 			// 只有真的移动过才持久化：普通点击、触摸长按后原地松手都当作"什么都没发生"
-			// （长按未移动时 inline left/top 始终为空，本来也没有位置可存）
+			// （长按未移动时 inline left/top 始终为空，本来也没有Location可存）
 			if (wrap && wasMoved) saveNodeConfigFabPosition(wrap);
 		}
 
@@ -43595,13 +43703,13 @@ IP range:
 		}
 
 		// 把浮动入口钳回可视区。窗口缩放 / 转屏 / visualViewport 变化 / bfcache 恢复都统一走这里：
-		// 1) 记住过位置 → 按比例换算到新视口（换屏后等比落回原位）
+		// 1) 记住过Location → 按比例换算到新视口（换屏后等比落回原位）
 		// 2) 与可视区交集不足自身 50% → 240ms 滑回默认右下角，并 warn 一次（否则按钮永远消失，没人能排查）
 		// 3) 其余情况至少保证完整落在安全边距内
 		function clampFabToViewport() {
 			const wrap = getHelpFabWrap();
 			if (!wrap) return;
-			// display:none 时量不到尺寸，必须等 .show 之后；拖拽中不抢位置
+			// display:none 时量不到尺寸，必须等 .show 之后；拖拽中不抢Location
 			if (!wrap.classList.contains('show') || nodeConfigFabDragging) return;
 			const size = getNodeConfigFabSize(wrap);
 			if (!size.width || !size.height) return;
@@ -43710,7 +43818,7 @@ IP range:
 				nodeConfigFabLongPressTimer = window.setTimeout(function () {
 					nodeConfigFabLongPressTimer = null;
 					nodeConfigFabLongPressFired = true;
-					// 长按成立只做"解锁"：不固化位置、不加 is-dragging（等首次真实移动再做），
+					// 长按成立只做"解锁"：不固化Location、不加 is-dragging（等首次真实移动再做），
 					// 但立刻吞掉随后的 click —— 长按后原地松手不该展开菜单
 					nodeConfigFabSuppressClick = true;
 				}, NODE_CONFIG_FAB_LONG_PRESS_MS);
@@ -44059,7 +44167,7 @@ IP range:
 			return null;
 		}
 
-		// 拆成 { visible, blocked }；blocked 不要静默丢弃，状态栏要提示"已隐藏 N 个…"
+		// 拆成 { visible, blocked }；blocked 不要静默丢弃，状态栏要提示"N items hidden…"
 		function splitNodeConfigTemplatesByVersion(list) {
 			const visible = [];
 			const blocked = [];
@@ -44096,7 +44204,7 @@ IP range:
 					if (labels.indexOf(label) === -1) labels.push(label);
 				});
 			});
-			return labels.length ? labels.join('、') : '未知功能';
+			return labels.length ? labels.join('、') : 'Unknown feature';
 		}
 
 		// 版本号文本与"当前 Worker 版本"提示；版本号拿不到时也要说清楚，别让用户以为数据坏了
@@ -44114,20 +44222,20 @@ IP range:
 			if (!count) return '';
 			const labels = describeNodeConfigBlockedGates(blockedList);
 			if (hasNodeConfigVersion()) {
-				return '另有 ' + count + ' 个模板因当前版本 ' + getNodeConfigVersionLabel() + ' 不支持「' + labels + '」已隐藏';
+				return 'Additional ' + count + ' template(s) were hidden because the current version ' + getNodeConfigVersionLabel() + ' does not support "' + labels + '".';
 			}
-			return '另有 ' + count + ' 个模板已隐藏：未能获取到当前 Worker 版本号，无法确认它是否支持「' + labels + '」';
+			return 'Additional ' + count + ' template(s) were hidden because the current Worker version could not be detected; support for "' + labels + '」';
 		}
 
 		// 全部模板都被版本门控拦下时的说明（给 is-empty 状态用）
 		function buildNodeConfigAllBlockedNotice(blockedList) {
 			const labels = describeNodeConfigBlockedGates(blockedList);
 			if (hasNodeConfigVersion()) {
-				return '满足条件的模板都依赖当前版本 ' + getNodeConfigVersionLabel() + ' 尚未支持的功能（' + labels +
-					'），可升级 Worker 后重试。';
+				return 'All matching templates require a feature not supported by the current version ' + getNodeConfigVersionLabel() + ' (unsupported feature: ' + labels +
+					'). Upgrade the Worker and try again.';
 			}
-			return '满足条件的模板都依赖「' + labels + '」，但没能获取到当前 Worker 版本号，无法确认是否支持；' +
-				'可先刷新页面重试，或升级 Worker 后再来。';
+			return 'All matching templates require "' + labels + '", but the current Worker version could not be detected.' +
+				'Refresh the page or upgrade the Worker, then try again.';
 		}
 
 		// 状态条图标（loading 用旋转圈，其余用内联 SVG）
@@ -44189,7 +44297,7 @@ IP range:
 		}
 
 		// 主观评分的四个维度：顺序固定，模板缺项时也不会串列
-		const NODE_CONFIG_SCORE_DIMS = ['速度', '稳定', '兼容', '安全'];
+		const NODE_CONFIG_SCORE_DIMS = [{ key: '速度', label: 'Speed' }, { key: '稳定', label: 'Stability' }, { key: '兼容', label: 'Compatibility' }, { key: '安全', label: 'Security' }];
 
 		function clampNodeConfigScore(value) {
 			return Math.min(5, Math.max(0, value));
@@ -44208,8 +44316,8 @@ IP range:
 			}
 
 			// 先挡掉 null / 空串，否则 Number() 会把它当成 0 算进综合分
-			const dims = NODE_CONFIG_SCORE_DIMS.map(function (key) {
-				const rawValue = raw[key];
+			const dims = NODE_CONFIG_SCORE_DIMS.map(function (dimension) {
+				const rawValue = raw[dimension.key];
 				if (rawValue === null || rawValue === undefined || rawValue === '') return null;
 				const value = Number(rawValue);
 				return Number.isFinite(value) ? clampNodeConfigScore(value) : null;
@@ -44263,11 +44371,11 @@ IP range:
 					'</span>';
 			}
 
-			const dimsHtml = NODE_CONFIG_SCORE_DIMS.map(function (key, index) {
+			const dimsHtml = NODE_CONFIG_SCORE_DIMS.map(function (dimension, index) {
 				const value = data.dims[index];
 				const percent = value === null ? 0 : value / 5 * 100;
 				return '<span class="nw-dim" data-lv="' + getNodeConfigScoreLevel(value) + '">' +
-					'<i>' + key + '</i>' +
+					'<i>' + dimension.label + '</i>' +
 					'<span class="nw-dim-track" aria-hidden="true">' +
 					'<b style="width:' + (Math.round(percent * 10) / 10) + '%"></b></span>' +
 					'<em>' + escapeNodeConfigText(formatNodeConfigScore(value)) + '</em>' +
@@ -44292,7 +44400,7 @@ IP range:
 
 			const templates = Array.isArray(list) ? list : [];
 			box.innerHTML = templates.map(function (template) {
-				const name = escapeNodeConfigText(template.name || ('模板 ' + template.id));
+				const name = escapeNodeConfigText(template.name || ('Template ' + template.id));
 				const desc = escapeNodeConfigText(template['特点描述'] || '');
 				const tags = Array.isArray(template['标签']) ? template['标签'] : [];
 				const tagHtml = tags.map(function (tag) {
@@ -44436,8 +44544,8 @@ IP range:
 				const data = readNodeConfigTemplateScore(template);
 				const tags = Array.isArray(template['标签']) ? template['标签'] : [];
 				const scoreText = data.dims
-					? NODE_CONFIG_SCORE_DIMS.map(function (key, index) {
-						return key + ' ' + formatNodeConfigScore(data.dims[index]);
+					? NODE_CONFIG_SCORE_DIMS.map(function (dimension, index) {
+						return dimension.label + ' ' + formatNodeConfigScore(data.dims[index]);
 					}).join(' · ')
 					: ('Subjective Rating ' + formatNodeConfigScore(data.overall));
 				metaEl.textContent = scoreText + ' · ' + tags.length + ' features';
@@ -44468,7 +44576,7 @@ IP range:
 		// 原型污染兜底：config.json 的模板数据来自远端，极端情况下可能出现这些键
 		const NODE_CONFIG_FORBIDDEN_KEYS = ['__proto__', 'constructor', 'prototype'];
 
-		// 把模板 config 逐键落到目标 config 的顶层（confirmNodeConfigSwitch 提交前调用）
+		// 把Template config 逐键落到目标 config 的顶层（confirmNodeConfigSwitch 提交前调用）
 		// - 只遍历模板的自有键：模板没有的顶层字段（UUID / HOST / HOSTS / PATH / LINK / 优选订阅生成 / 订阅转换配置 / 反代 / CF / TG / 加载时间 …）一个都不动
 		// - 普通对象递归深合并（连接复用、SS、xmux 这类），数组与标量直接替换
 		// - 值统一 JSON 深拷贝，避免把模板数据里的对象引用挂到 currentConfig（后续编辑会污染模板数据）
@@ -44656,7 +44764,7 @@ IP range:
 
 		// ==================== 常见问题汇总 ====================
 		// 数据源与向导一样走「原始链接 + 全部镜像抢跑」，失败静默重试 2 次（2s / 6s）
-		const FAQ_URL = 'https://raw.githubusercontent.com/cmliu/cmliu/refs/heads/main/json/edt-qa.json';
+		const FAQ_URL = '/data/omid-faq.json';
 		const FAQ_RETRY_DELAYS = [2000, 6000];
 
 		let faqData = null;                 // 归一化之后的问题数组
