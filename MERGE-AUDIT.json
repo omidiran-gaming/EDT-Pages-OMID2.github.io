@@ -1,0 +1,43 @@
+{
+  "admin/index.html": {
+    "translated_text_nodes": 805,
+    "target_text_nodes": 1131,
+    "reference_text_nodes": 1233,
+    "alignment": 0.9526,
+    "translated_attributes": 120,
+    "manual_translations": 5
+  },
+  "login/index.html": {
+    "translated_text_nodes": 0,
+    "target_text_nodes": 7,
+    "reference_text_nodes": 49,
+    "alignment": 0,
+    "translated_attributes": 1,
+    "manual_translations": 5
+  },
+  "noADMIN/index.html": {
+    "translated_text_nodes": 0,
+    "target_text_nodes": 9,
+    "reference_text_nodes": 44,
+    "alignment": 0,
+    "translated_attributes": 0,
+    "manual_translations": 6
+  },
+  "noKV/index.html": {
+    "translated_text_nodes": 0,
+    "target_text_nodes": 9,
+    "reference_text_nodes": 44,
+    "alignment": 0,
+    "translated_attributes": 0,
+    "manual_translations": 6
+  },
+  "visible_cjk_remaining": {
+    "admin/index.html": 0,
+    "login/index.html": 0,
+    "noADMIN/index.html": 0,
+    "noKV/index.html": 0,
+    "index.html": 0
+  },
+  "target_main_script_preserved": true,
+  "runtime_translation_entries": 376
+}
