@@ -44917,10 +44917,37 @@ IP range:
 
 			faqLoadPromise = (async function () {
 				try {
-					const text = await fetchWithAutoMirror(FAQ_URL + '?_t=' + Date.now(), 'Frequently Asked Questions');
-					const parsed = JSON.parse(text);
+					// FAQ is a same-origin static Pages asset, not a remote RAW resource.
+					// Fetch it directly so mirror/CORS behavior cannot interfere with local deployment.
+					const faqCandidates = [
+						new URL(FAQ_URL, window.location.origin).toString(),
+						new URL('../data/omid-faq.json', window.location.href).toString()
+					];
+					let text = '';
+					let lastFaqError = null;
+					for (const candidateUrl of [...new Set(faqCandidates)]) {
+						try {
+							const response = await fetch(candidateUrl + (candidateUrl.includes('?') ? '&' : '?') + '_t=' + Date.now(), {
+								method: 'GET', credentials: 'same-origin', cache: 'no-store', redirect: 'follow',
+								headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' }
+							});
+							if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + response.statusText + ' at ' + candidateUrl);
+							const responseText = await response.text();
+							if (!responseText.trim()) throw new Error('Empty FAQ response at ' + candidateUrl);
+							text = responseText;
+							console.info('[Frequently Asked Questions] Loaded from', response.url || candidateUrl, 'bytes=', responseText.length);
+							break;
+						} catch (requestError) {
+							lastFaqError = requestError;
+							console.warn('[Frequently Asked Questions] Fetch candidate failed:', candidateUrl, requestError);
+						}
+					}
+					if (!text) throw new Error('Unable to fetch FAQ data. ' + (lastFaqError ? lastFaqError.message : 'No candidate URL succeeded.'));
+					let parsed;
+					try { parsed = JSON.parse(text); }
+					catch (parseError) { throw new Error('Invalid FAQ JSON: ' + parseError.message); }
 					const normalized = normalizeFaqData(parsed);
-					if (!normalized.length) throw new Error('FAQ data is empty or invalid.');
+					if (!normalized.length) throw new Error('FAQ JSON loaded, but no valid Q entries were found.');
 					faqData = normalized;
 					return true;
 				} catch (error) {
