@@ -1,32 +1,141 @@
-<!-- OMIDIRAN modification notice (2026-12-24): Product branding updated to OMID-EDGE PANEL. See LICENSE and THIRD-PARTY-NOTICES.md for upstream license/provenance. -->
+<!-- OMIDIRAN modification notice (2026-12-24): Homepage visual refresh (cyberpunk theme) for OMID-EDGE PANEL. Upstream license and provenance remain in LICENSE and THIRD-PARTY-NOTICES.md. -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b18">
-  <meta name="description" content="OMID-EDGE PANEL — OMIDIRAN. Free For All.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0221">
+  <meta name="description" content="OMID-EDGE PANEL — a lightweight, gaming-inspired Cloudflare edge control panel by OMIDIRAN. Free For All.">
   <title>OMID-EDGE PANEL — OMIDIRAN</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  
   <style>
-    :root{color-scheme:dark;--bg:#080b18;--panel:#11162a;--line:#283252;--text:#f3f5ff;--muted:#a8b0cb;--cyan:#55e7f4;--violet:#a77bff;--green:#65e6aa}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#20204b 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#10394a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
-    .shell{width:min(100%,960px)}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#20214a,#112a40);border:1px solid #48527d;color:var(--cyan);font-size:23px;box-shadow:0 0 28px #55e7f422}.pill{border:1px solid #315c57;color:var(--green);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.09em}
-    .hero{border:1px solid var(--line);border-radius:28px;padding:clamp(26px,6vw,58px);background:linear-gradient(145deg,#141a31ee,#0e1425ee);box-shadow:0 28px 90px #0008;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-110px;top:-140px;background:#916dff20;filter:blur(6px);pointer-events:none}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.18em;font-size:12px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.04;letter-spacing:-.055em;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#b99bff);color:transparent;background-clip:text}.hero p{max-width:620px;color:var(--muted);margin:0;font-size:17px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:13px;padding:13px 19px;font-weight:800;border:1px solid var(--line);color:var(--text);background:#1a223b;transition:transform .18s,border-color .18s}.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}.btn.primary{color:#07111c;background:linear-gradient(100deg,var(--cyan),#9d8cff);border:0}.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}.links a{color:#bac5e4;text-decoration:none;font-size:14px}.links a:hover{color:var(--cyan)}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7782a4;font-size:12px;padding:20px 4px}.foot a{color:#aab5d7;text-decoration:none}
-    @media(max-width:560px){body{padding:16px}.top{align-items:flex-start;flex-direction:column}.hero{border-radius:22px}.actions{display:grid}.btn{width:100%}}
+    :root{color-scheme:dark;--bg:#070914;--surface:#0d1224;--line:rgba(139,158,214,.22);--text:#f4f7ff;--muted:#aab5d2;--cyan:#55e7f4;--violet:#a78bfa;--green:#68edb2}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg)}
+    body{margin:0;min-height:100vh;min-height:100svh;color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 5%,rgba(69,61,142,.22),transparent 38%),radial-gradient(ellipse at 92% 92%,rgba(15,119,143,.17),transparent 35%),var(--bg);display:flex;flex-direction:column;overflow-x:hidden}
+    a{color:inherit}
+    .shell{width:min(1120px,100% - 40px);margin:auto;display:flex;flex:1;flex-direction:column;justify-content:center;padding:38px 0 20px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;font-size:13px;font-weight:900;letter-spacing:.13em}
+    .brand-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(85,231,244,.35);border-radius:13px;background:linear-gradient(145deg,#172447,#10182b);color:var(--cyan);font-size:22px;box-shadow:0 0 24px rgba(85,231,244,.12),inset 0 0 18px rgba(167,139,250,.08)}
+    .brand-sub{color:#7887ad;font-weight:700;letter-spacing:.09em}
+    .status{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(104,237,178,.25);border-radius:999px;padding:6px 12px;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.16em;white-space:nowrap;background:rgba(10,38,37,.42)}
+    .status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(104,237,178,.8)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:470px;display:flex;align-items:center;border:1px solid var(--line);border-radius:30px;padding:clamp(28px,6vw,76px);background:linear-gradient(118deg,rgba(17,24,48,.97),rgba(10,17,34,.94) 58%,rgba(13,28,43,.94));box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.035)}
+    .hero:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-140px;top:-190px;border-radius:50%;background:rgba(130,102,255,.12);box-shadow:0 0 90px rgba(85,231,244,.08)}
+    .hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent 0 68%,rgba(85,231,244,.025));pointer-events:none}
+    .storm{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.9;mix-blend-mode:screen}
+    .storm svg{display:block;width:100%;height:100%;overflow:visible}
+    .bolt{fill:none;stroke:#00f0ff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:bevel;opacity:0;filter:drop-shadow(0 0 4px #45e9f7) drop-shadow(0 0 13px #8b5cf6);stroke-dasharray:260;stroke-dashoffset:260;animation:stormFlash 7.8s infinite}
+    .bolt.secondary{stroke:#ff2a6d;stroke-width:1.6;animation-delay:2.9s}
+    .storm-glow{fill:#67e8f9;opacity:0;filter:blur(12px);animation:stormGlow 7.8s infinite}
+    @keyframes stormFlash{0%,79%,100%{opacity:0;stroke-dashoffset:260}80%{opacity:.15;stroke-dashoffset:170}81%{opacity:1;stroke-dashoffset:0}82%{opacity:.08}83%{opacity:.82}85%{opacity:0}}
+    @keyframes stormGlow{0%,79%,100%{opacity:0}81%{opacity:.22}83%{opacity:.08}85%{opacity:0}}
+    .hero-content{position:relative;z-index:2;width:min(690px,100%)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 10px var(--cyan)}
+    h1{margin:17px 0 14px;font-size:clamp(39px,7.2vw,78px);line-height:.99;letter-spacing:-.065em;font-weight:950;text-wrap:balance}
+    h1 span{display:block;color:transparent;background:linear-gradient(95deg,#f7fbff 0%,#a5f3fc 42%,#b9a4ff 82%);background-clip:text;-webkit-background-clip:text}
+    .intro{max-width:610px;margin:0;color:#b5c0dc;font-size:clamp(15px,1.7vw,18px);line-height:1.8}
+    .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:32px}
+    .enter{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px;border:0;border-radius:13px;text-decoration:none;color:#07111c;background:linear-gradient(105deg,#55e7f4,#9d91ff);font-size:14px;font-weight:950;letter-spacing:.025em;box-shadow:0 10px 30px rgba(85,231,244,.19),0 0 0 1px rgba(255,255,255,.18) inset;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+    .enter:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 14px 34px rgba(85,231,244,.26)}
+    .enter:focus-visible,.social a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    .enter .arrow{font-size:19px;line-height:1}
+    .microcopy{color:#8491b2;font-size:12px}
+    .feature-line{display:flex;flex-wrap:wrap;gap:9px;margin-top:34px}
+    .feature{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(139,158,214,.17);border-radius:9px;background:rgba(8,14,29,.46);color:#b7c4e1;font-size:11px;font-weight:750;letter-spacing:.035em}
+    .feature i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(85,231,244,.65)}
+    .social{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .social-label{margin-right:5px;color:#7684a8;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+    .social a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(139,158,214,.18);border-radius:9px;background:rgba(10,16,32,.55);color:#c5cfea;text-decoration:none;font-size:12px;font-weight:750;transition:border-color .18s,color .18s,transform .18s}
+    .social a:hover{border-color:rgba(85,231,244,.55);color:var(--cyan);transform:translateY(-1px)}
+    .social svg{width:15px;height:15px;flex:0 0 15px;fill:currentColor}
+    footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 4px 0;color:#687697;font-size:11px}
+    footer a{color:#9eadd0;text-decoration:none}footer a:hover{color:var(--cyan)}
+    @media(max-width:600px){.shell{width:min(100% - 28px,1120px);padding:22px 0 14px}.topbar{align-items:flex-start}.brand{font-size:11px;letter-spacing:.08em}.brand-mark{width:38px;height:38px;flex-basis:38px}.status{font-size:9px;padding:5px 9px}.hero{min-height:0;border-radius:22px;padding:34px 23px}.cta-row{align-items:stretch;flex-direction:column}.enter{width:100%}.microcopy{text-align:center}.feature-line{margin-top:25px}.social{gap:8px}.social-label{flex-basis:100%;margin-bottom:2px}footer{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bolt,.storm-glow{display:none}}
+
+    /* Cyberpunk skin */
+    :root{--bg:#0b0221;--cyan:#00f0ff;--pink:#ff2a6d;--yellow:#fcee0a;--violet:#9d4edd;--cut:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+    body{font-family:"Chakra Petch","Bahnschrift",ui-sans-serif,system-ui,sans-serif;background:radial-gradient(ellipse at 10% 0,rgba(255,42,109,.22),transparent 45%),radial-gradient(ellipse at 90% 100%,rgba(0,240,255,.18),transparent 45%),var(--bg)}
+    body:after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 4px)}
+    .brand-mark{border:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--yellow);color:var(--bg)}
+    .brand-sub{color:var(--pink)}
+    .status{border-radius:0;border-color:var(--yellow);color:var(--yellow);background:transparent}
+    .status:before{background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+    .frame{padding:2px;clip-path:var(--cut);background:linear-gradient(130deg,var(--cyan),var(--violet) 45%,var(--pink) 75%,var(--yellow))}
+    .hero{border:0;border-radius:0;clip-path:var(--cut);box-shadow:none;min-height:540px;background:linear-gradient(180deg,#0b0221 0%,#1b0638 62%,#3a0a4f 100%)}
+    .hero:before{width:340px;height:340px;right:6%;top:auto;bottom:110px;background:repeating-linear-gradient(180deg,transparent 0 22px,#2a0845 22px 28px),linear-gradient(#fcee0a,#ff2a6d 65%,#9d4edd);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);box-shadow:none;opacity:.8}
+    .hero:after{top:auto;height:150px;background:linear-gradient(90deg,transparent,rgba(0,240,255,.12),transparent);border-top:2px solid var(--pink)}
+    .grid{position:absolute;z-index:-1;left:-50%;right:-50%;bottom:0;height:150px;overflow:hidden;perspective:200px;pointer-events:none}
+    .grid:before{content:"";position:absolute;inset:-100% 0 0;background:linear-gradient(90deg,var(--cyan) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(var(--cyan) 1px,transparent 1px) 0 0/54px 54px;transform:rotateX(58deg);transform-origin:bottom;opacity:.45;animation:drive 2s linear infinite}
+    @keyframes drive{to{background-position:0 54px}}
+    .eyebrow{color:var(--yellow)}
+    .eyebrow:before{background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+    h1{letter-spacing:-.03em;font-style:italic;text-shadow:4px 0 var(--pink),-3px 0 var(--cyan)}
+    h1 span{position:relative;width:max-content;max-width:100%;color:#fff;background:none;white-space:nowrap}
+    h1 span:before,h1 span:after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none;animation:glitch 4.5s steps(1) infinite}
+    h1 span:before{color:var(--cyan);text-shadow:none;clip-path:inset(12% 0 55% 0)}
+    h1 span:after{color:var(--pink);text-shadow:none;clip-path:inset(62% 0 8% 0);animation-delay:.08s}
+    @keyframes glitch{0%,100%{opacity:0}90%{opacity:1;transform:translateX(-9px)}93%{opacity:1;transform:translateX(8px)}96%{opacity:0}}
+    .intro{color:#e3dcff;text-shadow:0 1px 8px #0b0221}
+    .enter{border-radius:0;clip-path:var(--cut);background:var(--yellow);color:var(--bg);font-size:16px;padding:0 34px;box-shadow:none}
+    .enter:hover{background:var(--cyan);box-shadow:none}
+    .enter:focus-visible{outline:3px solid var(--bg);outline-offset:-7px}
+    .microcopy,.social-label{color:#b9a9e6}
+    .feature,.social a{border-radius:0;border:0;border-left:3px solid var(--cyan);background:rgba(11,2,33,.85);color:#e9f9ff}
+    .feature:nth-child(even){border-color:var(--pink)}
+    .feature i{display:none}
+    .social a:hover{color:var(--bg);background:var(--cyan)}
+    footer{color:#9a8bc4}
+    @media(max-width:600px){.hero{min-height:0}.hero:before{width:220px;height:220px;right:-60px;opacity:.35}h1{font-size:clamp(34px,11.5vw,56px)}}
+    @media(prefers-reduced-motion:reduce){h1 span:before,h1 span:after{display:none}.grid:before{animation:none}}
   </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwZjBmZiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjOWQ0ZWRkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmYyYTZkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik0xNCAyaDQ4djQ4TDUwIDYySDJWMTR6IiBmaWxsPSIjMGIwMjIxIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zMCAxMWwxNyAxMHYyMkwzMCA1MyAxMyA0M1YyMXoiIHN0cm9rZT0iIzAwZjBmZiIvPgo8cGF0aCBkPSJNMzQgMTFsMTcgMTB2MjJMMzQgNTMgMTcgNDNWMjF6IiBzdHJva2U9IiNmZjJhNmQiLz4KPC9nPgo8cGF0aCBkPSJNMzcgMTUgMjEgMzVoMTBsLTQgMTYgMTctMjNIMzN6IiBmaWxsPSIjZmNlZTBhIiBzdHJva2U9IiMwYjAyMjEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVHBrWVRRME1UWTJPUzFrTkRVM0xUUTRNR1l0T1dKaU1pMWtPVEZpTURJeU1qRXdPRElBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUxVS1h4cHRZaXh2cUVBb0pwWXpPOGdBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG8zWWpFMk1UUm1PUzAxTkRJMExUUmhPRGN0T1dNeFl5MWpOak00WTJKa01qa3dPVGhzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9pYmtwRVZDL08vVktjTzM3WG9ZdE9RQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnM3BFV01BQisrN3F5TkR4ZEhDNDhoek1zUVFOOTk2TkZhRjdOS000SjVLT2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUh0VkxLbHpLQUJhcjh4ZG1tNGJOWUlBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJRktMeFNVdVZmZ0hCYjJ4TTdlTmxzNzNKTFlKckVmMUhNVWRsVmwwQnVsUFpHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUUsrWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPbVJoTkRReE5qWTVMV1EwTlRjdE5EZ3daaTA1WW1JeUxXUTVNV0l3TWpJeU1UQTRNaTlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakF4WmpsalpqWTRMV0pqTVdVdE5HWXdOaTA1TkRZd0xUaGhabUl6TUdNMU1tUmxNbkpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDRGVrUll3QUg3N3VySTBQRjBjTGp5SE15eEJBMzMzbzBWb1hzMG96Z25rbzZKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ0VVVnJmYXRpZ29ocHlTTDNOcVN5TGFHeE40dTlEajF1NlVaQUkvenlmSEtpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnQ3hsNUx4eVVUeUdIRTE4elJ5ZkJ5bXFlQUZNNENlb3JvbU42VEZXMUQwOTBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUU0yY25tRXI2RGsrZis1L2hSM1piRXNVN3BPVFZRVmppbFZnVlhyQUEzK2tFTktsUTVndDBDZDNhUFdpUThlQkgvbXlUNHMxTSt2WFB0UXpoa2lJRVJJPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPgo=">
 </head>
 <body>
   <main class="shell">
-    <header class="top"><div class="brand"><span class="logo">✦</span><span>OMIDIRAN <span style="color:#7584ac">/ OMID-EDGE PANEL</span></span></div><span class="pill">FREE FOR ALL</span></header>
-    <section class="hero">
-      <div class="eyebrow">Cloudflare Edge Platform</div>
-      <h1>OMID-EDGE PANEL</h1>
-      <p>A gaming-inspired control panel maintained by OMIDIRAN. Manage your edge configuration, profiles, security, and monitoring from one place.</p>
-      <div class="actions"><a class="btn primary" href="/admin">↗ Open Admin Dashboard</a><a class="btn" href="/login">Sign In</a></div>
-      <nav class="links" aria-label="Official links"><a href="https://github.com/omidiran-gaming/Omid-Edge-Panel" target="_blank" rel="noopener noreferrer">GitHub Project ↗</a><a href="https://t.me/omid_gamingORG" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.youtube.com/@omid_Gaming" target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>OMIDIRAN <span class="brand-sub">/ OMID-EDGE PANEL</span></span></div>
+      <span class="status">FREE FOR ALL</span>
+    </header>
+    <div class="frame">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="grid" aria-hidden="true"></div>
+      <div class="storm" aria-hidden="true">
+        <svg viewBox="0 0 1100 520" preserveAspectRatio="none">
+          <defs><radialGradient id="stormAura"><stop offset="0" stop-color="#55e7f4" stop-opacity=".2"/><stop offset="1" stop-color="#55e7f4" stop-opacity="0"/></radialGradient></defs>
+          <ellipse class="storm-glow" cx="830" cy="125" rx="190" ry="130" fill="url(#stormAura)"/>
+          <path class="bolt" d="M825 -24 L786 74 L827 68 L755 190 L772 105 L735 112 L779 -24"/>
+          <path class="bolt secondary" d="M1015 75 L982 143 L1010 139 L953 236 L968 171 L939 176 L978 75"/>
+          <path class="bolt" style="animation-delay:4.8s" d="M610 245 L582 305 L607 301 L563 382 L575 329 L552 333 L586 245"/>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <div class="eyebrow">Cloudflare Edge Platform</div>
+        <h1 id="hero-title"><span data-text="OMID-EDGE">OMID-EDGE</span>PANEL</h1>
+        <p class="intro">A next-generation, gaming-inspired control panel maintained by OMIDIRAN. Configure your edge network, manage profiles, and explore advanced security tools — all in one place.</p>
+        <div class="cta-row">
+          <a class="enter" href="/login"><span>Enter Control Panel</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <span class="microcopy">Secure access · Lightweight interface · Built for the edge</span>
+        </div>
+        <div class="feature-line" aria-label="Platform highlights">
+          <span class="feature"><i></i>Edge Management</span>
+          <span class="feature"><i></i>Network Profiles</span>
+          <span class="feature"><i></i>Advanced Security</span>
+          <span class="feature"><i></i>Live Monitoring</span>
+        </div>
+        <nav class="social" aria-label="Connect with OMIDIRAN">
+          <span class="social-label">Connect with us</span>
+          <a href="https://t.me/omid_gamingORG" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1.1 12c-1.1-.3-1.1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.3 1.3Z"/></svg>Telegram</a>
+          <a href="https://www.youtube.com/@omid_Gaming" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>YouTube</a>
+          <a href="https://github.com/omidiran-gaming/Omid-Edge-Panel" target="_blank" rel="noopener noreferrer" aria-label="GitHub Project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a>
+        </nav>
+      </div>
     </section>
-    <footer class="foot"><span>© OMIDIRAN · OMID-EDGE PANEL</span><span>Built for the edge. <a href="https://github.com/omidiran-gaming/Omid-Edge-Panel">Source & updates</a></span></footer>
+    </div>
+    <footer><span>© OMIDIRAN · OMID-EDGE PANEL</span><span>Free For All · <a href="https://github.com/omidiran-gaming/Omid-Edge-Panel" target="_blank" rel="noopener noreferrer">Source &amp; updates ↗</a></span></footer>
   </main>
 </body>
 </html>
