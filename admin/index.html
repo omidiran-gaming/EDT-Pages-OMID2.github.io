@@ -36694,11 +36694,19 @@ IP range:
 					headers: { 'Accept': 'application/json' },
 						cache: 'no-store'
 					});
-					data = await response.json().catch(() => ({}));
+					const responseText = await response.text();
+					try { data = responseText ? JSON.parse(responseText) : {}; }
+					catch { data = {}; }
 				} finally {
 					clearTimeout(timeoutId);
 				}
-				if (!response.ok) throw new Error(data?.error || data?.message || `IP provider returned HTTP ${response.status}`);
+				if (!response.ok) {
+					const contentType = response.headers.get('content-type') || '';
+					if (response.status === 404 && !contentType.toLowerCase().includes('application/json')) {
+						throw new Error('IP lookup API route was not found on this host. Deploy the matching Worker script and open the panel through its Worker domain (not the static Pages/GitHub URL).');
+					}
+					throw new Error(data?.error || data?.message || `IP lookup request returned HTTP ${response.status}`);
+				}
 				if (data.error || data.error_code) throw new Error(data.error || data.error_code);
 				showIpDetailModal(normalizeIpapiData(data));
 			} catch (error) {
