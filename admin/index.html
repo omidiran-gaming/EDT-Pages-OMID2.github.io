@@ -36669,46 +36669,73 @@ IP range:
 			if (cleanIp.includes('*') && targetElement && targetElement.dataset && targetElement.dataset.rawValue) {
 				cleanIp = String(targetElement.dataset.rawValue || '').trim();
 			}
-			if (!cleanIp || cleanIp === 'Unknown') {
-				return;
-			}
+			if (!cleanIp || cleanIp === 'Unknown') return;
 
 			if (targetElement) {
-				if (targetElement.classList.contains('is-loading')) {
-					return; // 正在加载中,不重复请求
-				}
+				if (targetElement.classList.contains('is-loading')) return;
 				targetElement.classList.add('is-loading');
 				targetElement.setAttribute('aria-busy', 'true');
 			}
 
-			try {
-				// The Worker verifies the Admin session and keeps both ipapi.is keys server-side.
+			// Public project keys are intentionally available to the browser, as requested.
+			// Direct provider requests work from Worker, Cloudflare Pages and GitHub Pages origins.
+			const ipapiKeys = [
+				{ slot: 'primary', key: '984c027b3545c2fb7d8b' },
+				{ slot: 'backup', key: '2c2682ae10b07e715757' }
+			];
+
+			const lookup = async (apiKey) => {
 				const controller = new AbortController();
-				const timeoutId = setTimeout(() => controller.abort(), 20000);
-				let response;
-				let data;
+				const timeoutId = setTimeout(() => controller.abort(), 9000);
 				try {
-					response = await fetch(`/api/ip-details?q=${encodeURIComponent(cleanIp)}`, {
-						signal: controller.signal,
-						credentials: 'same-origin',
-					headers: { 'Accept': 'application/json' },
-						cache: 'no-store'
+					const endpoint = new URL('https://api.ipapi.is/');
+					endpoint.searchParams.set('q', cleanIp);
+					// ipapi.is documents the key query parameter and wildcard CORS support.
+					// This simple GET avoids an Authorization-header preflight on static Pages hosts.
+					endpoint.searchParams.set('key', apiKey);
+					const response = await fetch(endpoint.toString(), {
+						method: 'GET',
+						mode: 'cors',
+						credentials: 'omit',
+						cache: 'no-store',
+						redirect: 'error',
+						headers: { 'Accept': 'application/json' },
+						signal: controller.signal
 					});
 					const responseText = await response.text();
+					let data;
 					try { data = responseText ? JSON.parse(responseText) : {}; }
-					catch { data = {}; }
+					catch { data = { error: 'IP provider returned an invalid response.', error_code: 'ERR_INVALID_PROVIDER_RESPONSE' }; }
+					return { response, data, status: response.status, slot: apiKey === ipapiKeys[0].key ? 'primary' : 'backup' };
+				} catch (error) {
+					return { networkError: true, error, status: 0, slot: apiKey === ipapiKeys[0].key ? 'primary' : 'backup' };
 				} finally {
 					clearTimeout(timeoutId);
 				}
-				if (!response.ok) {
-					const contentType = response.headers.get('content-type') || '';
-					if (response.status === 404 && !contentType.toLowerCase().includes('application/json')) {
-						throw new Error('IP lookup API route was not found on this host. Deploy the matching Worker script and open the panel through its Worker domain (not the static Pages/GitHub URL).');
-					}
-					throw new Error(data?.error || data?.message || `IP lookup request returned HTTP ${response.status}`);
+			};
+
+			try {
+				let result = await lookup(ipapiKeys[0].key);
+				// Use the backup only for a disabled/invalid primary key or a transient
+				// network/provider-server failure. Never rotate on quota/rate-limit (429).
+				const invalidPrimaryKey = result.status === 403 && result.data?.error_code === 'ERR_FORBIDDEN_INVALID_API_KEY';
+				const transientFailure = result.networkError || result.status >= 500;
+				if ((invalidPrimaryKey || transientFailure) && ipapiKeys[1].key && ipapiKeys[1].key !== ipapiKeys[0].key) {
+					result = await lookup(ipapiKeys[1].key);
 				}
-				if (data.error || data.error_code) throw new Error(data.error || data.error_code);
-				showIpDetailModal(normalizeIpapiData(data));
+
+				if (result.networkError) {
+					throw new Error('Unable to reach ipapi.is from this host. Check the browser connection or provider availability.');
+				}
+				if (!result.response?.ok) {
+					const status = result.status || 'unknown';
+					const detail = result.data?.error || result.data?.error_code || `HTTP ${status}`;
+					throw new Error(`ipapi.is lookup failed: ${detail}`);
+				}
+				if (result.data?.error || result.data?.error_code) {
+					throw new Error(result.data.error || result.data.error_code);
+				}
+				showIpDetailModal(normalizeIpapiData(result.data));
 			} catch (error) {
 				showToast('❌ IP lookup failed: ' + (error?.message || 'Provider unavailable'));
 				console.error('IP lookup error:', error);
@@ -36719,7 +36746,6 @@ IP range:
 				}
 			}
 		}
-
 		function showIpDetailForProxy(ip, element = null) {
 			fetchAndShowIpDetail(ip, element);
 		}
@@ -42016,7 +42042,7 @@ IP range:
 					<div class="ip-detail-header">
 						<h2 class="ip-detail-title">
 							🔍 IP Details
-							<span class="ip-detail-source-tag">Source: ipapi.is · Authenticated API</span>
+							<span class="ip-detail-source-tag">Source: ipapi.is · Dual-key lookup</span>
 						</h2>
 						<button class="ip-detail-close" title="Close">&times;</button>
 					</div>

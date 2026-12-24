@@ -49,3 +49,10 @@ The primary key is tried first. The secondary key is used only if the primary ke
 4. Provider errors are returned without fabricating data. Quota errors are returned as-is and are never bypassed.
 
 No live Cloudflare deployment or remote API integration test is claimed by this package.
+
+
+## IP lookup on Worker and Pages (v4)
+
+The Admin page now calls `https://api.ipapi.is/` directly. It no longer depends on a same-origin `/api/ip-details` route, so IP lookup works when the panel is opened from a Worker domain, Cloudflare Pages, or GitHub Pages. ipapi.is documents wildcard CORS and the `key` query parameter for GET requests.
+
+The two public keys are embedded in the Admin JavaScript by project-owner request. The backup is tried only when the primary key is invalid/disabled or a transient network/timeout/HTTP 5xx failure occurs. It is not tried for HTTP 429 or quota exhaustion. Publish this Pages package; no Worker update or new binding is required for this lookup path.
