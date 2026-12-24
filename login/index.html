@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="dark-mode">
+
+<html class="dark-mode" dir="ltr" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
 <title>Omid Edge Panel | Secure Sign-In</title>
-<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark-mode')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <style id="omid-gamer-theme">
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -235,169 +236,341 @@ input#username{letter-spacing:.04em}
 .status{letter-spacing:.03em}
 @media (max-width:560px){.page-wrapper{padding:12px}.card-container{padding:20px 16px 18px}.header{padding:17px 14px;gap:14px}.og-core{width:64px;height:64px}.module{padding:20px 16px}}
 </style>
-<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMzMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGQyMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im5lb24iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYmI2M2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiM2ZDc0ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NWU5ZjciLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JnKSIgc3Ryb2tlPSJ1cmwoI25lb24pIiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNuZW9uKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0zNS41IDE3LjUgMjIuNyAzNC4yaDkuMWwtMy4xIDEyLjQgMTMuMS0xOGgtOS4zeiIgZmlsbD0iI2Y0ZmRmZiIgc3Ryb2tlPSIjZjRmZGZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9Ii41Ii8+Cjwvc3ZnPg==">
-</head>
-<body>
-<div id="ogFx" aria-hidden="true"><div class="og-bg"></div><div class="og-floor"></div><div class="og-scan"></div><div class="og-vig"></div></div>
+<link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMzMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGQyMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im5lb24iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYmI2M2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiM2ZDc0ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NWU5ZjciLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JnKSIgc3Ryb2tlPSJ1cmwoI25lb24pIiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNuZW9uKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0zNS41IDE3LjUgMjIuNyAzNC4yaDkuMWwtMy4xIDEyLjQgMTMuMS0xOGgtOS4zeiIgZmlsbD0iI2Y0ZmRmZiIgc3Ryb2tlPSIjZjRmZGZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9Ii41Ii8+Cjwvc3ZnPg==" rel="icon" sizes="any" type="image/svg+xml"/>
+<style>
+.login-error-hidden{display:none!important}
+#ir-modal.modal-overlay{position:fixed;inset:0;z-index:10010;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,18,.78);backdrop-filter:blur(14px)}
+#ir-modal.modal-overlay.show{display:flex}
+#ir-modal .modal{width:min(620px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(139,92,246,.45);border-radius:20px;background:#11162c;color:#f4f3ff;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+#ir-modal-content{color:inherit}
+#loginBtn.btn-loading{opacity:.72;filter:saturate(.75);pointer-events:none}
+</style></head>
+<body><button aria-label="Toggle color theme" id="themeToggle" style="position:fixed;top:18px;right:18px;z-index:10020;width:42px;height:42px;border-radius:13px;border:1px solid rgba(139,92,246,.45);background:rgba(13,17,38,.78);color:#e8e7ff;backdrop-filter:blur(12px);cursor:pointer;font-size:18px" title="Toggle color theme" type="button">◐</button>
+<div aria-hidden="true" id="ogFx"><div class="og-bg"></div><div class="og-floor"></div><div class="og-scan"></div><div class="og-vig"></div></div>
 <div class="page-wrapper">
 <div class="card-container">
 <div class="header">
-<div class="og-core" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="ogG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ff4fd8"/><stop offset="1" stop-color="#45e9f7"/></linearGradient><radialGradient id="ogC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#ogC)"/><g class="r1"><circle cx="60" cy="60" r="54" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="6 9"/></g><g class="r2"><circle cx="60" cy="60" r="44" fill="none" stroke="#45e9f7" stroke-width="1.4" stroke-dasharray="30 12 4 12"/></g><g class="r3"><circle cx="60" cy="60" r="34" fill="none" stroke="#ff4fd8" stroke-width="1.2" stroke-dasharray="2 8"/></g><path class="bolt" d="M66 22 40 66h18l-6 32 30-48H64z" fill="url(#ogG)" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg></div>
+<div aria-hidden="true" class="og-core"><svg viewbox="0 0 120 120"><defs><lineargradient id="ogG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8b5cf6"></stop><stop offset=".55" stop-color="#ff4fd8"></stop><stop offset="1" stop-color="#45e9f7"></stop></lineargradient><radialgradient cx="50%" cy="50%" id="ogC" r="50%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"></stop><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"></stop></radialgradient></defs><circle cx="60" cy="60" fill="url(#ogC)" r="56"></circle><g class="r1"><circle cx="60" cy="60" fill="none" r="54" stroke="#8b5cf6" stroke-dasharray="6 9" stroke-width="1.6"></circle></g><g class="r2"><circle cx="60" cy="60" fill="none" r="44" stroke="#45e9f7" stroke-dasharray="30 12 4 12" stroke-width="1.4"></circle></g><g class="r3"><circle cx="60" cy="60" fill="none" r="34" stroke="#ff4fd8" stroke-dasharray="2 8" stroke-width="1.2"></circle></g><path class="bolt" d="M66 22 40 66h18l-6 32 30-48H64z" fill="url(#ogG)" stroke="#fff" stroke-opacity=".5" stroke-width="1"></path></svg></div>
 <div class="header-title">
 <div class="og-eyebrow"><span class="og-live ok"><i></i>ONLINE</span><span class="og-tag">Control Center</span></div>
-<h1 class="page-title" id="pageTitle" data-og="Omid Edge Panel">Omid Edge Panel</h1>
+<h1 class="page-title" data-og="Omid Edge Panel" id="pageTitle">Omid Edge Panel</h1>
 <p class="omid-brand-meta">Omid Edge Panel <span aria-hidden="true">•</span> Free For All</p>
-<div class="og-boot" id="ogBoot" data-text="> awaiting access key"></div>
+<div class="og-boot" data-text="&gt; awaiting access key" id="ogBoot"></div>
 </div>
 </div>
-<div class="og-ticker" aria-hidden="true"><div class="og-track"><span><b>Omid Edge Panel</b></span><span>Free for all</span><span><em>◆</em></span><span>Secure login</span><span><em>◆</em></span><span>Edge-grade routing</span><span><em>◆</em></span><span>Smart subscriptions</span><span><em>◆</em></span><span>Zero downtime</span><span><em>◆</em></span><span><b>Omid Edge Panel</b></span><span>Free for all</span><span><em>◆</em></span><span>Secure login</span><span><em>◆</em></span><span>Edge-grade routing</span><span><em>◆</em></span><span>Smart subscriptions</span><span><em>◆</em></span><span>Zero downtime</span><span><em>◆</em></span></div></div>
+<div aria-hidden="true" class="og-ticker"><div class="og-track"><span><b>Omid Edge Panel</b></span><span>Free for all</span><span><em>◆</em></span><span>Secure login</span><span><em>◆</em></span><span>Edge-grade routing</span><span><em>◆</em></span><span>Smart subscriptions</span><span><em>◆</em></span><span>Zero downtime</span><span><em>◆</em></span><span><b>Omid Edge Panel</b></span><span>Free for all</span><span><em>◆</em></span><span>Secure login</span><span><em>◆</em></span><span>Edge-grade routing</span><span><em>◆</em></span><span>Smart subscriptions</span><span><em>◆</em></span><span>Zero downtime</span><span><em>◆</em></span></div></div>
 <div class="module">
-<div class="module-title"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v3h3v-3h2v-4zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>Secure Sign-In</div>
+<div class="module-title"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v3h3v-3h2v-4zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"></path></svg>Secure Sign-In</div>
 <p class="lead">Your Edge Control Center is ready. Sign in to manage your configuration.</p>
 <div class="status">
 <span><i class="dot"></i>Edge endpoint online</span>
 <span>Edge latency: <b id="ping">—</b></span>
 </div>
-<form id="loginForm" autocomplete="on">
-<label for="username">Username</label>
-<div class="slot">
-<svg class="k" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.1-7.5 4.8V21h15v-2.2c0-2.7-3.3-4.8-7.5-4.8Z"/></svg>
-<input id="username" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Subaccount username (optional)">
-</div>
-<p class="login-note">Leave this field blank to sign in with the primary owner password.</p>
+<form autocomplete="on" id="loginForm">
+
+
+
 <label for="password">Password</label>
 <div class="slot">
-<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v3h3v-3h2v-4zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-<input id="password" type="password" placeholder="Enter your password" required autofocus>
-<button class="eye" id="eye" type="button" aria-label="Show password">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg class="k" fill="currentColor" viewbox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v3h3v-3h2v-4zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"></path></svg>
+<input autofocus="" id="password" placeholder="Enter your password" required="" type="password"/>
+<button aria-label="Show password" class="eye" id="togglePw" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
 </button>
 </div>
 <div class="hint" id="caps"></div>
 <button class="go" id="loginBtn" type="submit">
-<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+<svg fill="currentColor" viewbox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>
 <span id="goText">Sign In</span>
 <i class="bar"></i>
 </button>
-<div class="err" id="errorMsg" role="alert" aria-live="polite"></div>
+<div aria-live="polite" class="err login-error-hidden" id="errorMsg" role="alert"></div>
 </form>
 </div>
-<footer class="omid-brand-footer">Omid Edge Panel <span aria-hidden="true">•</span> Free For All <span aria-hidden="true">•</span> Developed by <a href="https://github.com/omidiran-gaming/Omid-Edge-Panel" target="_blank" rel="noopener noreferrer">OMIDIRAN</a> <span aria-hidden="true">•</span> <a href="https://t.me/omid_gamingORG" target="_blank" rel="noopener noreferrer">Telegram</a> <span aria-hidden="true">•</span> <a href="https://www.youtube.com/@omid_Gaming" target="_blank" rel="noopener noreferrer">YouTube</a></footer>
+<footer class="omid-brand-footer">Omid Edge Panel <span aria-hidden="true">•</span> Free For All <span aria-hidden="true">•</span> Developed by <a href="https://github.com/omidiran-gaming/Omid-Edge-Panel" rel="noopener noreferrer" target="_blank">OMIDIRAN</a> <span aria-hidden="true">•</span> <a href="https://t.me/omid_gamingORG" rel="noopener noreferrer" target="_blank">Telegram</a> <span aria-hidden="true">•</span> <a href="https://www.youtube.com/@omid_Gaming" rel="noopener noreferrer" target="_blank">YouTube</a></footer>
 </div>
 </div>
-<script>
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var usernameInput = $('username');
-  var password = $('password');
-  var button = $('loginBtn');
-  var buttonText = $('goText');
-  var errorBox = $('errorMsg');
-  var caps = $('caps');
 
-  try {
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var core = document.querySelector('.og-core');
-    var boot = $('ogBoot');
-    if (core && !reducedMotion && window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
-      var raf = 0;
-      document.addEventListener('mousemove', function (event) {
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = 0;
-          var x = event.clientX / window.innerWidth - 0.5;
-          var y = event.clientY / window.innerHeight - 0.5;
-          core.style.transform = 'perspective(500px) rotateY(' + (x * 28).toFixed(1) +
-            'deg) rotateX(' + (-y * 28).toFixed(1) + 'deg)';
-        });
-      }, { passive: true });
-    }
-    if (boot) {
-      var lines = ['> booting edge core ...', '> secure tunnel: armed', boot.getAttribute('data-text') || '> awaiting credentials'];
-      if (reducedMotion) {
-        boot.textContent = lines[2];
-      } else {
-        var lineIndex = 0, charIndex = 0;
-        (function typeLine() {
-          var line = lines[lineIndex];
-          if (charIndex <= line.length) {
-            boot.textContent = line.slice(0, charIndex++);
-            setTimeout(typeLine, 28 + Math.random() * 30);
-          } else if (lineIndex < lines.length - 1) {
-            lineIndex++;
-            charIndex = 0;
-            setTimeout(typeLine, 650);
-          }
-        })();
-      }
-    }
-  } catch (_) {}
+<div class="modal-overlay" id="ir-modal" style="backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); background: var(--dim-bg);">
+<div class="modal" style="z-index: 2147483647; max-width: 700px; padding: 0; border-radius: 32px; background: var(--bg-secondary); box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset, 0 25px 50px -12px rgba(0, 0, 0, 0.8); overflow: hidden; border: none;">
+<div id="ir-modal-content"></div>
+</div>
+</div><script>
+		// 主题初始化：与 admin 后台同源（localStorage key 'theme' + html.dark-mode 类）
+		// 首访跟随系统 prefers-color-scheme，手动切换写入 localStorage
+		(function () {
+			var stored = null;
+			try { stored = localStorage.getItem('theme'); } catch (e) { }
+			var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+			document.documentElement.classList.toggle('dark-mode', dark);
+			try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+			document.addEventListener('DOMContentLoaded', function () {
+				var fab = document.getElementById('themeToggle');
+				if (!fab) return;
+				fab.addEventListener('click', function () {
+					var isDark = !document.documentElement.classList.contains('dark-mode');
+					document.documentElement.classList.toggle('dark-mode', isDark);
+					try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) { }
+				});
+			});
+		})();
+	</script><script>
+		document.addEventListener('DOMContentLoaded', async () => {
+			const passwordInput = document.getElementById('password');
+			const loginBtn = document.getElementById('loginBtn');
+			const irModal = document.getElementById('ir-modal');
+			const redirectUrl = 'https://github.com/bia-pain-bache/BPB-Worker-Panel';
 
-  var ping = $('ping');
-  var pingStarted = performance.now();
-  fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'same-origin' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('Ping failed');
-      ping.textContent = Math.round(performance.now() - pingStarted) + ' ms';
-    })
-    .catch(function () { ping.textContent = '—'; });
+			// ====== 客户端鉴权检查（带防循环重定向保护）======
+			// Worker 服务端 302 重定向在某些场景下不可靠（浏览器缓存、
+			// SameSite=Strict 时序、UA 头差异等），需要客户端侧二次兜底。
+			// 但如果 /admin 的鉴权检查持续失败（根因在 Worker 侧），
+			// 无条件重定向会造成 /login → /admin → /login 死循环。
+			// 因此用 sessionStorage 计数器限制自动重定向最多 1 次。
+			const REDIRECT_KEY = '_auth_auto_redirect';
+			const autoRedirectCount = parseInt(sessionStorage.getItem(REDIRECT_KEY) || '0', 10);
+			const allowAutoRedirect = autoRedirectCount < 1;
 
-  $('eye').addEventListener('click', function () {
-    var show = password.type === 'password';
-    password.type = show ? 'text' : 'password';
-    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-  });
+			if (allowAutoRedirect) {
+				try {
+					const authCheckController = new AbortController();
+					const authTimeoutId = setTimeout(() => authCheckController.abort(), 5000);
 
-  password.addEventListener('keyup', function (event) {
-    caps.textContent = event.getModifierState && event.getModifierState('CapsLock') ? 'Caps Lock is on' : '';
-  });
+					const authResponse = await fetch('/admin/config.json?_t=' + Date.now(), {
+						method: 'HEAD',
+						redirect: 'manual',
+						signal: authCheckController.signal,
+						cache: 'no-store'
+					});
+					clearTimeout(authTimeoutId);
 
-  function fail(message) {
-    errorBox.textContent = message;
-    errorBox.classList.remove('show');
-    void errorBox.offsetWidth;
-    errorBox.classList.add('show');
-    button.disabled = false;
-    button.classList.remove('load');
-    button.classList.remove('done');
-    buttonText.textContent = 'Sign In';
-  }
+					// 200 = Worker 端鉴权通过（cookie 有效），跳转 /admin
+					if (authResponse.ok) {
+						sessionStorage.setItem(REDIRECT_KEY, '1');
+						window.location.replace('/admin');
+						return;
+					}
+				} catch (_) {
+					// 超时或网络失败，安全兜底：继续展示登录页
+				}
+			} else {
+				// 已达到自动重定向上限，清除计数器，允许用户手动登录
+				sessionStorage.removeItem(REDIRECT_KEY);
+			}
 
-  $('loginForm').addEventListener('submit', async function (event) {
-    event.preventDefault();
-    errorBox.classList.remove('show');
-    button.disabled = true;
-    button.classList.remove('done');
-    button.classList.add('load');
-    buttonText.textContent = 'Verifying credentials...';
+			// Function to enable login
+			const enableLogin = () => {
+				passwordInput.removeAttribute('disabled');
+				loginBtn.removeAttribute('disabled');
+				passwordInput.focus();
+			};
 
-    try { sessionStorage.removeItem('_auth_auto_redirect'); } catch (_) {}
+			// Check location
+			try {
+				const controller = new AbortController();
+				const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 seconds timeout
 
-    var username = usernameInput.value.trim();
-    try {
-      var response = await fetch('/login', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: 'username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password.value)
-      });
-      var data = await response.json().catch(function () { return {}; });
-      if (!response.ok || data.success !== true) {
-        fail(data.error || data.message || ('Sign-in failed (HTTP ' + response.status + ').'));
-        return;
-      }
+				const response = await fetch('/cdn-cgi/trace', { signal: controller.signal });
+				clearTimeout(timeoutId);
 
-      button.classList.remove('load');
-      button.classList.add('done');
-      buttonText.textContent = 'Access Granted';
-      setTimeout(function () { window.location.replace('/admin'); }, 500);
-    } catch (error) {
-      fail('Unable to reach the server. Check your connection and try again.');
-    }
-  });
-})();
-</script>
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+				}
 
-</body>
+				const text = await response.text();
+				const lines = text.split('\n');
+				const locLine = lines.find(line => line.startsWith('loc='));
+
+				if (locLine && locLine.split('=')[1].trim() === 'IR') {
+					// Is IR user
+					const lang = 'en';
+					const modalContent = document.getElementById('ir-modal-content');
+					let contentHTML = '';
+
+					// 按钮通用样式
+					const primaryBtnStyle = 'display: inline-block; background: linear-gradient(135deg, #faab41 0%, #f6821f 100%); color: white; text-decoration: none; padding: 16px 32px; border-radius: 14px; font-weight: 700; font-size: 17px; box-shadow: 0 8px 16px rgba(246, 130, 31, 0.2); transition: all 0.3s ease; border: none; cursor: pointer; margin: 10px; outline: none; position: relative; overflow: hidden;';
+					const secondaryBtnStyle = 'display: inline-block; background: var(--input-bg); color: var(--text-muted); text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 400; font-size: 14px; transition: all 0.3s ease; border: none; cursor: pointer; margin: 10px; outline: none;';
+
+					if (lang.toLowerCase().startsWith('zh')) {
+						// Chinese
+						contentHTML = `
+							<div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 26px 20px; text-align: center;">
+								<div style="font-size: 44px; margin-bottom: 10px; animation: shake 2s infinite;">🔒</div>
+								<h2 style="color: white; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 0;">👋 地域访问限制</h2><p style="color: rgba(255,255,255,0.85); font-size: 12.5px; margin: 6px 0 0;">此项目暂不适配当前网络环境</p>
+							</div>
+							<div style="padding: 26px 24px 24px; text-align: left; line-height: 1.8;">
+								<div style="background: var(--banner-warn-bg); border-left: 4px solid var(--banner-warn-border); padding: 16px 18px; border-radius: 12px; margin-bottom: 22px;">
+									<p style="font-size: 14px; color: var(--banner-warn-text); margin: 0;">很遗憾，由于网络环境差异，此项目暂不适配伊朗用户的使用体验。为了给您提供更稳定、更优化的服务，我们强烈建议您使用由伊朗本地群组维护的专业项目。</p>
+								</div>
+								<div class="modal-button-container">
+									<button id="accept-suggestion" style="${primaryBtnStyle}">⭐ 使用 BPB-Worker-Panel</button>
+									<button id="stay-current" style="${secondaryBtnStyle}">继续使用当前项目</button>
+								</div>
+							</div>
+						`;
+					} else if (lang.toLowerCase().startsWith('en')) {
+						// English
+						contentHTML = `
+							<div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 26px 20px; text-align: center;">
+								<div style="font-size: 44px; margin-bottom: 10px; animation: shake 2s infinite;">🔒</div>
+								<h2 style="color: white; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 0;">👋 Geographic Restriction</h2><p style="color: rgba(255,255,255,0.85); font-size: 12.5px; margin: 6px 0 0;">This project is not yet adapted for your current network environment</p>
+							</div>
+							<div style="padding: 26px 24px 24px; text-align: left; line-height: 1.8;">
+								<div style="background: var(--banner-warn-bg); border-left: 4px solid var(--banner-warn-border); padding: 16px 18px; border-radius: 12px; margin-bottom: 22px;">
+									<p style="font-size: 14px; color: var(--banner-warn-text); margin: 0;">We're unable to provide optimal service in your region. To get the best experience, we strongly recommend switching to specialized solutions maintained by the Iranian developer community.</p>
+								</div>
+								<div class="modal-button-container">
+									<button id="accept-suggestion" style="${primaryBtnStyle}">⭐ Use BPB-Worker-Panel</button>
+									<button id="stay-current" style="${secondaryBtnStyle}">Continue with current project</button>
+								</div>
+							</div>
+						`;
+					} else {
+						// Default to Persian (IR)
+						contentHTML = `
+							<div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 26px 20px; text-align: center;">
+								<div style="font-size: 44px; margin-bottom: 10px; animation: shake 2s infinite;">🔒</div>
+								<h2 style="color: white; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 0;">👋 دسترسی جغرافیایی محدود</h2><p style="color: rgba(255,255,255,0.85); font-size: 12.5px; margin: 6px 0 0;">این پروژه هنوز با محیط شبکه فعلی شما سازگار نیست</p>
+							</div>
+							<div style="padding: 26px 24px 24px; text-align: right; line-height: 1.8; direction: rtl;">
+								<div style="background: var(--banner-warn-bg); border-right: 4px solid var(--banner-warn-border); padding: 16px 18px; border-radius: 12px; margin-bottom: 22px;">
+									<p style="font-size: 14px; color: var(--banner-warn-text); margin: 0;">برای خدمات بهتر، ما پروژه‌های متخصص توسعه‌یافته توسط جامعه توسعه‌دهندگان ایرانی را توصیه می‌کنیم. این راه‌حل‌ها برای محیط شبکه شما بهینه‌سازی شده‌اند.</p>
+								</div>
+								<div class="modal-button-container" style="direction: ltr;">
+									<button id="accept-suggestion" style="${primaryBtnStyle}">⭐ استفاده از BPB-Worker-Panel</button>
+									<button id="stay-current" style="${secondaryBtnStyle}">ادامه استفاده از پروژه فعلی</button>
+								</div>
+							</div>
+						`;
+					}
+
+					modalContent.innerHTML = contentHTML;
+					irModal.classList.add('show');
+
+					// 倒计时逻辑
+					const acceptBtn = document.getElementById('accept-suggestion');
+					const stayBtn = document.getElementById('stay-current');
+
+					// 注入动画进度条
+					const progressBar = document.createElement('div');
+					progressBar.className = 'btn-countdown-line';
+					acceptBtn.classList.add('btn-tech-upgrade');
+					acceptBtn.appendChild(progressBar);
+
+					// 8秒倒计时自动跳转
+					const redirectTimer = setTimeout(() => {
+						window.location.href = redirectUrl;
+					}, 5000);
+
+					acceptBtn.onclick = () => {
+						clearTimeout(redirectTimer);
+						window.location.href = redirectUrl;
+					};
+
+					stayBtn.onclick = () => {
+						clearTimeout(redirectTimer);
+						irModal.classList.remove('show');
+						enableLogin();
+					};
+
+					progressBar.style.animationDuration = '5s';
+				} else {
+					// Not IR user
+					enableLogin();
+				}
+			} catch (error) {
+				console.log('Location check failed or timed out:', error);
+				// Timeout or error -> treat as not IR
+				enableLogin();
+			}
+		});
+
+		document.getElementById('loginForm').addEventListener('submit', async (e) => {
+			e.preventDefault();
+
+			const password = document.getElementById('password').value;
+			const loginBtn = document.getElementById('loginBtn');
+			const errorMsg = document.getElementById('errorMsg');
+			const passwordInput = document.getElementById('password');
+
+			// 清除之前的错误信息
+			errorMsg.classList.add('login-error-hidden');
+
+			// 按钮加载状态
+			loginBtn.disabled = true;
+			loginBtn.classList.add('btn-loading');
+
+			// 用户主动登录，重置自动重定向计数器
+			sessionStorage.removeItem('_auth_auto_redirect');
+
+			try {
+				const response = await fetch('/login', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/x-www-form-urlencoded',
+					},
+					body: 'password=' + encodeURIComponent(password),
+					redirect: 'manual'
+				});
+
+				// ====== 关键修复：处理 Worker 的 auth cookie 短路逻辑 ======
+				// Worker /login 路由在处理 POST 之前会先检查 auth cookie：
+				//   if (authCookie == MD5MD5(...)) return 302 → /admin
+				// 如果 cookie 仍然有效（如从 /admin 刷新被踢回 /login 的场景），
+				// Worker 不会处理 POST，而是直接返回 302。
+				// fetch 默认会自动跟随 302 → GET /admin → 返回 HTML → 前端误判为"密码错误"。
+				// 使用 redirect: 'manual' 拦截 302，直接跳转 /admin。
+				if (response.type === 'opaqueredirect') {
+					// Worker 返回了重定向 = auth cookie 仍然有效，直接进 /admin
+					window.location.replace('/admin');
+					return;
+				}
+
+				if (response.ok) {
+					const contentType = response.headers.get('content-type');
+
+					if (contentType && contentType.includes('application/json')) {
+						// 返回的是JSON，说明登录成功
+						const data = await response.json();
+						if (data.success) {
+							// 登录成功，使用 replace 避免留下 /login 在浏览器历史中
+							window.location.replace('/admin');
+						}
+					} else {
+						// 返回的是HTML，说明密码错误
+						// 注意：不清理 cookie —— auth cookie 是 HttpOnly，JS 无法操作；
+						// 清理非 HttpOnly cookie 会破坏其他功能状态，弊大于利
+						errorMsg.textContent = 'Incorrect password. Please try again.';
+						errorMsg.classList.remove('login-error-hidden');
+						passwordInput.focus();
+						passwordInput.select();
+					}
+				} else {
+					errorMsg.textContent = 'Sign-in failed. Please try again (' + response.status + ')';
+					errorMsg.classList.remove('login-error-hidden');
+				}
+			} catch (error) {
+				console.error('Sign-in error:', error);
+				errorMsg.textContent = 'Network error. Please check your connection.';
+				errorMsg.classList.remove('login-error-hidden');
+			} finally {
+				// 恢复按钮状态
+				loginBtn.disabled = false;
+				loginBtn.classList.remove('btn-loading');
+			}
+		});
+	</script><script>
+		// 密码可见性切换（新增 UI 组件，不影响既有业务逻辑）
+		document.addEventListener('DOMContentLoaded', function () {
+			var btn = document.getElementById('togglePw');
+			var input = document.getElementById('password');
+			if (!btn || !input) return;
+			btn.addEventListener('click', function () {
+				var show = input.type === 'password';
+				input.type = show ? 'text' : 'password';
+				btn.classList.toggle('showing', show);
+				input.focus();
+			});
+		});
+	</script></body>
 </html>
