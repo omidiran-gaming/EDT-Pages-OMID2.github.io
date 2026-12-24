@@ -1,585 +1,15 @@
 <!DOCTYPE html>
-
-<html lang="zh-CN">
+<html lang="en" class="dark-mode">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
 <title>Omid Edge Panel | Configuration Error</title>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark-mode')}catch(e){}</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500&amp;display=swap" media="print" onload="this.media='all';this.onload=null" rel="stylesheet"/>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"/></noscript>
-<style>
-		/* ============================================================
-		   设计令牌 —— 与 admin/index.html 完全对齐
-		   ============================================================ */
-		:root {
-			/* 页面与卡片 */
-			--admin-bg-base: #f8fafc;
-			--bg-primary: #ffffff;
-			--card-glass: rgba(255, 255, 255, 0.9);
-			--bg-secondary: rgba(255, 255, 255, 0.95);
-			/* 文本 */
-			--text-primary: #1f2937;
-			--text-secondary: #666;
-			--text-muted: #9ca3af;
-			/* 边框与输入 */
-			--border-color: #e5e7eb;
-			--border-light: rgba(255, 255, 255, 0.1);
-			--input-bg: #ffffff;
-			--input-border: #e5e7eb;
-			/* 遮罩 */
-			--overlay-bg: rgba(255, 255, 255, 0.66);
-			/* 品牌渐变（两模式一致） */
-			--accent-a: #faab41;
-			--accent-b: #f6821f;
-			--accent-grad: linear-gradient(135deg, #faab41 0, #f6821f 100%);
-			/* 焦点：亮=橙（与 admin 一致） */
-			--focus: #faab41;
-			/* 错误 */
-			--banner-warn-bg: #fef2f2;
-			--banner-warn-border: #dc2626;
-			--banner-warn-text: #991b1b;
-			/* 代码 chip */
-			--chip-bg: rgba(246, 130, 31, 0.1);
-			--chip-text: #c2410c;
-			/* 阴影 */
-			--shadow-card: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-			--icon-glow: 0 10px 30px rgba(246, 130, 31, 0.35)
-		}
-
-		html.dark-mode {
-			--admin-bg-base: #070b12;
-			--bg-primary: #1a1a1a;
-			--card-glass: rgba(26, 26, 26, 0.92);
-			--bg-secondary: #0f0d0a;
-			--text-primary: #e5e5e5;
-			--text-secondary: #a0a0a0;
-			--text-muted: #737373;
-			--border-color: #333333;
-			--border-light: rgba(255, 255, 255, 0.1);
-			--input-bg: #2a2a2a;
-			--input-border: #444444;
-			--overlay-bg: rgba(7, 11, 18, 0.78);
-			/* 焦点：夜=紫（与 admin html.dark-mode 一致） */
-			--focus: #7c3aed;
-			--banner-warn-bg: rgba(220, 38, 38, 0.12);
-			--banner-warn-border: #ef4444;
-			--banner-warn-text: #fca5a5;
-			--chip-bg: rgba(250, 171, 65, 0.12);
-			--chip-text: #fbbf24;
-			--shadow-card: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-			--icon-glow: 0 10px 30px rgba(246, 130, 31, 0.22)
-		}
-
-		* {
-			margin: 0;
-			padding: 0;
-			box-sizing: border-box
-		}
-
-		body {
-			font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-			background: var(--admin-bg-base);
-			color: var(--text-primary);
-			overflow: hidden;
-			transition: background 0.35s ease, color 0.35s ease;
-			-webkit-font-smoothing: antialiased
-		}
-
-		:focus-visible {
-			outline: 2px solid var(--focus);
-			outline-offset: 2px;
-			border-radius: 4px
-		}
-
-		/* 通用动画 */
-		@keyframes blurOverlayAppear {
-			0% {
-				opacity: 0;
-				-webkit-backdrop-filter: blur(0px);
-				backdrop-filter: blur(0px);
-			}
-
-			100% {
-				opacity: 1;
-				-webkit-backdrop-filter: blur(12px);
-				backdrop-filter: blur(12px);
-			}
-		}
-
-		@keyframes containerAppear {
-			0% {
-				opacity: 0;
-				transform: translateY(30px) scale(0.9)
-			}
-
-			100% {
-				opacity: 1;
-				transform: translateY(0) scale(1)
-			}
-		}
-
-		@keyframes fadeIn {
-			from {
-				opacity: 0
-			}
-
-			to {
-				opacity: 1
-			}
-		}
-
-		@keyframes gradientShift {
-			0% {
-				background-position: 0 50%
-			}
-
-			50% {
-				background-position: 100% 50%
-			}
-
-			100% {
-				background-position: 0 50%
-			}
-		}
-
-		/* 背景和遮罩层 */
-		#background-iframe {
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			border: 0;
-			z-index: -3 !important
-		}
-
-		#blur-overlay {
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			background: var(--overlay-bg);
-			-webkit-backdrop-filter: blur(12px);
-			backdrop-filter: blur(12px);
-			z-index: -2 !important;
-			animation: blurOverlayAppear 1.5s ease-out forwards .3s;
-			pointer-events: none;
-			opacity: 0
-		}
-
-		/* 通用容器包装器 */
-		.page-wrapper {
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			z-index: 1 !important;
-			padding: 20px;
-			overflow-y: auto
-		}
-
-		/* 通用卡片容器 */
-		.card-container {
-			background: var(--card-glass);
-			-webkit-backdrop-filter: blur(20px);
-			backdrop-filter: blur(20px);
-			padding: 50px 40px;
-			border-radius: 24px;
-			box-shadow: var(--shadow-card);
-			width: 100%;
-			animation: containerAppear 1s ease-out .8s backwards;
-			position: relative;
-			overflow: hidden;
-			transition: background 0.35s ease
-		}
-
-		.card-container::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			height: 4px;
-			background: linear-gradient(90deg, #faab41 0, #f6821f 50%, #faab41 100%);
-			background-size: 200% 100%;
-			animation: gradientShift 3s ease infinite
-		}
-
-		/* 页面标题和图标 */
-		.page-header {
-			margin-bottom: 32px;
-			text-align: center
-		}
-
-		.page-icon {
-			width: 70px;
-			height: 70px;
-			margin: 0 auto 20px;
-			background: var(--accent-grad);
-			border-radius: 20px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-shadow: var(--icon-glow);
-			animation: fadeIn .8s ease-out 1s backwards
-		}
-
-		/* 琥珀色警示三角 */
-		.page-icon.warn {
-			background: linear-gradient(135deg, #fbbf24 0, #f59e0b 100%);
-			box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35)
-		}
-
-		.page-icon svg {
-			width: 36px;
-			height: 36px
-		}
-
-		.page-title {
-			font-size: 28px;
-			font-weight: 700;
-			color: var(--text-primary);
-			margin: 0 0 16px;
-			line-height: 1.2;
-			letter-spacing: -0.5px
-		}
-
-		html:not(.dark-mode) .page-title {
-			background: var(--accent-grad);
-			-webkit-background-clip: text;
-			background-clip: text;
-			-webkit-text-fill-color: transparent
-		}
-
-		/* 表单样式 */
-		/* 按钮样式 */
-		.btn {
-			padding: 16px 20px;
-			border: 0;
-			border-radius: 12px;
-			font-size: 16px;
-			font-weight: 600;
-			cursor: pointer;
-			transition: all .3s ease;
-			box-sizing: border-box;
-			-webkit-appearance: none;
-			appearance: none;
-			letter-spacing: .5px;
-			position: relative;
-			overflow: hidden
-		}
-
-		.btn-primary {
-			background: linear-gradient(135deg, #faab41 0, #f6821f 100%);
-			color: #fff;
-			box-shadow: 0 4px 15px rgba(246, 130, 31, 0.35)
-		}
-
-		.btn-primary::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: -100%;
-			width: 100%;
-			height: 100%;
-			background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-			transition: left .5s ease
-		}
-
-		.btn-primary:hover::before {
-			left: 100%
-		}
-
-		.btn-primary:hover {
-			transform: translateY(-2px);
-			box-shadow: 0 6px 25px rgba(246, 130, 31, 0.45)
-		}
-
-		.btn-primary:active {
-			transform: translateY(0);
-			box-shadow: 0 2px 10px rgba(246, 130, 31, 0.35)
-		}
-
-		.btn:disabled {
-			opacity: 0.5;
-			cursor: not-allowed;
-			pointer-events: none
-		}
-
-		/* 页脚提示 */
-		.footer-hint {
-			margin-top: 28px;
-			font-size: 13px;
-			color: var(--text-muted);
-			animation: fadeIn 1s ease-out 1.5s backwards;
-			text-align: center
-		}
-
-		.footer-hint a {
-			color: var(--accent-b);
-			text-decoration: none;
-			font-weight: 500;
-			transition: color .3s ease
-		}
-
-		.footer-hint a:hover {
-			color: var(--accent-a);
-			text-decoration: underline
-		}
-
-		/* 卡片内主题切换 FAB（与 admin 的 theme-toggle 同位） */
-		.theme-fab {
-			position: absolute;
-			top: 14px;
-			right: 14px;
-			z-index: 30;
-			width: 40px;
-			height: 40px;
-			border-radius: 50%;
-			border: 1px solid var(--border-color);
-			background: var(--bg-secondary);
-			color: var(--text-primary);
-			cursor: pointer;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-			transition: all 0.25s ease
-		}
-
-		.theme-fab:hover {
-			transform: translateY(-2px) rotate(12deg)
-		}
-
-		.theme-fab svg {
-			width: 18px;
-			height: 18px;
-			stroke: currentColor;
-			fill: none;
-			stroke-width: 2;
-			stroke-linecap: round;
-			stroke-linejoin: round
-		}
-
-		html.dark-mode .ico-sun {
-			display: none
-		}
-
-		html:not(.dark-mode) .ico-moon {
-			display: none
-		}
-
-		/* 模态框 */
-		/* 响应式设计 - 平板 */
-		@media(max-width:768px) {
-			.page-wrapper {
-				padding: 20px 16px;
-				padding-top: 20px;
-				padding-bottom: 20px;
-				justify-content: flex-start;
-				align-items: center
-			}
-
-			.card-container {
-				padding: 40px 28px;
-				border-radius: 20px;
-				max-width: 100%;
-				margin-top: auto;
-				margin-bottom: auto
-			}
-
-			.page-icon {
-				width: 60px;
-				height: 60px;
-				border-radius: 16px;
-				margin-bottom: 16px
-			}
-
-			.page-form {
-				margin-top: 28px
-			}
-
-			.form-group {
-				margin-bottom: 20px
-			}
-
-			.form-group input {
-				padding: 14px;
-				font-size: 16px;
-				border-radius: 10px
-			}
-
-			.form-group input.with-icon {
-				padding-left: 44px
-			}
-
-			.input-icon {
-				left: 14px;
-				width: 18px;
-				height: 18px
-			}
-
-			.btn {
-				padding: 15px 20px;
-				font-size: 15px;
-				border-radius: 10px
-			}
-
-			.footer-hint {
-				margin-top: 24px;
-				font-size: 12px
-			}
-		}
-
-		/* 响应式设计 - 手机 */
-		@media(max-width:480px) {
-			.page-wrapper {
-				padding: 12px;
-				justify-content: flex-start;
-				align-items: center
-			}
-
-			.card-container {
-				padding: 35px 24px;
-				border-radius: 18px;
-				margin-top: auto;
-				margin-bottom: auto
-			}
-
-			.page-icon {
-				width: 55px;
-				height: 55px;
-				border-radius: 14px
-			}
-
-			.page-icon svg {
-				width: 28px;
-				height: 28px
-			}
-
-			.page-title {
-				font-size: 23px
-			}
-
-			.theme-fab {
-				width: 36px;
-				height: 36px;
-				top: 10px;
-				right: 10px
-			}
-		}
-
-		/* 响应式设计 - 横屏 */
-		@media(max-height:600px) and (orientation:landscape) {
-			.page-wrapper {
-				padding: 20px;
-				justify-content: flex-start;
-				align-items: center
-			}
-
-			.card-container {
-				padding: 30px 35px;
-				margin-top: auto;
-				margin-bottom: auto
-			}
-
-			.page-icon {
-				width: 50px;
-				height: 50px;
-				margin-bottom: 12px
-			}
-
-			.page-icon svg {
-				width: 26px;
-				height: 26px
-			}
-
-			.page-title {
-				font-size: 22px;
-				margin-bottom: 8px
-			}
-
-			.page-form {
-				margin-top: 20px
-			}
-
-			.form-group {
-				margin-bottom: 16px
-			}
-
-			.footer-hint {
-				margin-top: 16px
-			}
-		}
-
-		.card-container {
-			max-width: 440px;
-			text-align: center
-		}
-
-		/* 错误消息样式 */
-		@keyframes fadeInError {
-			from {
-				opacity: 0;
-				transform: translateY(-10px)
-			}
-
-			to {
-				opacity: 1;
-				transform: translateY(0)
-			}
-		}
-
-		/* 语义化警示横幅（替代整卡红色） */
-		.error-banner {
-			display: block;
-			margin-top: 6px;
-			padding: 18px 20px;
-			border-radius: 12px;
-			background: var(--banner-warn-bg);
-			border-left: 4px solid var(--banner-warn-border);
-			color: var(--banner-warn-text);
-			font-size: 14.5px;
-			font-weight: 500;
-			line-height: 1.7;
-			text-align: left;
-			animation: fadeInError 0.5s ease-out 0.5s backwards
-		}
-
-		/* 变量名代码 chip */
-		.code-chip {
-			font-family: 'Fira Code', monospace;
-			font-size: 13px;
-			font-weight: 500;
-			padding: 2px 8px;
-			border-radius: 6px;
-			background: var(--chip-bg);
-			color: var(--chip-text);
-			border: 1px solid var(--border-color);
-			white-space: nowrap
-		}
-
-		/* 减少动态效果偏好 */
-		@media (prefers-reduced-motion: reduce) {
-
-			*,
-			*::before,
-			*::after {
-				animation-duration: 0.01ms !important;
-				animation-iteration-count: 1 !important;
-				transition-duration: 0.01ms !important
-			}
-		}
-	</style>
-<style data-omid-reference-theme="login-error" id="omid-gamer-theme">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style id="omid-gamer-theme">
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --og-void:#070813;--og-violet:#8b5cf6;--og-cyan:#45e9f7;--og-pink:#ff4fd8;--og-green:#55f4c5;--og-warn:#ff6b8a;
@@ -730,72 +160,60 @@ html:not(.dark-mode) .omid-brand-footer a:hover{color:#0d9488;text-shadow:none}
   #ogFx .og-floor,.og-core *,.og-track,.header::after,.page-title::after,.module,.card-container,.card-container::before,.og-live i,.error-sub,.omid-brand-footer{animation:none !important}
 }
 @media(prefers-reduced-transparency:reduce){.card-container,.header,.module{-webkit-backdrop-filter:none;backdrop-filter:none}}
-
-
-/* Adapt the OMID reference theme to the original target form and error-page markup. */
-#background-iframe,#blur-overlay{display:none!important}
-.page-header{position:relative;display:flex;align-items:center;gap:18px;padding:22px 24px;margin-bottom:18px;border:1px solid var(--og-line);border-radius:16px;background:linear-gradient(120deg,rgba(109,40,217,.34),rgba(15,19,48,.78) 55%,rgba(69,233,247,.12));box-shadow:0 0 30px rgba(139,92,246,.12)}
-.page-icon{width:58px;height:58px;display:grid;place-items:center;flex:0 0 auto;border-radius:16px;color:var(--og-cyan);background:rgba(69,233,247,.10);border:1px solid rgba(69,233,247,.42);box-shadow:0 0 24px rgba(69,233,247,.15);font-size:28px}
-.page-title{margin:0;font:900 clamp(20px,4vw,30px)/1.2 var(--og-display);letter-spacing:.04em;text-transform:uppercase}
-.footer-hint{position:relative;z-index:2;padding:18px 8px 4px;text-align:center;font:600 11px/2 var(--og-display);letter-spacing:.12em;text-transform:uppercase;color:var(--og-muted)}
-.footer-hint a{color:var(--og-cyan);text-decoration:none}
-.error-banner{display:block;margin-top:14px;padding:16px 18px;color:#d9defa;background:rgba(7,8,19,.72);border:1px solid rgba(139,92,246,.38);border-left:3px solid var(--og-pink);border-radius:8px;font:600 15px/1.7 var(--og-body)}
-.error-banner .code-chip,.code-chip{display:inline-block;padding:1px 10px;margin:0 2px;color:var(--og-cyan);background:rgba(69,233,247,.1);border:1px solid rgba(69,233,247,.45);border-radius:5px;font:700 13px/1.5 'Courier New',monospace}
-.form-group label{display:block;margin:0 0 8px;color:var(--og-muted);font:700 12px var(--og-display);letter-spacing:.1em;text-transform:uppercase}
-.input-wrapper input,.page-form input{width:100%;padding:14px 15px;color:var(--og-text);background:rgba(7,8,19,.7);border:1px solid var(--og-line);border-radius:9px;outline:none;box-shadow:inset 0 1px 4px rgba(0,0,0,.25)}
-.input-wrapper input:focus,.page-form input:focus{border-color:var(--og-cyan);box-shadow:0 0 0 3px rgba(69,233,247,.12),0 0 18px rgba(69,233,247,.12)}
-.btn-primary{border:1px solid rgba(69,233,247,.55)!important;border-radius:8px!important;color:#fff!important;background:linear-gradient(100deg,#6d28d9,#8b5cf6 50%,#0891b2)!important;box-shadow:0 8px 24px rgba(109,40,217,.28),inset 0 1px rgba(255,255,255,.18)!important;font:800 13px var(--og-display)!important;letter-spacing:.12em;text-transform:uppercase}
-.btn-primary:hover{filter:brightness(1.15);box-shadow:0 0 24px rgba(69,233,247,.2)!important}
-.theme-fab{z-index:5;border:1px solid var(--og-line)!important;color:var(--og-cyan)!important;background:rgba(7,8,19,.72)!important;box-shadow:0 0 18px rgba(139,92,246,.15)}
-.login-error{color:#ff9eae}
-html:not(.dark-mode) .page-header{color:#203b3a;background:linear-gradient(142deg,rgba(255,255,255,.82),rgba(239,250,247,.7));border-color:rgba(91,173,162,.3);box-shadow:0 16px 38px rgba(39,103,96,.12)}
-html:not(.dark-mode) .page-title{background:linear-gradient(120deg,#087f80,#0e9fa6 54%,#487cc7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html:not(.dark-mode) .error-banner{color:#294946;background:rgba(255,255,255,.7);border-color:rgba(13,148,136,.24)}
-html:not(.dark-mode) .input-wrapper input,html:not(.dark-mode) .page-form input{color:#203b3a;background:rgba(255,255,255,.75);border-color:rgba(13,148,136,.25)}
-</style></head>
-<body><div aria-hidden="true" id="ogFx"><div class="og-bg"></div><div class="og-floor"></div><div class="og-scan"></div><div class="og-vig"></div></div>
-<!-- 毛玻璃效果遮盖层 -->
-<div id="blur-overlay"></div>
-<!-- 登录框容器 -->
+</style>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMzMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGQyMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im5lb24iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYmI2M2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiM2ZDc0ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NWU5ZjciLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JnKSIgc3Ryb2tlPSJ1cmwoI25lb24pIiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNuZW9uKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0zNS41IDE3LjUgMjIuNyAzNC4yaDkuMWwtMy4xIDEyLjQgMTMuMS0xOGgtOS4zeiIgZmlsbD0iI2Y0ZmRmZiIgc3Ryb2tlPSIjZjRmZGZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9Ii41Ii8+Cjwvc3ZnPg==">
+</head>
+<body>
+<div id="ogFx" aria-hidden="true"><div class="og-bg"></div><div class="og-floor"></div><div class="og-scan"></div><div class="og-vig"></div></div>
 <div class="page-wrapper">
 <div class="card-container">
-<button aria-label="切换日间/夜间模式" class="theme-fab" id="themeToggle" title="切换日间/夜间模式" type="button">
-<svg class="ico-sun" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
-<svg class="ico-moon" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-</button>
-<div class="page-header">
-<div class="page-icon warn">
-<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="#fff"></path>
-</svg>
+<div class="header">
+<div class="og-core" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="ogG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ff4fd8"/><stop offset="1" stop-color="#45e9f7"/></linearGradient><radialGradient id="ogC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#ogC)"/><g class="r1"><circle cx="60" cy="60" r="54" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="6 9"/></g><g class="r2"><circle cx="60" cy="60" r="44" fill="none" stroke="#45e9f7" stroke-width="1.4" stroke-dasharray="30 12 4 12"/></g><g class="r3"><circle cx="60" cy="60" r="34" fill="none" stroke="#ff4fd8" stroke-width="1.2" stroke-dasharray="2 8"/></g><path class="bolt" d="M66 22 40 66h18l-6 32 30-48H64z" fill="url(#ogG)" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg></div>
+<div class="header-title">
+<div class="og-eyebrow"><span class="og-live"><i></i>ERROR</span><span class="og-tag">Configuration</span></div>
+<h1 class="page-title" id="pageTitle" data-og="Administrator password is not set">Administrator password is not set</h1>
+<p class="omid-brand-meta">Omid Edge Panel <span aria-hidden="true">•</span> Free For All</p>
+<div class="og-boot" id="ogBoot" data-text="> action: set ADMIN variable"></div>
 </div>
-<h1 class="page-title">Administrator Password Not Set</h1>
 </div>
-<span class="error-banner">Set the environment variable named  <span class="code-chip">ADMIN</span> to your administrator password.</span>
-<div class="footer-hint">
-				Powered by  <a href="https://github.com/cmliu/edgetunnel" rel="noopener" target="_blank">edgetunnel</a> 
-			</div>
+<div class="og-ticker" aria-hidden="true"><div class="og-track"><span><b>Omid Edge Panel</b></span><span>Free for all</span><span><em>◆</em></span><span>Setup required</span><span><em>◆</em></span><span>Edge-grade routing</span><span><em>◆</em></span><span>Smart subscriptions</span><span><em>◆</em></span><span>Zero downtime</span><span><em>◆</em></span><span><b>Omid Edge Panel</b></span><span>Free for all</span><span><em>◆</em></span><span>Setup required</span><span><em>◆</em></span><span>Edge-grade routing</span><span><em>◆</em></span><span>Smart subscriptions</span><span><em>◆</em></span><span>Zero downtime</span><span><em>◆</em></span></div></div>
+<div class="module">
+<div class="module-title"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path></svg>Action required</div>
+<span class="error-sub">Set the environment variable <strong>ADMIN</strong> to</span>
+</div>
+<footer class="omid-brand-footer">Omid Edge Panel <span aria-hidden="true">•</span> Free For All <span aria-hidden="true">•</span> Developed by <a href="https://github.com/omidiran-gaming/Omid-Edge-Panel" target="_blank" rel="noopener noreferrer">OMIDIRAN</a> <span aria-hidden="true">•</span> <a href="https://t.me/omid_gamingORG" target="_blank" rel="noopener noreferrer">Telegram</a> <span aria-hidden="true">•</span> <a href="https://www.youtube.com/@omid_Gaming" target="_blank" rel="noopener noreferrer">YouTube</a></footer>
 </div>
 </div>
 <script>
-		// 主题初始化：与 admin 后台同源（localStorage key 'theme' + html.dark-mode 类）
-		// 首访跟随系统 prefers-color-scheme，手动切换写入 localStorage
-		(function () {
-			var stored = null;
-			try { stored = localStorage.getItem('theme'); } catch (e) { }
-			var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-			document.documentElement.classList.toggle('dark-mode', dark);
-			try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
-			document.addEventListener('DOMContentLoaded', function () {
-				var fab = document.getElementById('themeToggle');
-				if (!fab) return;
-				fab.addEventListener('click', function () {
-					var isDark = !document.documentElement.classList.contains('dark-mode');
-					document.documentElement.classList.toggle('dark-mode', isDark);
-					try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) { }
-				});
-			});
-		})();
-	</script>
+(function(){
+  try{
+    var core=document.querySelector('.og-core'),boot=document.getElementById('ogBoot');
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(core&&!reduce&&window.matchMedia('(pointer:fine)').matches){
+      var raf=0;
+      document.addEventListener('mousemove',function(e){
+        if(raf)return;
+        raf=requestAnimationFrame(function(){
+          raf=0;
+          var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+          core.style.transform='perspective(500px) rotateY('+(x*28).toFixed(1)+'deg) rotateX('+(-y*28).toFixed(1)+'deg)';
+        });
+      },{passive:true});
+    }
+    if(boot){
+      var lines=['> booting edge core ...','> config check: failed',boot.getAttribute('data-text')];
+      if(reduce){boot.textContent=lines[2];}
+      else{
+        var li=0,ci=0;
+        (function step(){
+          var s=lines[li];
+          if(ci<=s.length){boot.textContent=s.slice(0,ci++);setTimeout(step,28+Math.random()*30);}
+          else if(li<lines.length-1){li++;ci=0;setTimeout(step,650);}
+        })();
+      }
+    }
+  }catch(err){}
+})();
+</script>
 </body>
 </html>
