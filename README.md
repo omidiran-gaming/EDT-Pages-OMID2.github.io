@@ -31,18 +31,21 @@ Upload the contents of this repository to the target GitHub repository and conne
 
 Inline JavaScript syntax, JSON parsing, static visible-text/attribute scans, selected dynamic display guards, brand-token checks, and ZIP integrity are validated locally. No live Cloudflare deployment or remote API integration test is claimed.
 
-## Authenticated IP Details (ipapi.is)
+## Authenticated Dual-Key IP Details (ipapi.is)
 
-The IP Details modal calls the same-origin Pages Function at `/api/ip-details`. The function forwards lookups to ipapi.is using a server-side bearer token; the key is never embedded in browser JavaScript.
+The Admin IP Details modal calls the authenticated Worker route `/api/ip-details`. The Worker verifies the existing Admin session and forwards the lookup to ipapi.is.
 
-### Configure the API key
+### API key placement
 
-1. In the Cloudflare Dashboard, open **Workers & Pages** and select this Pages project.
-2. Open **Settings → Variables and Secrets** (or **Settings → Environment variables**, depending on the dashboard layout).
-3. Add a **Secret** named `IPAPI_API_KEY` and paste the newly rotated ipapi.is key as its value.
-4. Add it for the **Production** environment, and for **Preview** too if you test preview deployments.
-5. Redeploy the Pages project so the Function receives the secret.
+At the project owner's request, both ipapi.is API keys are intentionally embedded as constants in the public Worker source (`Omid-Edge-Panel-Worker-IPAPI-Dual-Key-v1.js`). They are therefore visible to anyone who can read the public repository/source. No Worker Secrets are required for these two API keys in this release.
 
-Do not put the key in `admin/index.html`, a `.env` file committed to GitHub, `wrangler.toml`, or any public repository. The previous key shared in chat should be revoked/rotated before using this package.
+The primary key is tried first. The secondary key is used only if the primary key is invalid/disabled or the provider is temporarily unavailable (network failure, timeout, or HTTP 5xx). The Worker does **not** switch keys for HTTP `429` / `ERR_QUOTA_EXCEEDED`, account restrictions/firewall bans, or invalid IP addresses. Keys on one ipapi.is account share quota, and rotating keys to bypass quota is not supported by the provider's Terms.
 
-The function uses `Authorization: Bearer <key>`, as documented by ipapi.is. The browser only calls `/api/ip-details?q=...` on the same origin.
+### Request flow
+
+1. The browser sends the requested IP to same-origin `/api/ip-details` with its existing Admin session cookie.
+2. The Worker validates the IP and Admin session before calling ipapi.is.
+3. The primary key is tried first. The backup is tried only for a disabled/invalid primary key or a transient provider/network failure.
+4. Provider errors are returned without fabricating data. Quota errors are returned as-is and are never bypassed.
+
+No live Cloudflare deployment or remote API integration test is claimed by this package.

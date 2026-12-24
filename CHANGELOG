@@ -1,3 +1,9 @@
+2026-12-24 — Secure dual-key ipapi.is lookup
+- Admin IP Details now calls an authenticated same-origin Worker endpoint.
+- Removed the browser-visible ipapi.is key and deleted admin/ipapi-config.js.
+- Added primary/backup Worker Secret support; backup is limited to invalid-primary-key and transient provider/network failures.
+- HTTP 429/quota errors and access restrictions are not bypassed.
+
 # OMID-EDGE PANEL — Changelog
 
 ## Full UI audit and palette cleanup — 2026-12-24 (v4)
