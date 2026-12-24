@@ -29849,25 +29849,37 @@ IP range:
 
 		async function loadConfig() {
 			try {
-				// 禁用 Rocket Loader 对该请求的影响
-				const response = await fetch('/admin/config.json?_t=' + Date.now(), {
-					method: 'GET',
-					headers: {
-						'Cache-Control': 'no-cache, no-store, must-revalidate',
-						'Pragma': 'no-cache',
-						'Expires': '0'
+				// Resolve the configuration from the admin directory consistently,
+				// whether the browser opened /admin or /admin/.
+				const adminBase = window.location.pathname.endsWith('/') ? window.location.pathname : window.location.pathname + '/';
+				const configUrls = Array.from(new Set(['/admin/config.json', new URL('config.json', window.location.origin + adminBase).pathname]));
+				let configText = null;
+				let lastConfigError = null;
+				for (const configUrl of configUrls) {
+					try {
+						const response = await fetch(configUrl + '?_t=' + Date.now(), {
+							method: 'GET', cache: 'no-store',
+							headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0' }
+						});
+						if (!response.ok) throw new Error('HTTP ' + response.status + ' at ' + configUrl);
+						configText = await response.text();
+						break;
+					} catch (requestError) {
+						lastConfigError = requestError;
+						console.warn('[Configuration] Could not load ' + configUrl + ':', requestError);
 					}
-				});
-				if (!response.ok) throw new Error('Failed to load configuration');
-				currentConfig = await response.json();
+				}
+				if (configText === null) throw (lastConfigError || new Error('Configuration file is unreachable'));
+				try { currentConfig = JSON.parse(configText); }
+				catch (parseError) { throw new Error('Invalid JSON in admin/config.json: ' + parseError.message); }
+				if (!currentConfig || typeof currentConfig !== 'object' || Array.isArray(currentConfig)) throw new Error('admin/config.json must contain a JSON object');
 				originalConfig = JSON.parse(JSON.stringify(currentConfig));
 				renderUI();
 				loadVersionByUUID(currentConfig.UUID);
-				// 设置网页标题
 				document.title = 'OMID-EDGE PANEL | Admin';
 			} catch (error) {
+				console.error('[Configuration] Failed to initialize admin panel:', error);
 				updateVersionBadge('');
-				// 配置都拿不到时版本号也没了，放行等待者（此时按"不支持"处理，向导会说明原因）
 				markNodeConfigVersionReady();
 				showToast('Failed to load configuration: ' + error.message, 'error');
 			}
@@ -43394,7 +43406,7 @@ IP range:
 				if (delay === undefined) {
 					nodeConfigLoadFailed = true;
 					syncHelpEntries();
-					showToast('❌ Failed to load node configuration data. The Node Configuration Wizard is temporarily unavailable.', 'error');
+					showToast('❌ Node Configuration Wizard could not load /data/omid-node-config.json. Check the browser Network/Console details.', 'error');
 					return;
 				}
 				window.setTimeout(function () { startNodeConfigLoad(attempt + 1); }, delay);
@@ -43409,9 +43421,14 @@ IP range:
 			nodeConfigLoadPromise = (async function () {
 				try {
 					const text = await fetchWithAutoMirror(NODE_CONFIG_WIZARD_URL + '?_t=' + Date.now(), 'Node Configuration Data');
-					const parsed = JSON.parse(text);
-					if (!parsed || !Array.isArray(parsed['节点配置模板'])) {
-						throw new Error('Invalid node configuration data format');
+					let parsed;
+					try { parsed = JSON.parse(text); }
+					catch (parseError) { throw new Error('Invalid JSON from ' + NODE_CONFIG_WIZARD_URL + ': ' + parseError.message); }
+					if (!parsed || !Array.isArray(parsed['节点配置模板']) || parsed['节点配置模板'].length === 0) {
+						throw new Error('Expected a non-empty 节点配置模板 array in ' + NODE_CONFIG_WIZARD_URL);
+					}
+					if (!parsed['节点配置模板'].every(function (item) { return item && typeof item === 'object' && item.config && typeof item.config === 'object'; })) {
+						throw new Error('One or more node templates are missing their config object');
 					}
 					nodeConfigData = parsed;
 					return true;
