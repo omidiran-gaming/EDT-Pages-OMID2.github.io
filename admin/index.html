@@ -36667,31 +36667,25 @@ IP range:
 			}
 
 			try {
+				// Current documented ipapi.is endpoint; anonymous tier returns flat geolocation fields.
 				const controller = new AbortController();
-				const timeoutId = setTimeout(() => controller.abort(), 5000); // 5秒超时
-
+				const timeoutId = setTimeout(() => controller.abort(), 9000);
 				let response;
-				let fromPrimary = false;
 				try {
-					response = await fetch(`https://api.090227.xyz/api/ipapi?ip=${cleanIp}`);
+					response = await fetch(`https://api.ipapi.is/?q=${encodeURIComponent(cleanIp)}`, {
+						signal: controller.signal,
+						headers: { 'Accept': 'application/json' },
+						cache: 'no-store'
+					});
+				} finally {
 					clearTimeout(timeoutId);
-					if (!response.ok) throw new Error('Primary API failed');
-					fromPrimary = true;
-				} catch (e) {
-					console.warn('Primary IP API failed, trying fallback...', e);
-					response = await fetch(`https://api.ipapi.is/?q=${cleanIp}`, { signal: controller.signal });
-					if (!response.ok) throw new Error('Fallback API failed');
 				}
-
+				if (!response.ok) throw new Error(`IP provider returned HTTP ${response.status}`);
 				const data = await response.json();
-
-				// 主 API(ipapi.is) 返回新版扁平结构，归一化为旧版嵌套结构供弹窗展示；fallback 数据保持原样透传
-				const modalData = fromPrimary ? normalizeIpapiData(data) : data;
-
-				// 显示详情弹窗
-				showIpDetailModal(modalData);
+				if (data.error || data.error_code) throw new Error(data.error || data.error_code);
+				showIpDetailModal(normalizeIpapiData(data));
 			} catch (error) {
-				showToast('❌ IP lookup failed: ');
+				showToast('❌ IP lookup failed: ' + (error?.message || 'Provider unavailable'));
 				console.error('IP lookup error:', error);
 			} finally {
 				if (targetElement) {
@@ -41907,43 +41901,47 @@ IP range:
 			tooltip.style.top = top + 'px';
 		}
 
-		// 将 ipapi.is 新版扁平响应归一化为旧版嵌套结构（幂等：已含 location 子对象的旧格式/fallback 数据原样返回）
+		// Normalize current ipapi.is anonymous flat responses and full/legacy nested responses.
+		// Anonymous responses include geolocation but omit most security flags and detailed objects.
 		function normalizeIpapiData(data) {
-			if (!data || typeof data !== 'object') return data || {};
-
-			// 幂等保护：已有 location 子对象说明是旧格式或 fallback 数据，无需二次处理
-			if (data.location && typeof data.location === 'object') return data;
-
-			// 复制原对象并保留扁平字段（cc/lat/lon/company_name/asn_num/asn_org 等仍可访问）
+			if (!data || typeof data !== 'object') return {};
 			const normalized = Object.assign({}, data);
-
-			// 构造 location 子对象（新版缺少 country/state/city/timezone，缺省为 undefined）
+			const oldLocation = data.location && typeof data.location === 'object' ? data.location : {};
+			const first = (...values) => values.find(value => value !== undefined && value !== null && value !== '');
 			normalized.location = {
-				country: data.country,
-				country_code: data.cc,
-				state: data.state,
-				city: data.city,
-				latitude: data.lat,
-				longitude: data.lon,
-				timezone: data.timezone
+				...oldLocation,
+				country: first(oldLocation.country, data.country),
+				country_code: first(oldLocation.country_code, oldLocation.countryCode, data.country_code, data.cc),
+				state: first(oldLocation.state, oldLocation.region, data.state, data.region),
+				city: first(oldLocation.city, data.city),
+				latitude: first(oldLocation.latitude, oldLocation.lat, data.latitude, data.lat),
+				longitude: first(oldLocation.longitude, oldLocation.lon, data.longitude, data.lon),
+				timezone: first(oldLocation.timezone, data.timezone)
 			};
-
-			// 构造 company 子对象（新版仅有 company_name，无 type/abuser_score，缺省为 undefined）
+			const company = data.company && typeof data.company === 'object' ? data.company : {};
 			normalized.company = {
-				name: data.company_name,
-				type: data.company_type,
-				abuser_score: data.company_abuser_score
+				...company,
+				name: first(company.name, typeof data.company === 'string' ? data.company : undefined, data.company_name),
+				type: first(company.type, data.company_type),
+				abuser_score: first(company.abuser_score, data.company_abuser_score)
 			};
-
-			// 构造 asn 子对象（新版仅有 asn_num/asn_org，无 type/abuser_score，缺省为 undefined）
+			const asn = data.asn && typeof data.asn === 'object' ? data.asn : {};
+			const asnText = typeof data.asn === 'string' ? data.asn : '';
+			const asnMatch = asnText.match(/^AS?(\d+)\s*(.*)$/i);
 			normalized.asn = {
-				asn: data.asn_num,
-				org: data.asn_org,
-				type: data.asn_type,
-				abuser_score: data.asn_abuser_score
+				...asn,
+				asn: first(asn.asn, data.asn_num, asnMatch ? asnMatch[1] : undefined),
+				org: first(asn.org, asn.name, data.asn_org, asnMatch && asnMatch[2]),
+				type: first(asn.type, data.asn_type),
+				abuser_score: first(asn.abuser_score, data.asn_abuser_score)
 			};
-
 			return normalized;
+		}
+
+		function ipDetailFlag(value, yesHtml, noHtml) {
+			if (value === true) return yesHtml;
+			if (value === false) return noHtml;
+			return '<span class="ip-type-unknown">Unknown</span>';
 		}
 
 		// 显示 IP 详情弹窗
@@ -41993,7 +41991,7 @@ IP range:
 					<div class="ip-detail-header">
 						<h2 class="ip-detail-title">
 							🔍 IP Details
-							<span class="ip-detail-source-tag">Source: ipapi.is</span>
+							<span class="ip-detail-source-tag">Source: ipapi.is · Anonymous tier</span>
 						</h2>
 						<button class="ip-detail-close" title="Close">&times;</button>
 					</div>
@@ -42022,8 +42020,8 @@ IP range:
 										<span class="ip-detail-value">${data.location?.timezone || 'Unknown'}</span>
 									</div>
 									<div class="ip-detail-item" title="Network category reported by the provider, alongside the Autonomous System (ASN) category.">
-										<span class="ip-detail-label">Network / ASN Type</span>
-										<span class="ip-detail-value">${formatIpType(data.company?.type)} / ${formatIpType(data.asn?.type)}</span>
+										<span class="ip-detail-label">Network / ASN</span>
+							<span class="ip-detail-value">${omidEnglishLabel(data.company?.name, 'Unknown')} / ${data.asn?.asn ? `AS${data.asn.asn}` : 'Unknown'}${data.asn?.org ? ` · ${omidEnglishLabel(data.asn.org, '')}` : ''}</span>
 									</div>
 									<div class="ip-detail-item" title="A provider-derived risk estimate based on network and security indicators. It is not proof of abuse.">
 										<span class="ip-detail-label">Risk Rating</span>
@@ -42040,39 +42038,39 @@ IP range:
 									<div class="ip-detail-security-grid">
 										<div class="ip-detail-item" title="Whether the IP is associated with a data center, cloud provider, or hosting service.">
 											<span class="ip-detail-label">Data Center</span>
-											<span class="ip-detail-value">${data.is_datacenter ? '<span class="warning-text">🏢 Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_datacenter, ' <span class="warning-text">🏢 Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether this IP is identified as a public proxy, such as an HTTP or SOCKS proxy. Some services restrict proxy traffic.">
 											<span class="ip-detail-label">Proxy Server</span>
-											<span class="ip-detail-value">${data.is_proxy ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_proxy, ' <span class="danger-text">⚠️ Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether the IP is associated with a known VPN provider.">
 											<span class="ip-detail-label">VPN</span>
-											<span class="ip-detail-value">${data.is_vpn ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_vpn, ' <span class="danger-text">⚠️ Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether the IP is listed as a Tor exit node.">
 											<span class="ip-detail-label">Tor Network</span>
-											<span class="ip-detail-value">${data.is_tor ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_tor, ' <span class="danger-text">⚠️ Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether this IP is identified as a web crawler or automated client. Some websites restrict automated traffic.">
 											<span class="ip-detail-label">Web Crawler</span>
-											<span class="ip-detail-value">${data.is_crawler ? '<span class="danger-text">🤖 Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_crawler, ' <span class="danger-text">🤖 Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether this IP is associated with a mobile network operator, such as a 4G or 5G provider. Mobile IP addresses are often dynamic.">
 											<span class="ip-detail-label">Mobile Network</span>
-											<span class="ip-detail-value">${data.is_mobile ? '<span class="success-text">📱 Yes</span>' : 'No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_mobile, ' <span class="success-text">📱 Yes</span>'.trim(), ' No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether this IP is associated with satellite internet service, such as Starlink or OneWeb.">
 											<span class="ip-detail-label">Satellite Network</span>
-											<span class="ip-detail-value">${data.is_satellite ? '<span class="success-text">🛰️ Yes</span>' : 'No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_satellite, ' <span class="success-text">🛰️ Yes</span>'.trim(), ' No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether the IP has known abuse reports, such as spam, DDoS, or malicious scanning.">
 											<span class="ip-detail-label">Known Abuse</span>
-											<span class="ip-detail-value">${data.is_abuser ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_abuser, ' <span class="danger-text">⚠️ Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 										<div class="ip-detail-item" title="Whether this is a reserved, private, or otherwise non-globally-routable IP address.">
 											<span class="ip-detail-label">Reserved / Bogon IP</span>
-											<span class="ip-detail-value">${data.is_bogon ? '<span class="danger-text">⚠️ Yes</span>' : '✅ No'}</span>
+											<span class="ip-detail-value">${ipDetailFlag(data.is_bogon, ' <span class="danger-text">⚠️ Yes</span>'.trim(), ' ✅ No'.trim())}</span>
 										</div>
 									</div>
 								</div>
@@ -42085,24 +42083,28 @@ IP range:
 			document.body.appendChild(modal);
 
 			// 初始化弹窗内的地图
-			if (data.location?.latitude && data.location?.longitude) {
-				const lat = parseFloat(data.location.latitude);
-				const lng = parseFloat(data.location.longitude);
+			if (Number.isFinite(Number(data.location?.latitude)) && Number.isFinite(Number(data.location?.longitude))) {
+				const lat = Number(data.location.latitude);
+				const lng = Number(data.location.longitude);
 
 				// 给 DOM 渲染留出一点点时间
-				setTimeout(() => {
-					// Leaflet 异步到达：极端情况下（镜像全挂）这里它还没加载好，跳过地图渲染即可，
-					// 不能让这个定时器里抛 ReferenceError 污染全局。
-					if (typeof L === 'undefined') return;
+				setTimeout(async () => {
+					if (typeof L === 'undefined' && window.__cdnLibs?.ready) {
+						try { await Promise.race([window.__cdnLibs.ready, new Promise(resolve => setTimeout(resolve, 8000))]); } catch (_) {}
+					}
+					if (typeof L === 'undefined') {
+						const mapEl = modal.querySelector('#ip-detail-map');
+						if (mapEl) mapEl.innerHTML = '<div style="padding:18px;text-align:center;color:#9ca3af">Map library unavailable. Coordinates:</div>' + `<div style="text-align:center;color:#9ca3af;font:12px monospace">${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`;
+						return;
+					}
 					const detailMap = L.map('ip-detail-map', {
-						zoomControl: false,
-						attributionControl: false
-					}).setView([lat + 5, lng], 4); // 向上偏移中心点，使标记在视野内偏下
+						zoomControl: true,
+						attributionControl: true
+					}).setView([lat, lng], 5); // 向上偏移中心点，使标记在视野内偏下
 
-					L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-						subdomains: 'abcd',
-						minZoom: 1,
-						maxZoom: 18
+					L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+						subdomains: 'abc', minZoom: 1, maxZoom: 19,
+						attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
 					}).addTo(detailMap);
 
 					const popupHTML = `
@@ -42120,7 +42122,7 @@ IP range:
 							</div>
 							<div class="ip-detail-popup-item">
 								<span class="ip-detail-popup-label">ASN:</span>
-								<span class="ip-detail-popup-value">${data.asn?.asn || ''}</span>
+								<span class="ip-detail-popup-value">${data.asn?.asn ? `AS${data.asn.asn}` : 'Unknown'}</span>
 							</div>
 							<div class="ip-detail-popup-item">
 								<span class="ip-detail-popup-label">Provider:</span>
