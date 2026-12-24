@@ -43420,7 +43420,34 @@ IP range:
 
 			nodeConfigLoadPromise = (async function () {
 				try {
-					const text = await fetchWithAutoMirror(NODE_CONFIG_WIZARD_URL + '?_t=' + Date.now(), 'Node Configuration Data');
+					// Same-origin Pages asset: fetch directly, then try an admin-relative fallback.
+					const nodeConfigCandidates = [
+						new URL(NODE_CONFIG_WIZARD_URL, window.location.origin).toString(),
+						new URL('../data/omid-node-config.json', window.location.href).toString()
+					];
+					let text = '';
+					let lastFetchError = null;
+					for (const candidateUrl of [...new Set(nodeConfigCandidates)]) {
+						try {
+							const response = await fetch(candidateUrl + (candidateUrl.includes('?') ? '&' : '?') + '_t=' + Date.now(), {
+								method: 'GET',
+								credentials: 'same-origin',
+								cache: 'no-store',
+								redirect: 'follow',
+								headers: { 'Accept': 'application/json' }
+							});
+							if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + response.statusText + ' at ' + candidateUrl);
+							const responseText = await response.text();
+							if (!responseText.trim()) throw new Error('Empty response at ' + candidateUrl);
+							text = responseText;
+							console.info('[Node Configuration Wizard] Loaded data from', response.url || candidateUrl, 'bytes=', responseText.length);
+							break;
+						} catch (fetchError) {
+							lastFetchError = fetchError;
+							console.warn('[Node Configuration Wizard] Fetch candidate failed:', candidateUrl, fetchError);
+						}
+					}
+					if (!text) throw new Error('Unable to fetch node configuration data. ' + (lastFetchError ? lastFetchError.message : 'No candidate URL succeeded.'));
 					let parsed;
 					try { parsed = JSON.parse(text); }
 					catch (parseError) { throw new Error('Invalid JSON from ' + NODE_CONFIG_WIZARD_URL + ': ' + parseError.message); }
