@@ -30,3 +30,19 @@ Upload the contents of this repository to the target GitHub repository and conne
 ## Validation status
 
 Inline JavaScript syntax, JSON parsing, static visible-text/attribute scans, selected dynamic display guards, brand-token checks, and ZIP integrity are validated locally. No live Cloudflare deployment or remote API integration test is claimed.
+
+## Authenticated IP Details (ipapi.is)
+
+The IP Details modal calls the same-origin Pages Function at `/api/ip-details`. The function forwards lookups to ipapi.is using a server-side bearer token; the key is never embedded in browser JavaScript.
+
+### Configure the API key
+
+1. In the Cloudflare Dashboard, open **Workers & Pages** and select this Pages project.
+2. Open **Settings → Variables and Secrets** (or **Settings → Environment variables**, depending on the dashboard layout).
+3. Add a **Secret** named `IPAPI_API_KEY` and paste the newly rotated ipapi.is key as its value.
+4. Add it for the **Production** environment, and for **Preview** too if you test preview deployments.
+5. Redeploy the Pages project so the Function receives the secret.
+
+Do not put the key in `admin/index.html`, a `.env` file committed to GitHub, `wrangler.toml`, or any public repository. The previous key shared in chat should be revoked/rotated before using this package.
+
+The function uses `Authorization: Bearer <key>`, as documented by ipapi.is. The browser only calls `/api/ip-details?q=...` on the same origin.

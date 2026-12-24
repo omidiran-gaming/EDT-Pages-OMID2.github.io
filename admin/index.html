@@ -4,6 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="/admin/ipapi-config.js"></script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
 <title>Admin Dashboard</title>
@@ -36667,14 +36668,18 @@ IP range:
 			}
 
 			try {
-				// Current documented ipapi.is endpoint; anonymous tier returns flat geolocation fields.
+				// Direct browser request: the API key is intentionally public in this no-Secret edition.
+				const apiKey = String(window.OMID_IPAPI_KEY || '').trim();
+				if (!apiKey || apiKey === 'PASTE_YOUR_NEW_IPAPI_KEY_HERE') {
+					throw new Error('Add your ipapi.is key to admin/ipapi-config.js first.');
+				}
 				const controller = new AbortController();
-				const timeoutId = setTimeout(() => controller.abort(), 9000);
+				const timeoutId = setTimeout(() => controller.abort(), 10000);
 				let response;
 				try {
 					response = await fetch(`https://api.ipapi.is/?q=${encodeURIComponent(cleanIp)}`, {
 						signal: controller.signal,
-						headers: { 'Accept': 'application/json' },
+						headers: { 'Accept': 'application/json', 'Authorization': `Bearer ${apiKey}` },
 						cache: 'no-store'
 					});
 				} finally {
@@ -41991,7 +41996,7 @@ IP range:
 					<div class="ip-detail-header">
 						<h2 class="ip-detail-title">
 							🔍 IP Details
-							<span class="ip-detail-source-tag">Source: ipapi.is · Anonymous tier</span>
+							<span class="ip-detail-source-tag">Source: ipapi.is · Authenticated API</span>
 						</h2>
 						<button class="ip-detail-close" title="Close">&times;</button>
 					</div>
